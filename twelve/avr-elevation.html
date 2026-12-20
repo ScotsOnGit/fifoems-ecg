@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ST elevation in aVR: ECG</title>
+<meta name="description" content="aVR elevation + widespread ST depression">
+<link rel="stylesheet" href="../assets/css/site.css?v=320ba657">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/" aria-current="page">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../twelve/">12-lead</a> / ST elevation in aVR</p>
+
+  <h1>ST elevation in aVR</h1>
+  <p class="muted" style="margin-top:-0.5rem">aVR elevation + widespread ST depression</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder twelve">
+      <canvas id="lead" role="img" aria-label="Twelve-lead ECG showing ST elevation in aVR"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-focus" aria-pressed="false">Zoom aVR</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV · 3×4 layout</span>
+    </div>
+    <div class="readout" id="readout">All twelve leads, scrolling continuously.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p>ST elevation in aVR is electrically the <strong>mirror</strong> of widespread ST depression in I, II, aVL and V4–V6. So it is not an injury pattern at all: it is subendocardial ischaemia from an oxygen supply/demand mismatch.</p>
+  <p>Causes are left main stenosis, proximal LAD stenosis, severe triple vessel disease, and simple hypoxia or hypotension: including after cardiac arrest.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this ECG</th></tr></thead>
+    <tbody>
+      <tr><td>aVR</td><td>ST elevation</td><td class="num">+1.3 mm</td></tr>
+      <tr><td>I, II</td><td>ST depression</td><td class="num">−1.2, −1.4 mm</td></tr>
+      <tr><td>V4–V6</td><td>ST depression</td><td class="num">−1.5, −1.6, −1.4 mm</td></tr>
+      <tr><td>Distribution</td><td>≥5 leads depressed</td><td class="num">All except aVR</td></tr>
+      <tr><td>Meaning</td><td>Subendocardial ischaemia</td><td class="num">Supply/demand mismatch</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>Look at the whole pattern, not just aVR.</strong> aVR elevation alone means little. aVR elevation <em>with</em> multi-lead depression is the finding: and it points at the left main or severe triple vessel disease, or at a patient who is simply profoundly hypoxic or hypotensive. Fix the oxygen and the pressure before assuming a coronary lesion.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the ECG above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is there ST elevation in aVR ≥1 mm?</label><span class="answer">+1.3 mm</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is there widespread ST depression?</label><span class="answer">Yes, 11 leads</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Does the depression include I, II and V4–V6?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is the patient hypoxic or hypotensive?</label><span class="answer">Treat this first</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Post cardiac arrest?</label><span class="answer">A common and often transient cause</span></li>
+    <li><input type="checkbox" id="c6"><label for="c6">Could this be left main or triple vessel disease?</label><span class="answer">If the pattern persists once perfusion is restored</span></li>
+  </ul>
+
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why it is reciprocal</h3>
+      <p>Lead aVR sits at −150° and looks at the heart from the right shoulder. The left-sided leads are roughly opposite it, so diffuse subendocardial injury producing depression in those leads necessarily produces elevation in aVR. It is geometry, not a second lesion.</p>
+      <h3>ST depression does not localise</h3>
+      <p>LITFL makes this point explicitly. ST depression reflects subendocardial ischaemia somewhere, not a specific territory: which is why widespread depression with aVR elevation is a supply/demand picture rather than a territorial infarct.</p>
+      <h3>The one exception</h3>
+      <p>aVR elevation with ST elevation in the anteroseptal leads can indicate an anterior STEMI from a LAD occlusion proximal to the first septal branch. If the anteroseptal leads are also elevated, treat it as a STEMI.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <p class="small muted">
+    Reference: <a href="https://litfl.com/st-elevation-in-avr/" rel="noopener">LITFL: ST Elevation in aVR</a>.
+  </p>
+
+  <div class="pager">
+    <a href="../twelve/">← All 12-lead patterns</a>
+    <a href="../learn/axis.html">ECG axis explained →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-12lead.js?v=7bb9bc61"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=41065b1b"></script>
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var SPEC = "avrElevation";
+  var FOCUS = "aVR";
+  var lead = new Ecg12.Lead(document.getElementById("lead"), Ecg12Specs.get(SPEC),
+    { paused: true });
+  /* Exposed deliberately: lets the page be inspected and driven from the console, and
+     lets the build's regression tests assert the rendered lead layout. */
+  window.ecgLead = lead;
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var focusBtn = document.getElementById("btn-focus");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "\u275A\u275A Pause" : "\u25B6 Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  /* A twelve-lead is dense; animating it by default is distracting and, for
+     reduced-motion users, unhelpful. Start paused unless motion is fine. */
+  if (reduced) { lead.pause(); setPlay(false); }
+  else { lead.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () {
+    if (lead.playing) { lead.pause(); setPlay(false); }
+    else { lead.play(); setPlay(true); }
+  });
+
+  var zoomed = false;
+  focusBtn.addEventListener("click", function () {
+    zoomed = !zoomed;
+    focusBtn.setAttribute("aria-pressed", String(zoomed));
+    if (zoomed) {
+      lead.leads = [FOCUS];
+      lead.cols = 1;
+      lead.rows = 1;
+      focusBtn.textContent = "Show all 12";
+      readout.textContent = "Single lead " + FOCUS + ": the diagnostic lead for this pattern.";
+    } else {
+      lead.leads = Ecg12.PRINT_ORDER.slice();
+      lead.cols = 4;
+      lead.rows = 3;
+      focusBtn.textContent = "Zoom " + FOCUS;
+      readout.textContent = "All twelve leads, scrolling continuously.";
+    }
+    /* _resize() derives cellW and pxPerMm from cols/rows, so it must run after the
+       layout change or the single-lead view stays a quarter-width cell. */
+    lead._resize();
+    lead.draw();
+  });
+
+  var QUESTIONS = [
+  {
+    "stem": "ST elevation of 1.5 mm in aVR with 1 mm depression in I, II, aVF, V4, V5 and V6, in a patient with a systolic BP of 70. What is the mechanism?",
+    "options": [
+      "Left main STEMI requiring immediate PCI",
+      "Subendocardial ischaemia from supply/demand mismatch",
+      "Pericarditis",
+      "Normal variant"
+    ],
+    "answer": 1,
+    "why": "Widespread ST depression with reciprocal aVR elevation is a supply/demand pattern, not a territorial infarct. In a hypotensive patient the first move is to restore perfusion, blood pressure and oxygen, and then reassess."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

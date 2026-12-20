@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2:1 AV Block: ECG</title>
+<meta name="description" content="Alternating conducted and blocked P waves: and you cannot tell which type.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../rhythms/">Rhythms</a> / 2:1 AV Block</p>
+
+  <h1>2:1 AV Block</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lead II · 75 bpm · 2 P per QRS</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img" aria-label="2:1 AV Block ECG strip at 25 mm/s"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="false">Show labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <button class="ctl" id="btn-reset-cal">Clear</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points on the strip to measure between them.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p><strong>Alternating conducted and blocked P waves: and you cannot tell which type.</strong></p>
+  <p>Every second P wave is blocked. Two P waves for every QRS.</p>
+  <p>This is the block where the usual classification <strong>fails</strong>. You cannot compare two consecutive PR intervals because you only see every other one, so Mobitz I and Mobitz II cannot be told apart from this strip alone.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this strip</th></tr></thead>
+    <tbody>
+      <tr><td>Atrial rate</td><td>Around 150</td><td class="num">150 bpm</td></tr>
+      <tr><td>Ventricular rate</td><td>Half the atrial rate</td><td class="num">75 bpm</td></tr>
+      <tr><td>Ratio</td><td>2:1</td><td class="num">2:1</td></tr>
+      <tr><td>PR on conducted beats</td><td>Constant</td><td class="num">200 ms</td></tr>
+      <tr><td>Type</td><td>Cannot be determined here</td><td class="num">The teaching point</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The rule that names this rhythm:</strong> Two P waves for every QRS. Mobitz I and II are indistinguishable at 2:1: you need other ratios or a longer strip.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the strip above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Are there exactly two P waves per QRS?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Does the PR stay constant?</label><span class="answer">Yes, 200 ms</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Can you see two consecutive conducted beats?</label><span class="answer">No, that is the limitation</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is the QRS narrow or wide?</label><span class="answer">Wide favours Mobitz II</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Is the patient symptomatic?</label><span class="answer">Determines urgency</span></li>
+  </ul>
+
+  <h2>Try it yourself</h2>
+  <p>
+    Press <strong>Measure</strong> and click two points on the strip. On a regular
+    rhythm, click two adjacent R peaks to get the rate. On an irregular rhythm, do
+    several: they will not match, and that is the finding.
+  </p>
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>The 2:1 trap</h3>
+      <p>This is a genuinely important teaching point: 2:1 block cannot be classified. Describe what you see rather than forcing a label the ECG cannot give.</p>
+      <h3>Why the QRS helps</h3>
+      <p>A narrow QRS suggests AV nodal block, which behaves like Mobitz I. A wide QRS suggests infranodal disease, which behaves like Mobitz II and is more dangerous.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <div class="pager">
+    <a href="../rhythms/">← All rhythms</a>
+    <a href="../reference/">Reference values →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js"></script>
+<script src="../assets/js/ecg-rhythm-generators.js"></script>
+<script src="../assets/js/ecg-reference.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script>
+(function () {
+  var RHYTHM_ID = "twoToOneBlock";
+  var strip = new Ecg.Strip(document.getElementById("strip"), RHYTHM_ID,
+    { seconds: 6, labels: false });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var resetBtn = document.getElementById("btn-reset-cal");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  // Rhythm strips can be chaotic; respect reduced-motion by freezing instead.
+  if (reduced) { strip.freezeAt(4200); setPlay(false); } else { strip.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on
+      ? "Click one point, then another. Drag either marker to fine-tune."
+      : "Measurement off.";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (strip._calipers) {
+      strip._calipers.a = null;
+      strip._calipers.b = null;
+      strip.draw();
+      readout.textContent = "Cleared. Click two points to measure again.";
+    }
+  });
+
+  strip.onCaliperChange = function (m) {
+    if (!m) { readout.textContent = "Click a second point to measure."; return; }
+    readout.textContent =
+      m.ms + " ms  ·  " + m.smallSquares + " small squares (" + m.bigSquares +
+      " big)  ·  rate " + m.rateFrom1500 + " bpm";
+  };
+
+  var QUESTIONS = [
+  {
+    "stem": "2:1 AV block with a narrow QRS. Can you call this Mobitz I or Mobitz II?",
+    "options": [
+      "Yes, Mobitz I",
+      "Yes, Mobitz II",
+      "No :  2:1 cannot be classified from the strip",
+      "Only if symptomatic"
+    ],
+    "answer": 2,
+    "why": "You need consecutive PR intervals to separate them. At 2:1 you only see every other one."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

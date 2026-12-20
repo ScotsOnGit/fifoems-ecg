@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ecg.fifoems.app: learn to read an ECG, properly</title>
+<meta name="description" content="An ECG teaching site for students, nurses and paramedics. Every strip is drawn from a waveform model at true calibration, so you can measure it with calipers and get the textbook answer.">
+<link rel="stylesheet" href="assets/css/site.css?v=a11y-20261217">
+<style>
+  /* Landing-page only. Kept inline so the shared stylesheet stays untouched. */
+  .hero {
+    padding: 1.4rem 0 0.6rem;
+    max-width: 62ch;
+  }
+  @media (max-width: 620px) {
+    .hero { padding: 1rem 0 0.4rem; }
+    .hero .lede { font-size: 1rem; line-height: 1.55; }
+    .hero h1 { margin-bottom: 0.6rem; }
+    /* The second sentence only reinforces the first; on a phone it costs ~80px
+       of the first screen, which is where the way in should be. */
+    .lede-2 { display: none; }
+  }
+  .hero h1 {
+    font-size: clamp(1.75rem, 4.4vw, 2.5rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.7rem;
+  }
+  .hero .lede {
+    font-size: 1.06rem;
+    color: var(--ink-2);
+    line-height: 1.6;
+    margin: 0 0 0.6rem;
+  }
+  .eyebrow {
+    font: 600 0.72rem/1 var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.7rem;
+  }
+
+  .hero-strip { margin: 0.8rem 0 0.5rem; }
+  .hero-strip + .small { margin-bottom: 1rem; }
+  .home-search { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.6rem; align-items:end; max-width:42rem; margin:1rem 0 1.1rem; padding:.8rem; border:1px solid var(--line); border-radius:9px; background:var(--panel); }
+  .home-search label { display:grid; gap:.25rem; color:var(--ink-2); font-size:.85rem; }
+  .home-search input { width:100%; min-height:2.8rem; padding:.6rem .75rem; color:var(--ink); background:#080c12; border:1px solid rgba(255,255,255,.2); border-radius:6px; font:inherit; }
+  .home-search input:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .home-search button { min-height:2.8rem; }
+  @media(max-width:480px) { .home-search { grid-template-columns:1fr; } .home-search button { width:100%; } }
+
+  .doors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1rem;
+    margin: 1.6rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .doors > li {
+    display: flex;      /* make the li stretch its child to full row height */
+  }
+  .door {
+    display: flex;
+    flex-direction: column;
+    flex: 1;            /* fill the li, so all cards in a row match */
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.1rem 1.2rem 1.2rem;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .16s ease, background .16s ease, transform .16s ease;
+  }
+  .door:hover,
+  .door:focus-visible {
+    border-color: var(--accent-dim);
+    background: var(--panel-2);
+    transform: translateY(-2px);
+  }
+  .door .door-tag {
+    font: 600 0.68rem/1 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+  }
+  .door h3 {
+    margin: 0.45rem 0 0.4rem;
+    font-size: 1.08rem;
+    color: var(--ink);
+  }
+  .door p {
+    margin: 0;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  .door .go {
+    display: inline-block;
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font: 600 0.82rem/1 var(--mono);
+    color: var(--accent);
+  }
+
+  .why {
+    display: grid;
+    /* Four items. auto-fit on a wide screen made three columns, leaving a hole
+       bottom-right; pinning to two columns gives a clean 2x2. */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 2.4rem;
+    margin: 1.2rem 0 0;
+  }
+  @media (max-width: 620px) {
+    .why { grid-template-columns: 1fr; gap: 1.3rem; }
+  }
+  .why h3 {
+    font-size: 0.95rem;
+    margin: 0 0 0.4rem;
+    color: var(--ink);
+  }
+  .why p {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--ink-2);
+    line-height: 1.6;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.6rem, 1fr));
+    gap: 1.1rem 1.4rem;
+    margin: 1.4rem 0 0;
+    padding: 1.1rem 0 0;
+    border-top: 1px solid var(--line);
+    list-style: none;
+  }
+  .stats li {
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+  }
+  .stats b {
+    display: block;
+    font-size: 1.35rem;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    margin-bottom: 0.15rem;
+  }
+
+  .start-here {
+    border-left: 3px solid var(--accent);
+    background: rgba(47,168,255,.06);
+    padding: 1rem 1.2rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1.6rem 0 0;
+  }
+  .start-here p { margin: 0 0 .5rem; font-size: .93rem; color: var(--ink-2); }
+  .start-here p:last-child { margin: 0; }
+  .start-here a { font-weight: 600; }
+</style>
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href=""><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="search/" class="site-search-link">Search</a>
+      <a href="learn/">Learn</a>
+      <a href="rhythms/">Rhythms</a>
+      <a href="twelve/">12-lead</a>
+      <a href="practice/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <section class="hero">
+    <p class="eyebrow">ECG interpretation · measured, not guessed</p>
+    <h1>Learn to read an ECG, properly.</h1>
+    <p class="lede">
+      Most ECG teaching shows you a picture and tells you the answer. This one
+      gives you the numbers: every strip is drawn from a waveform model at true
+      calibration, 25&nbsp;mm/s, 10&nbsp;mm/mV, so calipers give you the reading
+      the textbook gives you.
+    </p>
+    <p class="lede lede-2">
+      Prove the rate is 80 and the QRS is 80&nbsp;ms from the paper, rather than
+      trusting a caption.
+    </p>
+    <form class="home-search" role="search" action="search/" method="get">
+      <label for="home-search-input">Looking for a rhythm, lead or ECG finding?
+        <input id="home-search-input" name="q" type="search" placeholder="e.g. AF, aVR, long QT" autocomplete="off">
+      </label>
+      <button class="ctl" type="submit">Search</button>
+    </form>
+  </section>
+
+  <div class="strip-card hero-strip">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img"
+        aria-label="Animated six-second lead II ECG strip showing normal sinus rhythm at 80 beats per minute."></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="true">Hide labels</button>
+      <span class="ctl-note">Normal sinus rhythm · 80 bpm · 25 mm/s · 10 mm/mV</span>
+    </div>
+  </div>
+
+  <p class="small muted" style="margin-top:.7rem">
+    Same engine as every other page, true 25&nbsp;mm/s. The labels mark P, QRS
+    and T: turn them off and measure it yourself.
+  </p>
+
+  <h2 style="margin-top:1.2rem">Pick your way in</h2>
+  <p class="small muted">Choose a route for what you need today. Start with the foundations, look up a pattern, or practise without prompts.</p>
+
+  <ul class="doors">
+    <li>
+      <a class="door" href="learn/">
+        <span class="door-tag">Start from the beginning</span>
+        <h3>The Learn path</h3>
+        <p>The paper, speed and calibration, lead placement, rate, intervals and axis.
+           Short lessons in order, each built on the last. About 45 minutes end to end.</p>
+        <span class="go">Start learning →</span>
+      </a>
+    </li>
+    <li>
+      <a class="door" href="rhythms/">
+        <span class="door-tag">30 rhythms</span>
+        <h3>Rhythm library</h3>
+        <p>Sinus rhythms, blocks, tachycardias, ectopics (PAC, PJC, interpolated PVC), paced rhythms and arrest.
+           Each one animated, each with its measurements and what distinguishes it.</p>
+        <span class="go">Browse rhythms →</span>
+      </a>
+    </li>
+    <li>
+      <a class="door" href="twelve/">
+        <span class="door-tag">41 patterns</span>
+        <h3>12-lead library</h3>
+        <p>Full twelve-lead printouts in standard format: infarction by territory,
+           bundle branch blocks, hypertrophy, Brugada, Wellens, digoxin, and more.</p>
+        <span class="go">Browse 12-leads →</span>
+      </a>
+    </li>
+    <li>
+      <a class="door" href="practice/unknowns.html">
+        <span class="door-tag">67 unknowns</span>
+        <h3>Practice</h3>
+        <p>An unnamed strip, forty possible answers, no time limit. Commit to an
+           answer and it tells you what it was, why, and the numbers that gave it away.</p>
+        <span class="go">Test yourself →</span>
+      </a>
+    </li>
+    <li>
+      <a class="door" href="practice/case-library.html">
+        <span class="door-tag">Clinical scenarios</span>
+        <h3>Case practice</h3>
+        <p>Work from the presentation through rate, ECG features, diagnosis and a written summary, with optional guidance and self-review.</p>
+        <span class="go">Choose a case →</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="start-here">
+    <p><strong>Never read an ECG before?</strong> Start with
+      <a href="learn/01-the-paper.html">the paper</a>. Five minutes, and everything
+      else on this site stops being a mystery. Without it you are memorising shapes.</p>
+    <p><strong>Already working, just rusty?</strong> Go straight to
+      <a href="practice/unknowns.html">the unknowns</a>. Being wrong there teaches you
+      more in ten minutes than an hour of reading.</p>
+  </div>
+
+  <h2>Why these strips are different</h2>
+
+  <div class="why">
+    <div>
+      <h3>Nothing is hand-drawn</h3>
+      <p>Each trace is generated from a cardiac model: a P wave, a QRS, a T wave, at
+         stated durations and voltages. The strip and the numbers in the text come from
+         the same source, so they cannot disagree.</p>
+    </div>
+    <div>
+      <h3>A 12-lead is one heart, twelve views</h3>
+      <p>The twelve leads are not twelve drawings. They are a single electrical vector
+         projected onto twelve axes, which is why Einthoven's and Goldberger's laws hold
+         exactly on these pages: because they are being computed.</p>
+    </div>
+    <div>
+      <h3>Where practice varies, it says so</h3>
+      <p>Adult normal rate is quoted here as 50–100&nbsp;bpm because that is what LITFL
+         states, with the commonly taught 60–100 alongside. One number presented as
+         universal truth is how people get caught out.</p>
+    </div>
+    <div>
+      <h3>Written by someone who has to decide</h3>
+      <p>By a paramedic, for people who have to act on a strip at 3&nbsp;a.m. The
+         clinical notes say what matters prehospital and what is only worth noticing.</p>
+    </div>
+  </div>
+
+  <ul class="stats">
+    <li><b>30</b>rhythm pages</li>
+    <li><b>41</b>twelve-lead patterns</li>
+    <li><b>67</b>practice unknowns</li>
+    <li><b>25 mm/s</b>true calibration</li>
+    <li><b>201/201</b>criteria verified</li>
+  </ul>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="reference/">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="">Home</a> ·
+      <a href="learn/">Learn</a> ·
+      <a href="rhythms/">Rhythms</a> ·
+      <a href="twelve/">12-lead</a> ·
+      <a href="reference/">References</a> ·
+      <a href="practice/">Practice</a> ·
+      <a href="sources/">Sources</a> · <a href="feedback/">Feedback</a>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/js/ecg-renderer.js?v=5a55a8d1"></script>
+<script>
+(function () {
+  /* The canvas height is 40 mm of paper at pxPerMm = width / (seconds * 25), so a
+   * LONGER window means a SMALLER pxPerMm and a SHORTER canvas. 6 s was 42% of the
+   * viewport and pushed the four entry points below the fold; 10 s renders it as a
+   * compact banner while keeping exactly 25 mm/s calibration. */
+  var strip = new Ecg.Strip(document.getElementById("strip"), "nsr",
+    { seconds: 10, labels: true });
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  function setPlay(p) { playBtn.textContent = p ? "❚❚ Pause" : "▶ Play"; playBtn.setAttribute("aria-pressed", String(p)); }
+  if (reduced) {
+    strip.freezeAt(4200);
+    setPlay(false);
+  } else {
+    strip.play();
+    setPlay(true);
+  }
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.textContent = strip.opts.labels ? "Hide labels" : "Show labels";
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,450 @@
+/* ecg.fifoems.app: site styles
+   Dark by design: the strips are blue-on-black and a light page would fight them.
+   Contrast checked for WCAG AA on body text. */
+
+:root {
+  --bg: #07090d;
+  --panel: #0d1219;
+  --panel-2: #121a24;
+  --line: #1d2836;
+  --ink: #e8eef6;
+  --ink-2: #a8b6c8;
+  --ink-3: #8b9cb3;
+  --accent: #2fa8ff;
+  --accent-dim: #1b6ba8;
+  --warm: #ffd666;
+  --good: #4ade80;
+  --bad: #f87171;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --maxw: 68rem;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: #6cc4ff; }
+
+.skip-link {
+  position: fixed;
+  top: -5rem;
+  left: 1rem;
+  z-index: 1000;
+  padding: .65rem .9rem;
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus { top: .5rem; color: var(--bg); outline: 3px solid var(--accent); outline-offset: 2px; }
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.5em; letter-spacing: -0.015em; }
+h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); }
+h2 { font-size: clamp(1.25rem, 2.5vw, 1.6rem); margin-top: 2em; }
+h3 { font-size: 1.1rem; margin-top: 1.5em; }
+
+p { margin: 0 0 1em; max-width: 62ch; }
+
+/* ---------------------------------------------------------------- layout */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
+
+header.site {
+  border-bottom: 1px solid var(--line);
+  padding: 0.9rem 0;
+  position: sticky;
+  top: 0;
+  background: rgba(7, 9, 13, 0.92);
+  backdrop-filter: blur(8px);
+  z-index: 50;
+}
+header.site .wrap {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.brand {
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.brand .pip {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+nav.main { display: flex; gap: 1.25rem; margin-left: auto; flex-wrap: wrap; }
+nav.main a {
+  color: var(--ink-2);
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+/* On phones the five links do not fit on one line, and wrapping left "Practice"
+ * stranded alone on a second row under the others. Let the nav sit on ONE line and
+ * scroll horizontally instead -- it stays a single row and every target keeps a
+ * full-height tap area. */
+@media (max-width: 620px) {
+  header.site .wrap {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+  nav.main {
+    margin-left: 0;
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  nav.main::-webkit-scrollbar { display: none; }
+  /* A soft fade on the right edge so it is obvious the row continues off-screen.
+     Without it the last link is simply clipped and looks broken. */
+  nav.main {
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent 100%);
+  }
+  nav.main a {
+    flex: 0 0 auto;
+    padding: 0.55rem 0.7rem;   /* comfortable tap target */
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+  nav.main a:first-child { padding-left: 0; }
+}
+nav.main a:hover, nav.main a[aria-current="page"] { color: var(--ink); }
+
+
+main { padding: 2.5rem 0 5rem; }
+
+.crumbs {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  margin-bottom: 1.25rem;
+}
+.crumbs a { color: var(--ink-3); text-decoration: none; }
+.crumbs a:hover { color: var(--accent); }
+
+/* ------------------------------------------------------------------ strip */
+.strip-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 1.75rem 0;
+}
+.strip-canvas-holder { position: relative; background: #000; }
+.strip-canvas-holder canvas { display: block; width: 100%; touch-action: none; }
+
+.strip-controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0.7rem 0.9rem;
+  border-top: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+button.ctl {
+  font: inherit;
+  font-size: 0.85rem;
+  background: #17222f;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+button.ctl:hover { background: #1e2c3c; border-color: var(--accent-dim); }
+button.ctl[aria-pressed="true"] {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: #fff;
+}
+.ctl-note { font-family: var(--mono); font-size: 0.75rem; color: var(--ink-3); margin-left: auto; }
+
+.readout {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--warm);
+  min-height: 1.4em;
+  padding: 0.5rem 0.9rem;
+  border-top: 1px solid var(--line);
+  background: #0a0f15;
+}
+
+/* ----------------------------------------------------------------- panels */
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 1.25rem 1.4rem;
+  margin: 1.5rem 0;
+}
+.panel h2 { margin-top: 0; }
+.panel > :last-child { margin-bottom: 0; }
+
+details.deepen {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0 1.4rem;
+  margin: 1.5rem 0;
+  background: var(--panel);
+}
+details.deepen summary {
+  cursor: pointer;
+  padding: 1rem 0;
+  font-weight: 600;
+  color: var(--accent);
+  list-style: none;
+}
+details.deepen summary::-webkit-details-marker { display: none; }
+details.deepen summary::before { content: "▸ "; }
+details.deepen[open] summary::before { content: "▾ "; }
+details.deepen .body { padding-bottom: 1.25rem; }
+details.deepen .body > :last-child { margin-bottom: 0; }
+details.deepen[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
+
+/* ---------------------------------------------------------------- checklist */
+ul.checklist { list-style: none; padding: 0; margin: 1rem 0; }
+ul.checklist li {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.75rem;
+  align-items: baseline;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+}
+ul.checklist li:last-child { border-bottom: 0; }
+ul.checklist input[type="checkbox"] {
+  width: 1.05rem; height: 1.05rem;
+  accent-color: var(--accent);
+  margin: 0;
+}
+ul.checklist .answer {
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+ul.checklist label { cursor: pointer; }
+
+/* ------------------------------------------------------------------- quiz */
+.quiz-q { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+.quiz-q:last-child { border-bottom: 0; }
+.quiz-q p.stem { font-weight: 600; margin-bottom: 0.6rem; }
+.quiz-opts { display: grid; gap: 0.4rem; }
+.quiz-opts button {
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  background: #131c27;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+}
+.quiz-opts button:hover { border-color: var(--accent-dim); }
+.quiz-opts button.correct { border-color: var(--good); background: rgba(74,222,128,0.12); }
+.quiz-opts button.wrong { border-color: var(--bad); background: rgba(248,113,113,0.12); }
+.quiz-fb { font-size: 0.9rem; color: var(--ink-2); margin-top: 0.5rem; min-height: 1.3em; }
+
+/* ----------------------------------------------------------------- tables */
+table.ref {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  margin: 1rem 0;
+}
+table.ref th, table.ref td {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+table.ref th { color: var(--ink-2); font-weight: 600; }
+table.ref td.num { font-family: var(--mono); color: var(--accent); }
+
+/* ------------------------------------------------------------------ notes */
+.callout {
+  border-left: 3px solid var(--accent);
+  background: rgba(47, 168, 255, 0.07);
+  padding: 0.9rem 1.1rem;
+  border-radius: 0 8px 8px 0;
+  margin: 1.25rem 0;
+  font-size: 0.95rem;
+}
+.callout.warn {
+  border-left-color: var(--warm);
+  background: rgba(255, 214, 102, 0.07);
+}
+.callout p:last-child { margin-bottom: 0; }
+
+.muted { color: var(--ink-3); }
+.small { font-size: 0.88rem; }
+code { font-family: var(--mono); font-size: 0.9em; background: var(--panel-2); padding: 0.1em 0.35em; border-radius: 4px; }
+
+footer.site {
+  border-top: 1px solid var(--line);
+  padding: 2rem 0;
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+
+/* -------------------------------------------------------------- next/prev */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+}
+
+/* --------------------------------------------------------- reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+@media (max-width: 620px) {
+  main { padding: 1.5rem 0 3rem; }
+  .strip-controls { font-size: 0.8rem; }
+  .ctl-note { display: none; }
+  ul.checklist li { grid-template-columns: auto 1fr; }
+  ul.checklist .answer { grid-column: 2; }
+}
+
+/* ---------------------------------------------------------------- 12-lead pages */
+/* A 12-lead needs far more vertical room than a rhythm strip: three rows of four
+   cells. Fixed height keeps the aspect ratio sane so the paper scale is stable. */
+.strip-canvas-holder.twelve {
+  aspect-ratio: auto;
+  height: min(70vh, 620px);
+}
+.strip-canvas-holder.twelve canvas {
+  width: 100%;
+  height: 100%;
+}
+
+/* Axis diagram page */
+.axis-figure {
+  margin: 1.5rem 0;
+}
+.axis-figure svg {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+.axis-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--muted, #8b9bb0);
+  margin-top: 0.6rem;
+}
+.axis-legend span::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  margin-right: 0.35rem;
+  vertical-align: 0;
+  background: currentColor;
+}
+.axis-legend .normal::before { background: #2fa8ff; }
+.axis-legend .lad::before { background: #ffb347; }
+.axis-legend .rad::before { background: #ff7a7a; }
+.axis-legend .extreme::before { background: #c76bff; }
+
+/* Two-column comparison for normal vs abnormal */
+.compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin: 1.2rem 0;
+}
+.compare > div {
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+}
+.compare h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted, #8b9bb0);
+}
+@media (max-width: 620px) {
+  .compare { grid-template-columns: 1fr; }
+}
+
+/* Marks a pattern that is newer than the rest of the library. Precordial swirl was
+   coined in 2022 and published in 2025, so it deserves to be visibly flagged rather
+   than sitting silently alongside patterns in the textbooks for decades. */
+.badge-new {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #07090d;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+/* Source-status badges. "verify" is deliberately visible rather than hidden: a
+   link that has not been checked against the live page should say so, not look
+   identical to one that has. */
+.badge-ok {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #9fe8b0;
+  border: 1px solid #2f6b40;
+  background: #0f2016;
+  white-space: nowrap;
+}
+.badge-todo {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #ffcf7a;
+  border: 1px solid #7a5a1f;
+  background: #241a08;
+  white-space: nowrap;
+}

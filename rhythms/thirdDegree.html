@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third-Degree (Complete) AV Block: ECG</title>
+<meta name="description" content="The atria and the ventricles are beating independently.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../rhythms/">Rhythms</a> / Third-Degree (Complete) AV Block</p>
+
+  <h1>Third-Degree (Complete) AV Block</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lead II · atria 92/min · ventricles 38/min</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img" aria-label="Third-Degree (Complete) AV Block ECG strip at 25 mm/s"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="false">Show labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <button class="ctl" id="btn-reset-cal">Clear</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points on the strip to measure between them.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p><strong>The atria and the ventricles are beating independently.</strong></p>
+  <p>Look for P waves marching through at their own rate, including through the QRS complexes and T waves, with no relationship to them at all.</p>
+  <p>The ventricles are driven by an escape rhythm from below the block. That is why the QRS is <strong>wide</strong> and the ventricular rate is slow and perfectly regular.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this strip</th></tr></thead>
+    <tbody>
+      <tr><td>P waves</td><td>Regular, ~92/min</td><td class="num">Independent of QRS</td></tr>
+      <tr><td>QRS complexes</td><td>Regular, ~38/min</td><td class="num">Wide (150 ms), escape rhythm</td></tr>
+      <tr><td>P to QRS relationship</td><td>None</td><td class="num">P waves walk through the QRS</td></tr>
+      <tr><td>Ventricular rhythm</td><td>Escape</td><td class="num">Idioventricular</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The rule that names this rhythm:</strong> Complete AV dissociation. The atria and ventricles each have their own pacemaker, running at different rates with no relationship.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the strip above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Are the P waves regular?</label><span class="answer">Yes, ~92/min</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Are the QRS complexes regular?</label><span class="answer">Yes, ~38/min</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is the PR interval constant?</label><span class="answer">No, it varies randomly</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Can you see P waves deforming the QRS and T?</label><span class="answer">Yes, that is AV dissociation</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Is the QRS wide?</label><span class="answer">Yes, 150 ms: an escape rhythm</span></li>
+  </ul>
+
+  <h2>Try it yourself</h2>
+  <p>
+    Press <strong>Measure</strong> and click two points on the strip. On a regular
+    rhythm, click two adjacent R peaks to get the rate. On an irregular rhythm, do
+    several: they will not match, and that is the finding.
+  </p>
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why it is dangerous</h3>
+      <p>Ventricular escape rhythms are slow and unreliable. Cardiac output depends on them, and they can fail. Third-degree block is a medical emergency and usually a pacing indication.</p>
+      <h3>How to spot it when it is subtle</h3>
+      <p>Look for P waves where they should not be: notching on a T wave, a bump before the QRS that moves relative to it, or P waves at a rate that does not match the QRS at all. March out the P waves with a piece of paper.</p>
+      <h3>Where the escape comes from</h3>
+      <p>A narrow-complex escape at 40–60 suggests a junctional escape (block at the AV node, better prognosis). A wide-complex escape at 20–40 suggests a ventricular escape (block below the His, worse).</p>
+      <h3>Causes</h3>
+      <p>Anterior MI, degenerative conduction disease (Lev's or Lenègre's disease), aortic valve disease, cardiac surgery, Lyme disease, digoxin toxicity.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <div class="pager">
+    <a href="../rhythms/">← All rhythms</a>
+    <a href="../reference/">Reference values →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js"></script>
+<script src="../assets/js/ecg-rhythm-generators.js"></script>
+<script src="../assets/js/ecg-reference.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script>
+(function () {
+  var RHYTHM_ID = "thirdDegree";
+  var strip = new Ecg.Strip(document.getElementById("strip"), RHYTHM_ID,
+    { seconds: 6, labels: false });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var resetBtn = document.getElementById("btn-reset-cal");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  // Rhythm strips can be chaotic; respect reduced-motion by freezing instead.
+  if (reduced) { strip.freezeAt(4200); setPlay(false); } else { strip.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on
+      ? "Click one point, then another. Drag either marker to fine-tune."
+      : "Measurement off.";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (strip._calipers) {
+      strip._calipers.a = null;
+      strip._calipers.b = null;
+      strip.draw();
+      readout.textContent = "Cleared. Click two points to measure again.";
+    }
+  });
+
+  strip.onCaliperChange = function (m) {
+    if (!m) { readout.textContent = "Click a second point to measure."; return; }
+    readout.textContent =
+      m.ms + " ms  ·  " + m.smallSquares + " small squares (" + m.bigSquares +
+      " big)  ·  rate " + m.rateFrom1500 + " bpm";
+  };
+
+  var QUESTIONS = [
+  {
+    "stem": "P waves occur regularly at 92/min and QRS complexes occur regularly at 38/min. The PR interval varies randomly and P waves can be seen deforming the T waves. What is it?",
+    "options": [
+      "Mobitz II",
+      "Third-degree AV block",
+      "Sinus bradycardia with ectopy",
+      "Atrial fibrillation"
+    ],
+    "answer": 1,
+    "why": "Two independent, regular rhythms at different rates with no fixed PR relationship is complete AV dissociation :  third-degree block."
+  },
+  {
+    "stem": "What does a wide QRS escape rhythm in complete heart block suggest about the level of the block?",
+    "options": [
+      "It is at the AV node",
+      "It is below the His bundle",
+      "It is in the sinus node",
+      "There is no block"
+    ],
+    "answer": 1,
+    "why": "A wide escape means the pacemaker is in the ventricles, so the block is below the His bundle. That is less stable and carries a worse prognosis than a junctional escape."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

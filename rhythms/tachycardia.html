@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinus Tachycardia: ECG</title>
+<meta name="description" content="Sinus rhythm running fast. The beat shape is preserved.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../rhythms/">Rhythms</a> / Sinus Tachycardia</p>
+
+  <h1>Sinus Tachycardia</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lead II · 126 bpm</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img" aria-label="Sinus Tachycardia ECG strip at 25 mm/s"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="false">Show labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <button class="ctl" id="btn-reset-cal">Clear</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points on the strip to measure between them.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p><strong>Sinus rhythm running fast. The beat shape is preserved.</strong></p>
+  <p>P, QRS and T are all there and in the right order, just packed closer together. At this rate the T wave of one beat can start to crowd the P wave of the next.</p>
+  <p>The giveaway that it is still sinus: an upright P wave before every QRS in lead II, and a QRS that stays narrow.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this strip</th></tr></thead>
+    <tbody>
+      <tr><td>Rate</td><td>Over 100 bpm</td><td class="num">126 bpm here</td></tr>
+      <tr><td>P waves</td><td>Present but may merge with the preceding T</td><td class="num">Visible before each QRS</td></tr>
+      <tr><td>PR interval</td><td>120–200 ms</td><td class="num">140 ms</td></tr>
+      <tr><td>QRS</td><td>Under 120 ms</td><td class="num">76 ms</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The rule that names this rhythm:</strong> Sinus rhythm at over 100 bpm. It is a sign, not a diagnosis: something is driving the sinus node.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the strip above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is there a P wave before every QRS?</label><span class="answer">Yes, upright in II</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is the QRS narrow?</label><span class="answer">76 ms: supraventricular</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is the rate over 100?</label><span class="answer">126 bpm</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is the rhythm regular?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Can you see what is driving it?</label><span class="answer">Look for fever, pain, hypovolaemia, hypoxia, anxiety, drugs</span></li>
+  </ul>
+
+  <h2>Try it yourself</h2>
+  <p>
+    Press <strong>Measure</strong> and click two points on the strip. On a regular
+    rhythm, click two adjacent R peaks to get the rate. On an irregular rhythm, do
+    several: they will not match, and that is the finding.
+  </p>
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Always look for the cause</h3>
+      <p>Sinus tachycardia is almost never the diagnosis: it is the answer to a question you have not asked yet. Fever, pain, hypovolaemia, hypoxia, sepsis, pulmonary embolism, anaemia, thyrotoxicosis, stimulants and withdrawal all produce it. Treat the cause, not the rate.</p>
+      <h3>Why you do not slow it</h3>
+      <p>Blunting a compensatory tachycardia with a beta-blocker in an undifferentiated patient can remove the only thing keeping their cardiac output up. In a bleeding patient that is dangerous.</p>
+      <h3>Rate limits</h3>
+      <p>The maximum sinus rate is roughly 220 minus age: around 190 in a 30-year-old. A regular narrow-complex tachycardia at 200 is unlikely to be sinus and should prompt a look for SVT or flutter.</p>
+      <h3>Distinguish it from</h3>
+      <p>SVT (usually abrupt onset and offset, rate often 150–220, P waves hidden), atrial flutter with 2:1 block (rate close to 150, sawtooth baseline) and atrial tachycardia.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <div class="pager">
+    <a href="../rhythms/">← All rhythms</a>
+    <a href="../reference/">Reference values →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js"></script>
+<script src="../assets/js/ecg-rhythm-generators.js"></script>
+<script src="../assets/js/ecg-reference.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script>
+(function () {
+  var RHYTHM_ID = "tachycardia";
+  var strip = new Ecg.Strip(document.getElementById("strip"), RHYTHM_ID,
+    { seconds: 6, labels: false });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var resetBtn = document.getElementById("btn-reset-cal");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  // Rhythm strips can be chaotic; respect reduced-motion by freezing instead.
+  if (reduced) { strip.freezeAt(4200); setPlay(false); } else { strip.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on
+      ? "Click one point, then another. Drag either marker to fine-tune."
+      : "Measurement off.";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (strip._calipers) {
+      strip._calipers.a = null;
+      strip._calipers.b = null;
+      strip.draw();
+      readout.textContent = "Cleared. Click two points to measure again.";
+    }
+  });
+
+  strip.onCaliperChange = function (m) {
+    if (!m) { readout.textContent = "Click a second point to measure."; return; }
+    readout.textContent =
+      m.ms + " ms  ·  " + m.smallSquares + " small squares (" + m.bigSquares +
+      " big)  ·  rate " + m.rateFrom1500 + " bpm";
+  };
+
+  var QUESTIONS = [
+  {
+    "stem": "A 34-year-old has a rate of 128, narrow QRS, and an upright P before every QRS in lead II. He is febrile with a temperature of 39.2\u00b0C. What is the priority?",
+    "options": [
+      "Give a beta-blocker to slow the rate",
+      "Find and treat the cause of the fever",
+      "Cardiovert",
+      "Give adenosine"
+    ],
+    "answer": 1,
+    "why": "This is sinus tachycardia secondary to fever. It is compensatory and appropriate. Treating the cause resolves the rate; blocking it removes a useful physiological response."
+  },
+  {
+    "stem": "At what point does a sinus rhythm stop being sinus tachycardia and start suggesting something else?",
+    "options": [
+      "Above 100 bpm",
+      "Above 150 bpm",
+      "When the rate approaches 220 minus age",
+      "When the QRS widens"
+    ],
+    "answer": 2,
+    "why": "Maximum sinus rate is approximately 220 minus age. Above that, the SA node cannot keep up and the rhythm is almost certainly not sinus."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

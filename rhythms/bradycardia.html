@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sinus Bradycardia: ECG</title>
+<meta name="description" content="The same rhythm as normal sinus, running slowly.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../rhythms/">Rhythms</a> / Sinus Bradycardia</p>
+
+  <h1>Sinus Bradycardia</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lead II · 44 bpm</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img" aria-label="Sinus Bradycardia ECG strip at 25 mm/s"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="false">Show labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <button class="ctl" id="btn-reset-cal">Clear</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points on the strip to measure between them.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p><strong>The same rhythm as normal sinus, running slowly.</strong></p>
+  <p>Every beat is shaped normally, P, then QRS, then T, but they arrive <strong>less often</strong>. Nothing about the beat itself is wrong; only the rate.</p>
+  <p>Because the rate is under 60 bpm, there is a long flat stretch between the T wave and the next P wave. That gap is where you confirm the diagnosis: no extra P waves hiding in it, no escape beats.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this strip</th></tr></thead>
+    <tbody>
+      <tr><td>Rate</td><td>Under 60 bpm</td><td class="num">44 bpm here</td></tr>
+      <tr><td>P waves</td><td>Present, upright in II</td><td class="num">1:1 with every QRS</td></tr>
+      <tr><td>PR interval</td><td>120–200 ms</td><td class="num">160 ms</td></tr>
+      <tr><td>QRS</td><td>70–100 ms</td><td class="num">80 ms</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The rule that names this rhythm:</strong> Sinus rhythm at under 60 bpm. All the sinus criteria hold, P before every QRS, upright in II, constant PR, the impulse is just firing slowly.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the strip above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is every QRS preceded by a P wave?</label><span class="answer">Yes, 1:1</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is the PR constant?</label><span class="answer">160 ms, no drift</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is the rate below 60?</label><span class="answer">44 bpm</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is the QRS narrow?</label><span class="answer">80 ms</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Are there pauses with no P wave in them?</label><span class="answer">No, pure slow sinus</span></li>
+  </ul>
+
+  <h2>Try it yourself</h2>
+  <p>
+    Press <strong>Measure</strong> and click two points on the strip. On a regular
+    rhythm, click two adjacent R peaks to get the rate. On an irregular rhythm, do
+    several: they will not match, and that is the finding.
+  </p>
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why it happens</h3>
+      <p>The sinus node fires slowly. Common causes: high vagal tone in fit people and during sleep, drugs (beta-blockers, digoxin, morphine), hypothermia, hypothyroidism, raised intracranial pressure, and inferior myocardial infarction where the right coronary artery supplies the SA node.</p>
+      <h3>When it is not a problem</h3>
+      <p>A resting 48 in a trained endurance athlete is physiology, not disease. The number matters far less than whether the patient is perfusing: look at the patient, not the monitor.</p>
+      <h3>When it is</h3>
+      <p>Symptomatic bradycardia, dizziness, syncope, hypotension, ischaemic chest pain, altered mental state, is treated as a problem regardless of the number. That is the point at which atropine is considered under most protocols.</p>
+      <h3>Distinguish it from</h3>
+      <p>Junctional rhythm (no P waves, or inverted P with a short PR) and second-degree block (P waves that do not conduct). Both look slow but are different mechanisms with different implications.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <div class="pager">
+    <a href="../rhythms/">← All rhythms</a>
+    <a href="../reference/">Reference values →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js"></script>
+<script src="../assets/js/ecg-rhythm-generators.js"></script>
+<script src="../assets/js/ecg-reference.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script>
+(function () {
+  var RHYTHM_ID = "bradycardia";
+  var strip = new Ecg.Strip(document.getElementById("strip"), RHYTHM_ID,
+    { seconds: 6, labels: false });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var resetBtn = document.getElementById("btn-reset-cal");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  // Rhythm strips can be chaotic; respect reduced-motion by freezing instead.
+  if (reduced) { strip.freezeAt(4200); setPlay(false); } else { strip.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on
+      ? "Click one point, then another. Drag either marker to fine-tune."
+      : "Measurement off.";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (strip._calipers) {
+      strip._calipers.a = null;
+      strip._calipers.b = null;
+      strip.draw();
+      readout.textContent = "Cleared. Click two points to measure again.";
+    }
+  });
+
+  strip.onCaliperChange = function (m) {
+    if (!m) { readout.textContent = "Click a second point to measure."; return; }
+    readout.textContent =
+      m.ms + " ms  ·  " + m.smallSquares + " small squares (" + m.bigSquares +
+      " big)  ·  rate " + m.rateFrom1500 + " bpm";
+  };
+
+  var QUESTIONS = [
+  {
+    "stem": "A fit 28-year-old cyclist has a resting rate of 46 bpm, is asymptomatic, and the strip shows normal P-QRS-T complexes. What is the rhythm?",
+    "options": [
+      "Second-degree AV block",
+      "Sinus bradycardia",
+      "Junctional rhythm",
+      "Sinus arrest"
+    ],
+    "answer": 1,
+    "why": "P before every QRS with a constant PR at a rate under 60 is sinus bradycardia. It is a rate description, not a disease :  in a trained athlete it is normal physiology."
+  },
+  {
+    "stem": "What is the single most important thing to assess in sinus bradycardia?",
+    "options": [
+      "The exact rate",
+      "Whether the patient is perfusing adequately",
+      "The QRS width",
+      "Whether the T waves are upright"
+    ],
+    "answer": 1,
+    "why": "Bradycardia is treated because of its effect on the patient, not because of the number. An asymptomatic 45 needs nothing; a symptomatic 55 may need atropine."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "_comment": "Sources for pages that are hand-written rather than generated from rhythms-data.js or twelve-data.js. The generators skip these (NSR is richer than the template), so their source records live here. Keep this in sync by hand when those pages change.",
+  "rhythms": [
+    {
+      "id": "nsr",
+      "title": "Normal Sinus Rhythm",
+      "group": "sinus",
+      "src": {
+        "url": "https://litfl.com/normal-sinus-rhythm-ecg-library/",
+        "label": "LITFL :  Normal Sinus Rhythm",
+        "verified": true
+      }
+    }
+  ]
+}

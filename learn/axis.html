@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECG axis explained, why it matters, ECG</title>
+<meta name="description" content="What cardiac axis is, why it is worth learning, how it changes from birth to old age, what causes deviation, and when it changes your prehospital management.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/" aria-current="page">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../practice/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../learn/">Learn</a> / ECG axis</p>
+
+  <h1>ECG axis, and why it is worth ten minutes</h1>
+  <p class="muted" style="margin-top:-0.5rem">
+    What it is · why it helps · how it changes with age · what causes it to move · when it matters prehospital
+  </p>
+
+  <h2>What axis actually is</h2>
+
+  <p>
+    Axis is <strong>the average direction of ventricular depolarisation</strong>, expressed as an
+    angle on a circle. That is the whole idea. Everything else on this page follows from it.
+  </p>
+
+  <p>
+    Because the left ventricle is much larger than the right, the normal heart depolarises
+    <strong>downward and towards the patient's left</strong>. On the standard circle that is around
+    +60°. Each limb lead sits at a fixed angle and simply reports how much of that wavefront is
+    pointing towards it. A lead pointing the same way as the current records a big upward
+    deflection; one pointing away records a downward one.
+  </p>
+
+  <p>
+    This is why axis is not a separate thing to memorise: it is the <em>same</em> information the
+    limb leads already contain, just described as a direction instead of as twelve separate squiggles.
+  </p>
+
+  <div class="axis-figure">
+    <svg viewBox="0 0 400 400" role="img" aria-label="Hexaxial reference system showing the six limb lead axes and the normal axis range from minus 30 to plus 90 degrees">
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 Z" fill="#2fa8ff"/>
+        </marker>
+      </defs>
+
+      <!-- Normal axis wedge: -30 deg to +90 deg, swept through 0 -->
+      <path d="M200.0,200.0 L329.9,125.0 A150.0,150.0 0 0,1 200.0,350.0 Z" fill="rgba(47,168,255,0.10)" stroke="rgba(47,168,255,0.45)" stroke-width="1"/>
+
+      <!-- Reference circles -->
+      <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+      <circle cx="200" cy="200" r="4" fill="#8b9bb0"/>
+
+      <!-- The six limb lead axes, each drawn through the centre -->
+      <line x1="50.0" y1="200.0" x2="350.0" y2="200.0" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+      <line x1="125.0" y1="70.1" x2="275.0" y2="329.9" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+      <line x1="275.0" y1="70.1" x2="125.0" y2="329.9" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+      <line x1="70.1" y1="275.0" x2="329.9" y2="125.0" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+      <line x1="329.9" y1="275.0" x2="70.1" y2="125.0" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+      <line x1="200.0" y1="50.0" x2="200.0" y2="350.0" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+
+      <!-- The normal cardiac axis at +60 degrees -->
+      <line x1="200.0" y1="200.0" x2="269.0" y2="319.5" stroke="#2fa8ff" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+      <!-- Lead labels at each positive end -->
+      <text x="372" y="204" fill="#8b9bb0" font-size="12" text-anchor="middle" font-family="ui-monospace, monospace">I</text>
+      <text x="286" y="353" fill="#8b9bb0" font-size="12" text-anchor="middle" font-family="ui-monospace, monospace">II</text>
+      <text x="114" y="353" fill="#8b9bb0" font-size="12" text-anchor="middle" font-family="ui-monospace, monospace">III</text>
+      <text x="349" y="118" fill="#8b9bb0" font-size="12" text-anchor="middle" font-family="ui-monospace, monospace">aVL</text>
+      <text x="51" y="118" fill="#8b9bb0" font-size="12" text-anchor="middle" font-family="ui-monospace, monospace">aVR</text>
+      <text x="200" y="376" fill="#8b9bb0" font-size="12" text-anchor="middle" font-family="ui-monospace, monospace">aVF</text>
+
+      <!-- Key degree markers -->
+      <text x="343" y="118" fill="#5a6879" font-size="10" text-anchor="middle" font-family="ui-monospace, monospace">−30°</text>
+      <text x="365" y="200" fill="#5a6879" font-size="10" text-anchor="middle" font-family="ui-monospace, monospace">0°</text>
+      <text x="200" y="365" fill="#5a6879" font-size="10" text-anchor="middle" font-family="ui-monospace, monospace">+90°</text>
+
+      <!-- Callout on the vector -->
+      <text x="255" y="268" fill="#2fa8ff" font-size="11" font-weight="600" font-family="ui-monospace, monospace">normal</text>
+      <text x="255" y="282" fill="#2fa8ff" font-size="11" font-weight="600" font-family="ui-monospace, monospace">axis</text>
+    </svg>
+    <p class="axis-legend">
+      <span class="normal">Normal −30° to +90°</span>
+      <span class="lad">Left deviation &lt; −30°</span>
+      <span class="rad">Right deviation &gt; +90°</span>
+    </p>
+  </div>
+
+  <div class="callout">
+    <p>
+      <strong>The normal range is −30° to +90°, not 0° to +90°.</strong>
+      That wider leftward allowance matters. An axis of −20° is normal and common in healthy
+      adults, particularly in pregnancy and in taller or more obese people where the diaphragm
+      lifts the heart into a more horizontal position. Calling −20° abnormal is one of the
+      commonest axis errors.
+    </p>
+  </div>
+
+  <h2>How to read it in ten seconds</h2>
+
+  <p>
+    You do not need the hexaxial diagram in your head. Two leads and one rule gets you most of the way.
+    This is the <strong>quadrant method</strong> from LITFL: look at lead I and aVF, decide whether
+    each QRS is positive or negative, and find where the two answers overlap.
+  </p>
+
+  <table class="ref">
+    <thead>
+      <tr><th>Lead I</th><th>aVF</th><th>Axis sits</th><th>Call it</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Positive</td><td>Positive</td><td>0° to +90°</td><td>Normal</td></tr>
+      <tr><td>Positive</td><td>Negative</td><td>0° to −90°</td><td>Check lead II: see below</td></tr>
+      <tr><td>Negative</td><td>Positive</td><td>+90° to +180°</td><td>Right axis deviation</td></tr>
+      <tr><td>Negative</td><td>Negative</td><td>−90° to −180°</td><td>Extreme axis: usually lead error or VT</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    The ambiguous row is lead I positive with aVF negative, which could be anything from −0° to −90°.
+    <strong>Lead II settles it.</strong> Lead II sits at +60°, so if lead II is positive the axis is
+    still inside the normal −30° to +90° wedge. If lead II is negative, the axis has passed −30° and
+    you have true left axis deviation.
+  </p>
+
+  <div class="callout">
+    <p>
+      <strong>Extreme axis is almost always a clue about something else.</strong> A negative lead I
+      with a negative aVF means the wavefront is heading up and to the right, away from the normal
+      conduction path. In practice it usually means either <strong>the arm leads are reversed</strong>
+      or the rhythm is <strong>ventricular</strong>. Both are worth stopping for.
+    </p>
+  </div>
+
+  <h2>Why it is worth learning</h2>
+
+  <p>
+    Axis earns its place for four reasons, and none of them is "because it is on the exam".
+  </p>
+
+  <p>
+    <strong>It separates the benign from the concerning.</strong> Left axis deviation on its own,
+    in a well older person, is usually an incidental marker of age-related conduction change. The
+    same finding in a young person, or new since a previous ECG, means something else is happening.
+    Axis gives you the vocabulary to make that distinction rather than shrugging at a "weird-looking ECG".
+  </p>
+
+  <p>
+    <strong>It catches lead misplacement.</strong> Reversed arm leads produce a negative lead I and
+    an upright aVR, which mimics extreme axis deviation. Recognising that prevents you treating a
+    perfectly normal heart as a catastrophe: and prevents the reverse error, dismissing a real
+    problem as a technical artefact.
+  </p>
+
+  <p>
+    <strong>It narrows the differential before you have a diagnosis.</strong> Right axis deviation in
+    a patient with sudden breathlessness and tachycardia should put pulmonary embolism on your list
+    immediately. Left axis with a wide QRS and a lateral dominant R suggests left bundle pathology.
+    Axis is a cheap filter that makes the next question better.
+  </p>
+
+  <p>
+    <strong>It tells you whether a bundle branch block is isolated.</strong> RBBB with a normal axis is
+    usually an isolated bundle branch block. RBBB with left axis deviation is <em>bifascicular</em>
+    block, which carries a risk of progressing to complete heart block. Same QRS, different risk,
+    and axis is the only thing that separates them.
+  </p>
+
+  <h2>The natural progression: right at birth, left with age</h2>
+
+  <p>
+    Axis is not a fixed property of being human. It changes through life, and the reason is
+    straightforward: axis follows whichever ventricle has more muscle.
+  </p>
+
+  <p>
+    In the fetus and newborn, the <strong>right ventricle is as thick as the left</strong>, because
+    before birth the right ventricle is pumping against the high resistance of fluid-filled lungs.
+    So a newborn's axis points rightward: LITFL gives <strong>+30° to +190° at birth</strong>.
+    A right axis in a neonate is completely normal and means nothing.
+  </p>
+
+  <p>
+    Once the baby breathes, pulmonary vascular resistance falls, the right ventricle's workload drops,
+    and the left ventricle, now facing the whole systemic circulation, grows rapidly. Over the first
+    months and years the axis swings <strong>leftward</strong>. By adolescence it has settled where it
+    will stay for most of adult life, around +60°.
+  </p>
+
+  <div class="compare">
+    <div>
+      <h4>Neonate and infant</h4>
+      <p><strong>Axis +30° to +190°</strong></p>
+      <p>Right axis is normal. A right ventricular dominance pattern in V1 is expected. Do not apply adult thresholds to a child's ECG.</p>
+    </div>
+    <div>
+      <h4>Adult</h4>
+      <p><strong>Axis −30° to +90°</strong></p>
+      <p>Left ventricular dominance. Dominant R in V1 is now abnormal and suggests RVH. Adult thresholds apply from adolescence onward.</p>
+    </div>
+  </div>
+
+  <p>
+    In later life the axis tends to drift leftward again, for two reasons: the left ventricle
+    hypertrophies with hypertension and aortic stiffening, and the conduction system fibroses,
+    which can produce fascicular block. So a modest leftward axis in an 80-year-old is
+    unremarkable; the same axis in a 25-year-old is not.
+  </p>
+
+  <div class="callout">
+    <p>
+      <strong>Practical rule:</strong> always ask "compared with what?" before calling an axis abnormal.
+      A right axis is normal in a newborn and abnormal in an adult. A left axis is ordinary in an
+      80-year-old and suspicious in a 20-year-old. Age is part of the interpretation, not a footnote to it.
+    </p>
+  </div>
+
+  <h2>What causes the axis to move</h2>
+
+  <p>
+    Any process that changes <em>which</em> muscle does the depolarising, or <em>in what order</em>,
+    will move the axis. The causes sort neatly into three groups.
+  </p>
+
+  <h3>Left axis deviation (axis more negative than −30°)</h3>
+  <ul>
+    <li><strong>Left anterior fascicular block</strong>: the commonest cause in an adult with a narrow QRS</li>
+    <li><strong>Left bundle branch block</strong>: wide QRS, often with left axis</li>
+    <li><strong>Left ventricular hypertrophy</strong>: more left-sided muscle, more leftward vector</li>
+    <li><strong>Inferior myocardial infarction</strong>: loss of inferior wall muscle removes the downward force</li>
+    <li><strong>Ventricular ectopy or a paced rhythm</strong>: activation starting outside the normal pathway</li>
+    <li><strong>WPW syndrome</strong>: pre-excitation from an accessory pathway</li>
+  </ul>
+
+  <h3>Right axis deviation (axis beyond +90°)</h3>
+  <ul>
+    <li><strong>Right ventricular hypertrophy</strong>: the right ventricle taking over the vector</li>
+    <li><strong>Acute cor pulmonale</strong>: pulmonary embolism or pneumothorax straining the right heart</li>
+    <li><strong>Chronic lung disease</strong>: COPD producing long-standing right heart strain</li>
+    <li><strong>Left posterior fascicular block</strong>: uncommon, and a diagnosis of exclusion</li>
+    <li><strong>Lateral myocardial infarction</strong>: loss of lateral muscle</li>
+    <li><strong>Hyperkalaemia and sodium-channel blocker toxicity</strong>: both widen and distort the QRS</li>
+    <li><strong>Normal in children</strong>, and in thin adults with a vertically positioned heart</li>
+  </ul>
+
+  <h3>Extreme axis (the "northwest" quadrant)</h3>
+  <ul>
+    <li><strong>Limb-lead reversal</strong>: a common technical cause; check the electrodes before interpreting the axis</li>
+    <li><strong>Ventricular tachycardia</strong>: the impulse is not using the normal system at all</li>
+    <li><strong>Severe hyperkalaemia</strong>: a sine-wave QRS has no meaningful axis</li>
+  </ul>
+
+  <h2>When it matters prehospital, and when it is just a note</h2>
+
+  <p>
+    This is the honest answer, and it is not the same as "axis is always important". Most of the
+    time axis is a note for the handover. Occasionally it changes what you do in the back of the truck.
+  </p>
+
+  <table class="ref">
+    <thead>
+      <tr><th>Situation</th><th>Does axis change what you do?</th><th>Why</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>RBBB with left axis deviation</td>
+        <td><strong>Yes, flag it</strong></td>
+        <td>Bifascicular block. Warn the receiving team of the risk of complete heart block, and be ready to pace.</td>
+      </tr>
+      <tr>
+        <td>New right axis with sudden breathlessness and tachycardia</td>
+        <td><strong>Yes, it redirects you</strong></td>
+        <td>Acute right heart strain points towards pulmonary embolism. Axis is the trigger to look for S1Q3T3, listen, and escalate.</td>
+      </tr>
+      <tr>
+        <td>Extreme axis with a wide complex</td>
+        <td><strong>Yes, treat as VT</strong></td>
+        <td>An axis in no-man's-land with a wide QRS strongly supports ventricular origin. Wide and ugly is VT until proven otherwise.</td>
+      </tr>
+      <tr>
+        <td>Negative lead I with upright aVR</td>
+        <td><strong>Yes, check the leads</strong></td>
+        <td>Possible limb-lead reversal. Verify electrode placement and repeat the ECG before interpreting the axis.</td>
+      </tr>
+      <tr>
+        <td>Left axis in an older adult, narrow QRS, no symptoms</td>
+        <td><strong>No, note it</strong></td>
+        <td>LAFB in isolation does not change management. Record it for the handover and move on.</td>
+      </tr>
+      <tr>
+        <td>Right axis in a child</td>
+        <td><strong>No, it is normal</strong></td>
+        <td>Paediatric axis is rightward at birth and moves left with age. Applying adult thresholds creates false alarms.</td>
+      </tr>
+      <tr>
+        <td>Axis with a normal QRS and a normal rhythm</td>
+        <td><strong>No, it is a note</strong></td>
+        <td>Once you have excluded the situations above, axis adds little to your field management.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p>
+      <strong>The short version:</strong> axis rarely changes a drug or a shock. It changes
+      <em>who you tell and how urgently</em>. Bifascicular block and new right axis with
+      breathlessness are the two that should make you pick up the radio.
+    </p>
+  </div>
+
+  <h2>Common traps</h2>
+
+  <p>
+    <strong>Using 0° as the lower limit of normal.</strong> It is −30°. An axis between −30° and 0°
+    with a positive lead II is normal and should not be called left axis deviation.
+  </p>
+
+  <p>
+    <strong>Ignoring the P wave and T wave axes.</strong> Axis usually refers to the QRS. If the P
+    wave axis is also abnormal, say, inverted P waves in II with an upright aVR, consider
+    limb lead reversal or a low atrial rhythm rather than blaming the ventricle.
+  </p>
+
+  <p>
+    <strong>Calling axis on a wide QRS.</strong> A bundle branch block, paced rhythm or ventricular
+    rhythm distorts the axis. An axis computed from a bizarre wide complex is much weaker evidence
+    than one computed from a narrow complex.
+  </p>
+
+  <p>
+    <strong>Forgetting to compare with the old ECG.</strong> A left axis that has been there for
+    ten years is a fact about the patient. A left axis that appeared since last Tuesday is an event.
+    The ECG in front of you is only half the information.
+  </p>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <h2>Where to go next</h2>
+  <p>
+    Apply this to real strips:
+    <a href="../twelve/lafb.html">LAFB</a>,
+    <a href="../twelve/lpfb.html">LPFB</a>,
+    <a href="../twelve/lvh.html">LVH</a>,
+    <a href="../twelve/rvh.html">RVH</a> and
+    <a href="../twelve/rbbb.html">RBBB</a> all turn on axis.
+    The <a href="../reference/">reference page</a> carries the numeric thresholds.
+  </p>
+
+  <p class="small muted">
+    Reference:
+    <a href="https://litfl.com/ecg-axis-interpretation/" rel="noopener">LITFL: ECG Axis Interpretation</a>,
+    <a href="https://litfl.com/left-axis-deviation-lad-ecg-library/" rel="noopener">LITFL: Left Axis Deviation</a> and
+    <a href="https://litfl.com/right-axis-deviation-rad-ecg-library/" rel="noopener">LITFL: Right Axis Deviation</a>.
+    Paediatric axis range (+30° to +190° at birth) from LITFL's axis page.
+  </p>
+
+  <div class="pager">
+    <a href="../learn/">← Learn</a>
+    <a href="../twelve/">All 12-lead patterns →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../practice/">Practice</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var QUESTIONS = [
+    {
+      stem: "Lead I is positive and aVF is negative. What do you need to decide whether this is normal or left axis deviation?",
+      options: ["Lead III", "Lead II", "Lead V1", "Nothing: it is left axis deviation"],
+      answer: 1,
+      why: "Lead I positive with aVF negative spans 0° to −90°, which straddles the normal lower limit of −30°. Lead II at +60° settles it: positive lead II means the axis is still normal."
+    },
+    {
+      stem: "What is the normal QRS axis range in an adult?",
+      options: ["0° to +90°", "−30° to +90°", "−90° to +90°", "+30° to +190°"],
+      answer: 1,
+      why: "LITFL: normal axis is −30° to +90°. Many people wrongly use 0° as the lower limit, which overcalls left axis deviation."
+    },
+    {
+      stem: "A newborn's ECG shows right axis deviation. What does this mean?",
+      options: [
+        "Right ventricular hypertrophy",
+        "Normal: the right ventricle is dominant at birth",
+        "Arm lead reversal",
+        "Congenital heart disease",
+      ],
+      answer: 1,
+      why: "At birth the right ventricle is as thick as the left, so the axis is rightward (+30° to +190°). It swings left as the left ventricle grows."
+    },
+    {
+      stem: "RBBB with left axis deviation. Why does this matter more than isolated RBBB?",
+      options: [
+        "It does not: both are benign",
+        "It is bifascicular block and carries a risk of complete heart block",
+        "It proves infarction",
+        "It means the patient needs immediate defibrillation",
+      ],
+      answer: 1,
+      why: "Two of the three fascicles are blocked. Failure of the third produces complete heart block, so it is flagged to the receiving team."
+    },
+    {
+      stem: "Negative lead I, negative aVF, wide QRS, patient unwell. Most likely explanation?",
+      options: [
+        "Normal axis",
+        "Extreme axis deviation: consider VT or lead reversal",
+        "Left axis deviation",
+        "Right ventricular hypertrophy",
+      ],
+      answer: 1,
+      why: "Extreme axis (northwest) with a wide complex is ventricular tachycardia until proven otherwise. Lead reversal produces the same axis but with a narrow complex."
+    },
+    {
+      stem: "Sudden breathlessness, tachycardia, new right axis deviation. What should this put on your list?",
+      options: ["Hypoglycaemia", "Pulmonary embolism", "Left ventricular failure", "Pericarditis"],
+      answer: 1,
+      why: "New right axis in this context suggests acute right heart strain, which points towards pulmonary embolism."
+    },
+    {
+      stem: "Left axis of −20° with a positive lead II in a healthy adult. Interpretation?",
+      options: [
+        "Left anterior fascicular block",
+        "Normal axis",
+        "Left bundle branch block",
+        "Extreme axis deviation",
+      ],
+      answer: 1,
+      why: "−20° is inside the normal −30° to +90° range, and a positive lead II confirms it. This is a common normal variant, especially in pregnancy or with a horizontal heart."
+    }
+  ];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/learning-progress.js?v=2"></script>
+</body>
+</html>

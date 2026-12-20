@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECG calibration and lead placement: ecg.fifoems.app</title>
+<meta name="description" content="Check ECG paper speed and gain, place the six chest electrodes using anatomical landmarks, and recognise clues that lead placement should be checked.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+<style>
+.placement-figure { margin:1.25rem 0; padding:1rem; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
+.placement-figure svg { display:block; width:min(100%, 42rem); height:auto; margin:auto; }
+.placement-figure figcaption { max-width:62ch; margin:.75rem auto 0; color:var(--ink-2); font-size:.88rem; }
+.lead-points { fill:#ffd666; stroke:#07090d; stroke-width:2; }
+.lead-label { fill:#e8eef6; font:700 15px system-ui,sans-serif; }
+.anatomy-line { fill:none; stroke:#8b9cb3; stroke-width:2; }
+.anatomy-light { fill:none; stroke:#526174; stroke-width:1.5; stroke-dasharray:5 5; }
+.cal-check { padding:1rem; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+.cal-check p:last-child { margin-bottom:0; }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+  <nav class="main" aria-label="Main navigation">
+    <a href="../search/" class="site-search-link">Search</a><a href="./" aria-current="page">Learn</a><a href="../rhythms/">Rhythms</a><a href="../twelve/">12-lead</a><a href="../practice/">Practice</a>
+  </nav>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+  <p class="crumbs"><a href="../">Home</a> / <a href="./">Learn</a> / Calibration and lead placement</p>
+  <h1>ECG calibration and lead placement</h1>
+  <p class="muted" style="margin-top:-.5rem">Lesson 3 · 7 minutes</p>
+  <p>Before interpreting a tracing, check that it was recorded with known settings and that the electrodes were placed in the intended positions. A misplaced electrode or changed gain can alter the appearance enough to mislead your measurements.</p>
+
+  <h2>Read the calibration first</h2>
+  <div class="cal-check">
+    <p><strong>Paper speed controls the horizontal time scale.</strong> Common settings are 25 mm/s and 50 mm/s. At 50 mm/s each small square is 20 ms; at 25 mm/s it is 40 ms.</p>
+    <p><strong>Gain controls the vertical voltage scale.</strong> At 10 mm/mV, a 1 mV calibration mark should be 10 mm high. If gain is set to 5 or 20 mm/mV, the same voltage is drawn at a different height.</p>
+    <p>Look for the printed settings and calibration mark on the ECG. Confirm them before measuring intervals or amplitudes. A resized screenshot may no longer have a measurable millimetre scale.</p>
+  </div>
+  <p>Changing paper speed does not change voltage. Changing gain does not change time. They are separate settings, so check both.</p>
+
+  <h2>Place the chest electrodes by landmarks</h2>
+  <p>Find the intercostal spaces by locating the sternal angle at the second rib, then counting down. Put V1 and V2 in place first, then locate V4 before V3. Finish with V5 and V6 level with V4.</p>
+  <figure class="placement-figure">
+    <svg viewBox="0 0 640 390" role="img" aria-labelledby="placement-title placement-desc">
+      <title id="placement-title">Standard chest electrode positions V1 to V6</title>
+      <desc id="placement-desc">Front view of the chest. V1 is at the fourth intercostal space on the right sternal border, V2 at the fourth space on the left sternal border, V4 at the fifth space on the midclavicular line, V3 halfway between V2 and V4, and V5 and V6 level with V4 at the anterior and midaxillary lines.</desc>
+      <path d="M220 40 C190 55 160 60 130 82 L86 130 L125 168 L158 139 L174 212 L184 336 Q320 375 456 336 L466 212 L482 139 L515 168 L554 130 L510 82 C480 60 450 55 420 40 C390 67 355 79 320 79 C285 79 250 67 220 40Z" fill="#121a24" stroke="#8b9cb3" stroke-width="3"/>
+      <path class="anatomy-line" d="M320 83 L320 300 M255 117 Q320 142 385 117 M243 153 Q320 178 397 153 M235 190 Q320 215 405 190 M230 228 Q320 251 410 228"/>
+      <path class="anatomy-light" d="M404 119 L404 286 M448 117 L448 286 M360 114 L360 285"/>
+      <text x="329" y="114" class="lead-label">sternum</text>
+      <text x="362" y="317" class="lead-label">midclavicular</text>
+      <text x="445" y="339" class="lead-label">anterior axillary</text>
+      <text x="500" y="317" class="lead-label">midaxillary</text>
+      <circle class="lead-points" cx="300" cy="169" r="8"/><text class="lead-label" x="263" y="161">V1</text>
+      <circle class="lead-points" cx="340" cy="169" r="8"/><text class="lead-label" x="345" y="161">V2</text>
+      <circle class="lead-points" cx="350" cy="202" r="8"/><text class="lead-label" x="357" y="197">V3</text>
+      <circle class="lead-points" cx="360" cy="235" r="8"/><text class="lead-label" x="367" y="230">V4</text>
+      <circle class="lead-points" cx="448" cy="235" r="8"/><text class="lead-label" x="455" y="230">V5</text>
+      <circle class="lead-points" cx="492" cy="235" r="8"/><text class="lead-label" x="500" y="230">V6</text>
+      <text x="92" y="376" class="lead-label">Patient's right</text>
+      <text x="473" y="376" class="lead-label">Patient's left</text>
+    </svg>
+    <figcaption>Illustration is a placement guide, not a patient-specific map. Use the palpable anatomical landmarks. The V4-to-V6 line is horizontal when the patient is in the recording position.</figcaption>
+  </figure>
+  <table class="ref">
+    <thead><tr><th>Lead</th><th>Standard position</th></tr></thead>
+    <tbody>
+      <tr><td><strong>V1</strong></td><td>Fourth intercostal space, right sternal border</td></tr>
+      <tr><td><strong>V2</strong></td><td>Fourth intercostal space, left sternal border</td></tr>
+      <tr><td><strong>V3</strong></td><td>Halfway between V2 and V4</td></tr>
+      <tr><td><strong>V4</strong></td><td>Fifth intercostal space, left midclavicular line</td></tr>
+      <tr><td><strong>V5</strong></td><td>Fifth intercostal level, left anterior axillary line, level with V4</td></tr>
+      <tr><td><strong>V6</strong></td><td>Fifth intercostal level, left midaxillary line, level with V4 and V5</td></tr>
+    </tbody>
+  </table>
+  <p>Place V4 first, then V3 halfway between V2 and V4. V5 and V6 follow the horizontal level of V4. Do not simply place V4, V5 and V6 in a row following the slant of the ribs.</p>
+
+  <h2>Check limb electrodes and the tracing</h2>
+  <p>For a standard ECG, connect the right arm, left arm, right leg and left leg electrodes to their standard limb sites, following the machine and local procedure. Moving limb electrodes onto the torso is a modified placement. It can change the measured ECG, so do not assume it is interchangeable with a standard limb placement when comparing tracings. Document modified placement and follow your service protocol.</p>
+  <ul>
+    <li>An unexpectedly negative lead I with an upright aVR can be a clue to right-arm and left-arm electrode reversal.</li>
+    <li>Unexpected R-wave progression, a new rSr′ pattern, or unusual P-wave polarity in V1 and V2 can prompt a check for high or otherwise incorrect placement.</li>
+    <li>Compare with a previous ECG if available, check the wires and anatomical positions, and repeat the recording if placement was wrong.</li>
+  </ul>
+  <div class="callout"><p><strong>These are prompts to check the acquisition, not diagnoses.</strong> Lead reversal and chest-electrode misplacement can imitate ECG abnormalities, but the same patterns can also have genuine causes. Confirm the placement and interpret the repeat tracing in context.</p></div>
+  <p>For the electrical consequences of limb-lead reversal and its effect on axis, see <a href="axis.html">ECG axis and lead reversal</a>.</p>
+  <p>To compare standard chest positions with MCL1, posterior or right-sided views, try the <a href="lead-placements.html">alternative lead placement animation</a>.</p>
+
+  <p class="small">Sources: <a href="https://litfl.com/ecg-lead-positioning/" rel="noopener">LITFL, ECG Lead Positioning</a>; <a href="https://litfl.com/misplacement-of-v1-and-v2/" rel="noopener">LITFL, Misplacement of V1 and V2</a>; <a href="https://litfl.com/ecg-limb-lead-reversal-ecg-library/" rel="noopener">LITFL, ECG Limb Lead Reversal</a>; <a href="https://www.jacc.org/doi/full/10.1016/j.jacc.2007.01.024" rel="noopener">AHA/ACCF/HRS recommendations on ECG standardisation and interpretation</a>.</p>
+  <div class="pager"><a href="02-paper-speed.html">← 50 mm/s</a><a href="02-rate.html">Rate →</a></div>
+</main>
+<footer class="site"><div class="wrap">
+  <p class="small" style="margin:0 0 .5rem">Educational use only. Not a clinical decision tool.</p>
+  <p class="small" style="margin:0 0 .5rem">Written by Michael Fullarton, AHPRA registered paramedic. Not independently clinically reviewed. See <a href="../reference/#provenance">provenance</a>.</p>
+  <p class="small" style="margin:0"><a href="../">Home</a> · <a href="./">Learn</a> · <a href="../rhythms/">Rhythms</a> · <a href="../twelve/">12-lead</a> · <a href="../reference/">References</a> · <a href="../practice/">Practice</a> · <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a></p>
+</div></footer>
+<script src="../assets/js/learning-progress.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.wrangler/
+
+# Local workspace notes, not part of the public site repository
+/AGENTS.md
+/PLAN.md
+/STATE.md

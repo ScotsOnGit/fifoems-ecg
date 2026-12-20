@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Right ventricular hypertrophy: ECG</title>
+<meta name="description" content="Right axis deviation · dominant R in V1">
+<link rel="stylesheet" href="../assets/css/site.css?v=320ba657">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/" aria-current="page">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../twelve/">12-lead</a> / Right ventricular hypertrophy</p>
+
+  <h1>Right ventricular hypertrophy</h1>
+  <p class="muted" style="margin-top:-0.5rem">Right axis deviation · dominant R in V1</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder twelve">
+      <canvas id="lead" role="img" aria-label="Twelve-lead ECG showing Right ventricular hypertrophy"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-focus" aria-pressed="false">Zoom V1</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV · 3×4 layout</span>
+    </div>
+    <div class="readout" id="readout">All twelve leads, scrolling continuously.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p>The right ventricle hypertrophies and its electrical influence grows, pulling the axis rightward and producing a <strong>dominant R in V1</strong>: the reverse of the normal rS pattern.</p>
+  <p>Right atrial enlargement often accompanies it, giving a tall peaked P wave in lead II.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this ECG</th></tr></thead>
+    <tbody>
+      <tr><td>Axis</td><td>Right axis deviation, past +90°</td><td class="num">+120°</td></tr>
+      <tr><td>V1</td><td>Dominant R (R/S > 1)</td><td class="num">R 0.71, S −0.09</td></tr>
+      <tr><td>V6</td><td>Persistent S wave</td><td class="num">Present</td></tr>
+      <tr><td>P wave</td><td>Tall peaked P in II (right atrial enlargement)</td><td class="num">P 0.20 mV</td></tr>
+      <tr><td>Causes</td><td>Cor pulmonale, pulmonary hypertension, ASD, PE</td><td class="num">Look for one</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>RVH always has a cause.</strong> Chronic lung disease, pulmonary hypertension, valvular disease or congenital heart disease. If you find RVH, the next question is always why.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the ECG above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is the axis past +90°?</label><span class="answer">Yes, +120°</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is there a dominant R in V1?</label><span class="answer">Yes, R/S > 1</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is there a tall peaked P in II?</label><span class="answer">Yes, right atrial enlargement</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is there a cause? (COPD, PE, pulmonary hypertension)</label><span class="answer">Always ask</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Is this acute? (PE, pneumothorax)</label><span class="answer">Acute right strain looks different from chronic RVH</span></li>
+  </ul>
+
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Acute versus chronic right strain</h3>
+      <p>Chronic RVH gives a dominant R in V1. Acute right heart strain from a PE usually gives sinus tachycardia, an S1Q3T3 pattern and T inversion in V1–V4: not a dominant R.</p>
+      <h3>Why right axis appears at birth</h3>
+      <p>In a newborn the right ventricle is as thick as the left. As the left ventricle grows through infancy the axis swings leftward: which is why a right axis is normal in a neonate and abnormal in an adult.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <p class="small muted">
+    Reference: <a href="https://litfl.com/right-ventricular-hypertrophy-rvh-ecg-library/" rel="noopener">LITFL: Right Ventricular Hypertrophy</a> and <a href="https://litfl.com/right-axis-deviation-rad-ecg-library/" rel="noopener">LITFL: Right Axis Deviation</a>.
+  </p>
+
+  <div class="pager">
+    <a href="../twelve/">← All 12-lead patterns</a>
+    <a href="../learn/axis.html">ECG axis explained →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-12lead.js?v=7bb9bc61"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=41065b1b"></script>
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var SPEC = "rvh";
+  var FOCUS = "V1";
+  var lead = new Ecg12.Lead(document.getElementById("lead"), Ecg12Specs.get(SPEC),
+    { paused: true });
+  /* Exposed deliberately: lets the page be inspected and driven from the console, and
+     lets the build's regression tests assert the rendered lead layout. */
+  window.ecgLead = lead;
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var focusBtn = document.getElementById("btn-focus");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "\u275A\u275A Pause" : "\u25B6 Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  /* A twelve-lead is dense; animating it by default is distracting and, for
+     reduced-motion users, unhelpful. Start paused unless motion is fine. */
+  if (reduced) { lead.pause(); setPlay(false); }
+  else { lead.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () {
+    if (lead.playing) { lead.pause(); setPlay(false); }
+    else { lead.play(); setPlay(true); }
+  });
+
+  var zoomed = false;
+  focusBtn.addEventListener("click", function () {
+    zoomed = !zoomed;
+    focusBtn.setAttribute("aria-pressed", String(zoomed));
+    if (zoomed) {
+      lead.leads = [FOCUS];
+      lead.cols = 1;
+      lead.rows = 1;
+      focusBtn.textContent = "Show all 12";
+      readout.textContent = "Single lead " + FOCUS + ": the diagnostic lead for this pattern.";
+    } else {
+      lead.leads = Ecg12.PRINT_ORDER.slice();
+      lead.cols = 4;
+      lead.rows = 3;
+      focusBtn.textContent = "Zoom " + FOCUS;
+      readout.textContent = "All twelve leads, scrolling continuously.";
+    }
+    /* _resize() derives cellW and pxPerMm from cols/rows, so it must run after the
+       layout change or the single-lead view stays a quarter-width cell. */
+    lead._resize();
+    lead.draw();
+  });
+
+  var QUESTIONS = [
+  {
+    "stem": "Dominant R in V1 with right axis deviation in a 68-year-old with COPD. What is this?",
+    "options": [
+      "Normal variant",
+      "Right ventricular hypertrophy from chronic lung disease",
+      "Posterior infarction",
+      "WPW"
+    ],
+    "answer": 1,
+    "why": "Dominant R in V1 plus right axis in known chronic lung disease is cor pulmonale causing RVH."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Left bundle branch block: ECG</title>
+<meta name="description" content="Dominant S in V1 · broad monophasic R in I, aVL, V5–V6">
+<link rel="stylesheet" href="../assets/css/site.css?v=320ba657">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/" aria-current="page">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../twelve/">12-lead</a> / Left bundle branch block</p>
+
+  <h1>Left bundle branch block</h1>
+  <p class="muted" style="margin-top:-0.5rem">Dominant S in V1 · broad monophasic R in I, aVL, V5–V6</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder twelve">
+      <canvas id="lead" role="img" aria-label="Twelve-lead ECG showing Left bundle branch block"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-focus" aria-pressed="false">Zoom V6</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV · 3×4 layout</span>
+    </div>
+    <div class="readout" id="readout">All twelve leads, scrolling continuously.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p>The left bundle is blocked, so the right ventricle activates first via the right bundle, then the impulse crosses the septum to the left ventricle. Septal activation runs right-to-left instead of left-to-right, which <strong>abolishes the normal lateral Q waves</strong>.</p>
+  <p>The result: a deep S in V1, a broad monophasic R in the lateral leads, and a QRS of 120 ms or more.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this ECG</th></tr></thead>
+    <tbody>
+      <tr><td>QRS</td><td>≥ 120 ms</td><td class="num">150 ms</td></tr>
+      <tr><td>V1</td><td>Dominant S (rS or QS)</td><td class="num">r 0.05, S −0.15</td></tr>
+      <tr><td>Lateral leads</td><td>Broad monophasic / notched R, no Q wave</td><td class="num">V6 R 0.59 mV</td></tr>
+      <tr><td>Axis</td><td>Often left axis deviation</td><td class="num">Leftward</td></tr>
+      <tr><td>Discordance</td><td>ST/T opposite the QRS is appropriate</td><td class="num">Present</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>LBBB is almost never normal.</strong> LITFL: it is unusual for LBBB to exist in the absence of organic disease. In an asymptomatic older patient it may be incidental, but it always warrants a cause being sought.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the ECG above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is the QRS 120 ms or more?</label><span class="answer">Yes, 150 ms</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is there a dominant S in V1?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is there a broad monophasic R in I, aVL, V5–V6?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Are lateral Q waves absent?</label><span class="answer">Yes, a hallmark</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Is there concordant ST change?</label><span class="answer">Concordant change suggests ischaemia: use Sgarbossa</span></li>
+  </ul>
+
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why lateral Q waves disappear</h3>
+      <p>The normal septal Q comes from left-to-right septal activation. LBBB reverses that direction, so the Q disappears. Finding a Q wave in I or V6 with an LBBB pattern means the diagnosis needs revisiting.</p>
+      <h3>New LBBB is no longer automatically a STEMI-equivalent</h3>
+      <p>LITFL: new LBBB in chest pain was once treated as a STEMI-equivalent, but current data shows little increased risk of acute MI at presentation. Practice has moved to looking for excessive discordance or concordant change using the Sgarbossa criteria.</p>
+      <h3>The 25% rule</h3>
+      <p>Allowable discordant ST elevation in V1–V3 is generally under 25% of the depth of the preceding S wave. More than that is disproportionate and concerning.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <p class="small muted">
+    Reference: <a href="https://litfl.com/left-bundle-branch-block-lbbb-ecg-library/" rel="noopener">LITFL: Left Bundle Branch Block</a>.
+  </p>
+
+  <div class="pager">
+    <a href="../twelve/">← All 12-lead patterns</a>
+    <a href="../learn/axis.html">ECG axis explained →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-12lead.js?v=7bb9bc61"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=41065b1b"></script>
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var SPEC = "lbbb";
+  var FOCUS = "V6";
+  var lead = new Ecg12.Lead(document.getElementById("lead"), Ecg12Specs.get(SPEC),
+    { paused: true });
+  /* Exposed deliberately: lets the page be inspected and driven from the console, and
+     lets the build's regression tests assert the rendered lead layout. */
+  window.ecgLead = lead;
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var focusBtn = document.getElementById("btn-focus");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "\u275A\u275A Pause" : "\u25B6 Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  /* A twelve-lead is dense; animating it by default is distracting and, for
+     reduced-motion users, unhelpful. Start paused unless motion is fine. */
+  if (reduced) { lead.pause(); setPlay(false); }
+  else { lead.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () {
+    if (lead.playing) { lead.pause(); setPlay(false); }
+    else { lead.play(); setPlay(true); }
+  });
+
+  var zoomed = false;
+  focusBtn.addEventListener("click", function () {
+    zoomed = !zoomed;
+    focusBtn.setAttribute("aria-pressed", String(zoomed));
+    if (zoomed) {
+      lead.leads = [FOCUS];
+      lead.cols = 1;
+      lead.rows = 1;
+      focusBtn.textContent = "Show all 12";
+      readout.textContent = "Single lead " + FOCUS + ": the diagnostic lead for this pattern.";
+    } else {
+      lead.leads = Ecg12.PRINT_ORDER.slice();
+      lead.cols = 4;
+      lead.rows = 3;
+      focusBtn.textContent = "Zoom " + FOCUS;
+      readout.textContent = "All twelve leads, scrolling continuously.";
+    }
+    /* _resize() derives cellW and pxPerMm from cols/rows, so it must run after the
+       layout change or the single-lead view stays a quarter-width cell. */
+    lead._resize();
+    lead.draw();
+  });
+
+  var QUESTIONS = [
+  {
+    "stem": "Which finding argues against LBBB?",
+    "options": [
+      "Deep S wave in V1",
+      "Q wave in lead I",
+      "Broad R in V6",
+      "QRS of 150 ms"
+    ],
+    "answer": 1,
+    "why": "LBBB reverses septal activation and abolishes lateral Q waves. A Q wave in lead I suggests the diagnosis is wrong or an infarct is present."
+  },
+  {
+    "stem": "In LBBB, ST elevation in V2 is 40% of the preceding S wave depth. Interpretation?",
+    "options": [
+      "Expected discordance",
+      "Excessive discordance: concerning for ischaemia",
+      "Normal variant",
+      "Artifact"
+    ],
+    "answer": 1,
+    "why": "Allowable discordant elevation is generally under 25% of the S wave depth. 40% is disproportionate and should raise concern for infarction."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

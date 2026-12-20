@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search the ECG learning site</title>
+<meta name="description" content="Search ECG lessons, rhythm pages, twelve-lead patterns and clinical practice cases by name, lead or finding.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<style>
+  .search-intro { max-width:64ch; }
+  .search-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.6rem; align-items:end; max-width:54rem; margin:1.2rem 0; }
+  .search-form label { display:grid; gap:.35rem; font-weight:650; }
+  .search-status { min-height:1.5em; color:var(--ink-3); font-size:.88rem; }
+  .search-results { display:grid; gap:.7rem; padding:0; list-style:none; }
+  .search-result { border:1px solid var(--line); border-radius:9px; background:var(--panel); }
+  .search-result a { display:block; padding:.9rem 1rem; color:inherit; text-decoration:none; }
+  .search-result a:hover,.search-result a:focus-visible { border-radius:9px; outline:2px solid var(--accent-dim); }
+  .result-type { display:block; margin-bottom:.25rem; color:var(--accent); font:600 .68rem/1.2 var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+  .result-title { display:block; color:var(--ink); font-weight:700; font-size:1.03rem; }
+  .result-summary { display:block; margin-top:.25rem; color:var(--ink-2); font-size:.9rem; line-height:1.5; }
+  @media(max-width:480px) { .search-form { grid-template-columns:1fr; } .search-form button { width:100%; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+  <nav class="main" aria-label="Main navigation">
+    <a href="./" aria-current="page" class="site-search-link">Search</a>
+    <a href="../learn/">Learn</a><a href="../rhythms/">Rhythms</a><a href="../twelve/">12-lead</a><a href="../practice/">Practice</a>
+    </nav>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+  <p class="crumbs"><a href="../">Home</a> / Search</p>
+  <h1>Search ECG learning</h1>
+  <p class="search-intro">Search lessons, rhythm pages, twelve-lead patterns and clinical cases. Try a diagnosis, lead, ECG feature or abbreviation, such as <strong>AF</strong>, <strong>aVR</strong>, <strong>long QT</strong> or <strong>2:1 block</strong>.</p>
+  <form class="search-form" id="site-search-form" role="search">
+    <label for="site-search-input">What are you looking for?
+      <input class="site-search-input" id="site-search-input" name="q" type="search" autocomplete="off" placeholder="Search by name, lead or finding">
+    </label>
+    <button class="ctl" type="submit">Search</button>
+  </form>
+  <p id="site-search-status" class="search-status" aria-live="polite">Type a search to find matching pages and cases.</p>
+  <ol id="site-search-results" class="search-results"></ol>
+  <p class="case-muted">Educational use only. Not a clinical decision tool.</p>
+</main>
+<footer class="site"><div class="wrap">
+  <p class="small" style="margin:0 0 .5rem">Written by Michael Fullarton, AHPRA registered paramedic. Not independently clinically reviewed. See <a href="../reference/#provenance">provenance</a>.</p>
+  <p class="small" style="margin:0"><a href="../">Home</a> · <a href="../learn/">Learn</a> · <a href="../rhythms/">Rhythms</a> · <a href="../twelve/">12-lead</a> · <a href="../practice/">Practice</a> · <a href="../reference/">Reference</a> · <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a></p>
+</div></footer>
+<script src="../assets/js/site-search.js?v=checker-20261218"></script>
+</body>
+</html>

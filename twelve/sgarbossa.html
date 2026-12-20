@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sgarbossa criteria: infarction in the presence of LBBB: ECG</title>
+<meta name="description" content="Concordant ST change · excessive discordance">
+<link rel="stylesheet" href="../assets/css/site.css?v=320ba657">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/" aria-current="page">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../twelve/">12-lead</a> / Sgarbossa criteria: infarction in the presence of LBBB</p>
+
+  <h1>Sgarbossa criteria: infarction in the presence of LBBB</h1>
+  <p class="muted" style="margin-top:-0.5rem">Concordant ST change · excessive discordance</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder twelve">
+      <canvas id="lead" role="img" aria-label="Twelve-lead ECG showing Sgarbossa criteria: infarction in the presence of LBBB"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-focus" aria-pressed="false">Zoom I</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV · 3×4 layout</span>
+    </div>
+    <div class="readout" id="readout">All twelve leads, scrolling continuously.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p>In LBBB the ST segment normally moves <strong>opposite</strong> to the QRS: that is appropriate discordance. So you cannot apply ordinary ST criteria, and you cannot dismiss every ST change as 'just the block' either.</p>
+  <p>Sgarbossa's insight was to look for change in the <strong>same direction</strong> as the QRS, which the block should never produce. Concordant ST elevation over 1 mm scores 5. Concordant ST depression over 1 mm in V1–V3 scores 3. A score of 3 or more has 90% specificity for infarction.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this ECG</th></tr></thead>
+    <tbody>
+      <tr><td>Concordant ST elevation &gt; 1 mm</td><td>Where QRS is positive: scores 5</td><td class="num">I, aVL, V5, V6 elevated</td></tr>
+      <tr><td>Concordant ST depression &gt; 1 mm</td><td>In V1–V3: scores 3</td><td class="num">Not present here</td></tr>
+      <tr><td>Excessively discordant STE</td><td>Modified: ST/S ratio &lt; −0.25: scores 2</td><td class="num">Smith modification</td></tr>
+      <tr><td>Total score</td><td>≥ 3 is 90% specific for MI</td><td class="num">Score 5</td></tr>
+      <tr><td>QRS</td><td>Still an LBBB</td><td class="num">160 ms</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>Specific, not sensitive.</strong> Sgarbossa is good at ruling infarction in and poor at ruling it out. A score of zero does not mean the patient is not having an infarct: it means these particular criteria are not met. Clinical context still governs.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the ECG above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is the QRS genuinely wide (≥ 120 ms) with LBBB morphology?</label><span class="answer">160 ms</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is any ST elevation concordant with a positive QRS?</label><span class="answer">Scores 5</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is there concordant ST depression in V1–V3?</label><span class="answer">Scores 3</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is the discordant elevation disproportionate (ST/S &lt; −0.25)?</label><span class="answer">Smith-modified, scores 2</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Is the total 3 or more?</label><span class="answer">90% specific for infarction</span></li>
+    <li><input type="checkbox" id="c6"><label for="c6">Does a score of 0 exclude infarct?</label><span class="answer">No, it is specific, not sensitive</span></li>
+  </ul>
+
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Concordant versus discordant</h3>
+      <p>Discordant means the ST moves opposite the QRS, which LBBB does normally. Concordant means it moves the same way, which the block should never do: that is the manufactured sign of real injury.</p>
+      <h3>The Smith modification</h3>
+      <p>Sgarbossa's third criterion required 5 mm of absolute discordant elevation, which was too strict. Smith replaced it with a proportion: ST elevation exceeding 25% of the preceding S wave depth. That improved sensitivity without losing specificity.</p>
+      <h3>Why this is worth knowing prehospital</h3>
+      <p>LBBB is common in the patients who have infarcts. Being unable to assess for STEMI in those patients means missing a large, treatable territory. Sgarbossa gives you a defensible way to act.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <p class="small muted">
+    Reference: <a href="https://litfl.com/sgarbossa-criteria-history/" rel="noopener">LITFL: Sgarbossa Criteria</a> and <a href="https://litfl.com/left-bundle-branch-block-lbbb-ecg-library/" rel="noopener">LITFL: Left Bundle Branch Block</a>.
+  </p>
+
+  <div class="pager">
+    <a href="../twelve/">← All 12-lead patterns</a>
+    <a href="../learn/axis.html">ECG axis explained →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-12lead.js?v=7bb9bc61"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=41065b1b"></script>
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var SPEC = "sgarbossa";
+  var FOCUS = "I";
+  var lead = new Ecg12.Lead(document.getElementById("lead"), Ecg12Specs.get(SPEC),
+    { paused: true });
+  /* Exposed deliberately: lets the page be inspected and driven from the console, and
+     lets the build's regression tests assert the rendered lead layout. */
+  window.ecgLead = lead;
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var focusBtn = document.getElementById("btn-focus");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "\u275A\u275A Pause" : "\u25B6 Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  /* A twelve-lead is dense; animating it by default is distracting and, for
+     reduced-motion users, unhelpful. Start paused unless motion is fine. */
+  if (reduced) { lead.pause(); setPlay(false); }
+  else { lead.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () {
+    if (lead.playing) { lead.pause(); setPlay(false); }
+    else { lead.play(); setPlay(true); }
+  });
+
+  var zoomed = false;
+  focusBtn.addEventListener("click", function () {
+    zoomed = !zoomed;
+    focusBtn.setAttribute("aria-pressed", String(zoomed));
+    if (zoomed) {
+      lead.leads = [FOCUS];
+      lead.cols = 1;
+      lead.rows = 1;
+      focusBtn.textContent = "Show all 12";
+      readout.textContent = "Single lead " + FOCUS + ": the diagnostic lead for this pattern.";
+    } else {
+      lead.leads = Ecg12.PRINT_ORDER.slice();
+      lead.cols = 4;
+      lead.rows = 3;
+      focusBtn.textContent = "Zoom " + FOCUS;
+      readout.textContent = "All twelve leads, scrolling continuously.";
+    }
+    /* _resize() derives cellW and pxPerMm from cols/rows, so it must run after the
+       layout change or the single-lead view stays a quarter-width cell. */
+    lead._resize();
+    lead.draw();
+  });
+
+  var QUESTIONS = [
+  {
+    "stem": "An LBBB with 1.5 mm of ST elevation in lead I, where the QRS is dominantly positive. What does this mean?",
+    "options": [
+      "Expected discordance: ignore it",
+      "Concordant ST elevation, Sgarbossa score 5, suspicious for infarction",
+      "Artifact from the wide QRS",
+      "Insufficient information"
+    ],
+    "answer": 1,
+    "why": "In LBBB the ST segment should be discordant, moving opposite the QRS. Concordant elevation over 1 mm where the QRS is positive is the first Sgarbossa criterion, scoring 5: enough on its own to exceed the score of 3 that gives 90% specificity for infarction."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

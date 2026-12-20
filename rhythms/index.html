@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhythms: ecg.fifoems.app</title>
+<meta name="description" content="ECG rhythm library: sinus rhythms, AV blocks, atrial and ventricular rhythms, each with an animated strip you can measure.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../practice/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / Rhythms</p>
+  <h1>Rhythms</h1>
+  <p>
+    Twenty-three rhythms, each with an animated strip at true calibration, a checklist for
+    confirming it, and the clinical reasoning behind it. Every strip can be measured with the
+    calipers: they are generated from a model, so the numbers hold.
+  </p>
+
+  <div class="callout">
+    <p class="small">
+      <strong>Start with normal sinus rhythm.</strong> Every other rhythm here is defined by how it
+      differs from that one, so learn it first. Looking for ST segment or morphology changes instead?
+      Those live in the <a href="../twelve/">twelve-lead patterns</a>.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">Sinus</h2>
+    <ul class="checklist">
+      <li>
+        <span class="answer">80 bpm</span>
+        <label><a href="nsr.html"><strong>Normal sinus rhythm</strong></a><br>
+          <span class="small muted">The reference standard: P, QRS and T in order, every beat</span></label>
+        <span class="answer">★ start here</span>
+      </li>
+      <li>
+        <span class="answer">44 bpm</span>
+        <label><a href="bradycardia.html"><strong>Sinus bradycardia</strong></a><br>
+          <span class="small muted">Same mechanism, rate under 60</span></label>
+        <span class="answer">&lt; 60</span>
+      </li>
+      <li>
+        <span class="answer">126 bpm</span>
+        <label><a href="tachycardia.html"><strong>Sinus tachycardia</strong></a><br>
+          <span class="small muted">Same mechanism, rate over 100: a sign, not a diagnosis</span></label>
+        <span class="answer">&gt; 100</span>
+      </li>
+      <li>
+        <span class="answer">72 avg</span>
+        <label><a href="sinusArrhythmia.html"><strong>Sinus arrhythmia</strong></a><br>
+          <span class="small muted">Rate swings with breathing: normal, not a block</span></label>
+        <span class="answer">normal variant</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">AV conduction blocks</h2>
+    <ul class="checklist">
+      <li>
+        <span class="answer">PR 280</span>
+        <label><a href="firstDegree.html"><strong>First-degree AV block</strong></a><br>
+          <span class="small muted">PR over 200 ms, every beat conducts</span></label>
+        <span class="answer">PR &gt; 200 ms</span>
+      </li>
+      <li>
+        <span class="answer">grouped</span>
+        <label><a href="wenckebach.html"><strong>Mobitz I (Wenckebach)</strong></a><br>
+          <span class="small muted">PR lengthens until a beat drops, then resets</span></label>
+        <span class="answer">usually benign</span>
+      </li>
+      <li>
+        <span class="answer">4:5</span>
+        <label><a href="mobitzII.html"><strong>Mobitz II</strong></a><br>
+          <span class="small muted">Beats drop with a constant PR: can progress to complete block</span></label>
+        <span class="answer">take seriously</span>
+      </li>
+      <li>
+        <span class="answer">2:1</span>
+        <label><a href="twoToOneBlock.html"><strong>2:1 AV block</strong></a><br>
+          <span class="small muted">Every second P is blocked: and Mobitz I cannot be told from II here</span></label>
+        <span class="answer">the 2:1 trap</span>
+      </li>
+      <li>
+        <span class="answer">3:1</span>
+        <label><a href="threeToOneBlock.html"><strong>3:1 AV block</strong></a><br>
+          <span class="small muted">Three P waves per QRS: high grade by definition</span></label>
+        <span class="answer">high grade</span>
+      </li>
+      <li>
+        <span class="answer">4:1</span>
+        <label><a href="highGradeBlock.html"><strong>High-grade AV block (4:1)</strong></a><br>
+          <span class="small muted">Severe second-degree block: slow enough to need pacing</span></label>
+        <span class="answer">pacing territory</span>
+      </li>
+      <li>
+        <span class="answer">38 bpm</span>
+        <label><a href="thirdDegree.html"><strong>Third-degree (complete) block</strong></a><br>
+          <span class="small muted">Atria and ventricles independent, escape rhythm</span></label>
+        <span class="answer">emergency</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">Junctional</h2>
+    <ul class="checklist">
+      <li>
+        <span class="answer">75 bpm</span>
+        <label><a href="acceleratedJunctional.html"><strong>Accelerated junctional rhythm</strong></a><br>
+          <span class="small muted">Narrow and regular, with inverted P waves and a short PR</span></label>
+        <span class="answer">retrograde P</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">Atrial</h2>
+    <ul class="checklist">
+      <li>
+        <span class="answer">~109</span>
+        <label><a href="af.html"><strong>Atrial fibrillation</strong></a><br>
+          <span class="small muted">Irregularly irregular, no P waves, fibrillatory baseline</span></label>
+        <span class="answer">stroke risk</span>
+      </li>
+      <li>
+        <span class="answer">150</span>
+        <label><a href="flutter.html"><strong>Atrial flutter (2:1)</strong></a><br>
+          <span class="small muted">Sawtooth baseline, atrial 300, ventricular 150</span></label>
+        <span class="answer">the 150 clue</span>
+      </li>
+      <li>
+        <span class="answer">180</span>
+        <label><a href="svt.html"><strong>SVT (AVNRT)</strong></a><br>
+          <span class="small muted">Fast, regular, narrow, no visible P</span></label>
+        <span class="answer">abrupt onset</span>
+      </li>
+      <li>
+        <span class="answer">240</span>
+        <label><a href="avrt.html"><strong>AVRT (orthodromic)</strong></a><br>
+          <span class="small muted">Regular, narrow, with a retrograde P well after the QRS</span></label>
+        <span class="answer">long RP</span>
+      </li>
+      <li>
+        <span class="answer">200–300</span>
+        <label><a href="afPreExcited.html"><strong>AF with WPW (pre-excited AF)</strong></a><br>
+          <span class="small muted">Irregular, wide, faster than the AV node could conduct</span></label>
+        <span class="answer">do not block AV node</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">Ectopic beats</h2>
+    <p class="small muted" style="margin-top:-0.4rem">Premature beats by origin. The pause afterwards is usually how you tell them apart.</p>
+    <ul class="checklist">
+      <li>
+        <span class="answer">P + narrow</span>
+        <label><a href="pac.html"><strong>Premature atrial complex (PAC)</strong></a><br>
+          <span class="small muted">Early, abnormal P, narrow QRS, pause not fully compensatory</span></label>
+        <span class="answer">SA node reset</span>
+      </li>
+      <li>
+        <span class="answer">inverted P</span>
+        <label><a href="pjc.html"><strong>Premature junctional complex (PJC)</strong></a><br>
+          <span class="small muted">Early, narrow, inverted P with a PR under 120 ms</span></label>
+        <span class="answer">PR &lt; 120 ms</span>
+      </li>
+      <li>
+        <span class="answer">no pause</span>
+        <label><a href="interpolatedPVC.html"><strong>Interpolated PVC</strong></a><br>
+          <span class="small muted">Wide early beat squeezed between two sinus beats, rhythm unbroken</span></label>
+        <span class="answer">no compensatory pause</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">Paced rhythms</h2>
+    <p class="small muted" style="margin-top:-0.4rem">Where the spike sits, and whether the QRS is narrow, tells you what the device is doing.</p>
+    <ul class="checklist">
+      <li>
+        <span class="answer">spike → P</span>
+        <label><a href="atrialPaced.html"><strong>Atrial paced rhythm</strong></a><br>
+          <span class="small muted">Spike, P wave, then a narrow QRS: AV node is conducting</span></label>
+        <span class="answer">AAI</span>
+      </li>
+      <li>
+        <span class="answer">two spikes</span>
+        <label><a href="dualChamberPaced.html"><strong>Dual chamber (DDD) paced</strong></a><br>
+          <span class="small muted">Atrial spike then ventricular spike, with a wide LBBB-like QRS</span></label>
+        <span class="answer">DDD</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">Ventricular and arrest</h2>
+    <ul class="checklist">
+      <li>
+        <span class="answer">isolated</span>
+        <label><a href="isolatedPVC.html"><strong>Premature ventricular complexes</strong></a><br>
+          <span class="small muted">Early wide beats on a sinus background, then a pause</span></label>
+        <span class="answer">common</span>
+      </li>
+      <li>
+        <span class="answer">1:1</span>
+        <label><a href="bigeminy.html"><strong>Ventricular bigeminy</strong></a><br>
+          <span class="small muted">Every second beat is a wide premature complex</span></label>
+        <span class="answer">PVC pattern</span>
+      </li>
+      <li>
+        <span class="answer">32 bpm</span>
+        <label><a href="ventricularEscape.html"><strong>Ventricular escape rhythm</strong></a><br>
+          <span class="small muted">The last-resort pacemaker: slow, wide, barely enough</span></label>
+        <span class="answer">find the cause</span>
+      </li>
+      <li>
+        <span class="answer">75 bpm</span>
+        <label><a href="aivr.html"><strong>Accelerated idioventricular rhythm</strong></a><br>
+          <span class="small muted">Wide and regular at a middling rate: often reperfusion</span></label>
+        <span class="answer">do not treat</span>
+      </li>
+      <li>
+        <span class="answer">168 bpm</span>
+        <label><a href="vt.html"><strong>Ventricular tachycardia</strong></a><br>
+          <span class="small muted">Wide, regular, fast: VT until proven otherwise</span></label>
+        <span class="answer">wide = 120 ms</span>
+      </li>
+      <li>
+        <span class="answer">twisting</span>
+        <label><a href="torsades.html"><strong>Polymorphic VT / torsades</strong></a><br>
+          <span class="small muted">Wide complexes changing shape, twisting on a long QT</span></label>
+        <span class="answer">give magnesium</span>
+      </li>
+      <li>
+        <span class="answer">chaotic</span>
+        <label><a href="vf.html"><strong>Ventricular fibrillation</strong></a><br>
+          <span class="small muted">No identifiable complexes: shockable arrest</span></label>
+        <span class="answer">defibrillate</span>
+      </li>
+      <li>
+        <span class="answer">flat</span>
+        <label><a href="asystole.html"><strong>Asystole</strong></a><br>
+          <span class="small muted">No activity: confirm leads before believing it</span></label>
+        <span class="answer">not shockable</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="callout">
+    <p class="small">
+      <strong>Beyond rate and rhythm.</strong> ST segment shifts, bundle branch blocks, hypertrophy
+      and electrolyte changes need all twelve leads to be read honestly.
+      see <a href="../twelve/">twelve-lead patterns</a>.
+    </p>
+  </div>
+
+  <div class="pager">
+    <a href="../learn/">← Learn</a>
+    <a href="../twelve/">Twelve-lead patterns →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../practice/">Practice</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a>
+    </p>
+  </div>
+</footer>
+</body>
+</html>

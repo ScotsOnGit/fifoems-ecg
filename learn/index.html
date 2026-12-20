@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learn: ecg.fifoems.app</title>
+<meta name="description" content="A structured path into ECG interpretation: paper speed and calibration, lead placement, rate, intervals and axis, then rhythms and twelve-lead patterns.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/" aria-current="page">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../practice/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / Learn</p>
+  <h1>Learn</h1>
+  <p class="muted" style="margin-top:-0.5rem">Work through in order. Each lesson builds on the one before.</p>
+
+  <section class="panel" id="learning-resume" hidden aria-labelledby="learning-resume-heading">
+    <h2 id="learning-resume-heading" style="margin-top:0">Resume your learning</h2>
+    <p id="learning-resume-status" class="small muted"></p>
+    <p><a id="learning-resume-link" href="01-the-paper.html">Continue your last opened lesson</a></p>
+  </section>
+
+  <section class="panel" aria-labelledby="learning-route-title">
+    <h2 id="learning-route-title" style="margin-top:0">A suggested route through ECGs</h2>
+    <p class="small muted">Start with the paper, add the core measurements, then use leads and patterns to build an interpretation.</p>
+    <ol class="learning-route">
+      <li><div><strong>Understand the ECG paper</strong><p class="small muted">Learn calibration, paper speed and what the grid measures.</p><div class="path-actions"><a href="01-the-paper.html">Start with the paper</a><a href="02-paper-speed.html">Compare paper speeds</a><a href="03-calibration-and-lead-placement.html">Check calibration and placement</a></div></div></li>
+      <li><div><strong>Measure rate and intervals</strong><p class="small muted">Practise rate first, then PR, QRS and QT.</p><div class="path-actions"><a href="02-rate.html">Learn rate</a><a href="03-intervals.html">Learn intervals</a></div></div></li>
+      <li><div><strong>Orient yourself to axis and leads</strong><p class="small muted">Use the frontal axis and learn what each of the 12 views sees.</p><div class="path-actions"><a href="axis.html">Learn axis</a><a href="lead-views.html">Explore the leads</a><a href="lead-placements.html">Compare lead placements</a></div></div></li>
+      <li><div><strong>Recognise common patterns</strong><p class="small muted">Compare rhythms and twelve-lead patterns after you have the basics.</p><div class="path-actions"><a href="../rhythms/">Browse rhythms</a><a href="../twelve/">Browse 12-lead patterns</a></div></div></li>
+      <li><div><strong>Put it together in cases</strong><p class="small muted">Work through a presentation, ECG, interpretation and summary.</p><div class="path-actions"><a href="../practice/case-library.html">Choose a case</a></div></div></li>
+    </ol>
+    <p class="small">Already comfortable with the basics? Jump straight to <a href="../practice/case-library.html">clinical cases</a> or the <a href="../twelve/">twelve-lead library</a>.</p>
+  </section>
+
+  <style>
+    .learning-route { list-style:none; counter-reset:route; padding:0; margin:1rem 0; }
+    .learning-route li { counter-increment:route; display:grid; grid-template-columns:2rem minmax(0,1fr); align-items:center; gap:.65rem; padding:.75rem 0; border-bottom:1px solid var(--line); }
+    .learning-route li::before { content:counter(route,decimal-leading-zero); color:var(--accent); font:600 .8rem var(--mono); }
+    .learning-route li p { margin:.2rem 0 0; }
+    .path-actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:.4rem; }
+  </style>
+
+  <h2>Foundations</h2>
+  <ul class="checklist">
+    <li>
+      <span class="answer">01</span>
+      <label><a href="01-the-paper.html"><strong>The paper</strong></a>: what a small square and a big square are worth, and why 40 ms.</label>
+      <span class="answer">5 min</span>
+    </li>
+    <li>
+      <span class="answer">02</span>
+      <label><a href="02-paper-speed.html"><strong>Reading the paper at 50 mm/s</strong></a>: different square values, interval measurements, rate shortcuts and calibration checks.</label>
+      <span class="answer">5 min</span>
+    </li>
+    <li>
+      <span class="answer">03</span>
+      <label><a href="03-calibration-and-lead-placement.html"><strong>ECG calibration and lead placement</strong></a>: check speed and gain, place the chest electrodes, and spot acquisition errors.</label>
+      <span class="answer">7 min</span>
+    </li>
+    <li>
+      <span class="answer">04</span>
+      <label><a href="02-rate.html"><strong>Rate</strong></a>: the 300 method, the 1500 method, the six-second count, and when each one fails.</label>
+      <span class="answer">6 min</span>
+    </li>
+    <li>
+      <span class="answer">05</span>
+      <label><a href="03-intervals.html"><strong>Intervals</strong></a>: PR, QRS, QT. Where the diagnoses actually live.</label>
+      <span class="answer">8 min</span>
+    </li>
+  </ul>
+
+  <h2>Axis</h2>
+  <p>
+    Axis is the most useful concept for reading the limb leads, and the one most people skip.
+    It decides left from right, separates isolated bundle branch block from bifascicular block,
+    and catches lead reversal.
+  </p>
+  <ul class="checklist">
+    <li>
+      <span class="answer">06</span>
+      <label><a href="axis.html"><strong>ECG axis, and why it is worth ten minutes</strong></a>:
+        what it is, how it changes from birth to old age, what moves it, and when it matters prehospital.</label>
+      <span class="answer">12 min</span>
+    </li>
+  </ul>
+
+  <h2>Then the rhythms</h2>
+  <p>
+    Each rhythm page works the same way: an animated strip you can pause and measure, a
+    plain-language explanation, a checklist for confirming it, the clinical depth behind it,
+    and questions.
+  </p>
+
+  <ul class="checklist">
+    <li>
+      <span class="answer">★</span>
+      <label><a href="../rhythms/nsr.html"><strong>Normal sinus rhythm</strong></a>: the reference standard everything else is compared against.</label>
+      <span class="answer">start here</span>
+    </li>
+    <li>
+      <span class="answer">30</span>
+      <label><a href="../rhythms/"><strong>The rhythm library</strong></a>: sinus, blocks, junctional, atrial, ventricular and arrest rhythms.</label>
+      <span class="answer">browse</span>
+    </li>
+  </ul>
+
+  <h2>Then the twelve-lead</h2>
+  <p>
+    Half of ECG interpretation is <strong>which leads</strong> show the change. Once you know
+    rate, intervals and axis, the twelve-lead patterns are where the diagnosis actually is.
+  </p>
+
+  <ul class="checklist">
+    <li>
+      <span class="answer">12</span>
+      <label><a href="lead-views.html"><strong>Explore the 12 lead views</strong></a>: select a lead to see its electrodes, reference and direction on an animated body diagram.</label>
+      <span class="answer">interact</span>
+    </li>
+    <li>
+      <span class="answer">↔</span>
+      <label><a href="lead-placements.html"><strong>Alternative lead placements</strong></a>: animate MCL1 to MCL6, posterior leads and right-sided leads.</label>
+      <span class="answer">interact</span>
+    </li>
+    <li>
+      <span class="answer">41</span>
+      <label><a href="../twelve/"><strong>Twelve-lead patterns</strong></a>:
+        STEMI territories, bundle branch blocks, hypertrophy, Brugada, Wellens, electrolytes and drugs.</label>
+      <span class="answer">browse</span>
+    </li>
+  </ul>
+
+  <div class="callout">
+    <p class="small">
+      <strong>You do not need to finish everything before using the rest of the site.</strong>
+      The lessons give you the vocabulary; the rhythm and twelve-lead pages are where you
+      practise using it. Jump to <a href="../practice/unknowns.html">practice</a> whenever you want to test yourself.
+    </p>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../practice/">Practice</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a>
+    </p>
+  </div>
+</footer>
+<script src="../assets/js/learning-progress.js?v=2"></script>
+</body>
+</html>

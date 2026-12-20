@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premature Junctional Complex (PJC): ECG</title>
+<meta name="description" content="An early narrow beat with an &lt;em&gt;inverted&lt;/em&gt; P and a PR under 120 ms.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../rhythms/">Rhythms</a> / Premature Junctional Complex (PJC)</p>
+
+  <h1>Premature Junctional Complex (PJC)</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lead II · sinus 72 bpm · early narrow beat, inverted P, short PR</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img" aria-label="Premature Junctional Complex (PJC) ECG strip at 25 mm/s"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="false">Show labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <button class="ctl" id="btn-reset-cal">Clear</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points on the strip to measure between them.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p><strong>An early narrow beat with an <em>inverted</em> P and a PR under 120 ms.</strong></p>
+  <p>A PJC arises from the AV junction. The ventricles are activated normally, so the <strong>QRS is narrow</strong>, but the atria are activated <em>backwards</em> from the junction, so the P wave is <strong>inverted in II, III and aVF</strong>.</p>
+  <p>The inverted P may sit before, during or after the QRS. If it comes before, the <strong>PR interval is under 120 ms</strong>: that short PR is what distinguishes a PJC from a low atrial PAC.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this strip</th></tr></thead>
+    <tbody>
+      <tr><td>QRS</td><td>Narrow</td><td class="num">78 ms</td></tr>
+      <tr><td>P wave</td><td>Inverted in II, III, aVF: or absent</td><td class="num">Present, inverted</td></tr>
+      <tr><td>PR interval</td><td>Under 120 ms if the P is visible before the QRS</td><td class="num">80 ms</td></tr>
+      <tr><td>Timing</td><td>Premature</td><td class="num">Earlier than the next sinus beat</td></tr>
+      <tr><td>Pause</td><td>Compensatory</td><td class="num">1667 ms ≈ 2 × RR</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The rule that names this rhythm:</strong> Early and narrow, with an inverted P in II, III and aVF and a PR under 120 ms: or no P at all. LITFL also note that early PJCs may conduct aberrantly, most often with an RBBB pattern.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the strip above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is the beat premature?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is the QRS narrow?</label><span class="answer">78 ms</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is there a P wave?</label><span class="answer">Yes, but inverted</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is the PR under 120 ms?</label><span class="answer">80 ms: this is junctional not atrial</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Is the P inverted in II, III and aVF?</label><span class="answer">Yes, retrograde atrial activation</span></li>
+    <li><input type="checkbox" id="c6"><label for="c6">Is the pause compensatory?</label><span class="answer">Yes, 1667 ms</span></li>
+  </ul>
+
+  <h2>Try it yourself</h2>
+  <p>
+    Press <strong>Measure</strong> and click two points on the strip. On a regular
+    rhythm, click two adjacent R peaks to get the rate. On an irregular rhythm, do
+    several: they will not match, and that is the finding.
+  </p>
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>The 120 ms line</h3>
+      <p>LITFL state that when the retrograde P precedes the QRS the PR is under 120 ms. The practical inference is that a premature beat with an inverted P and a longer PR looks atrial rather than junctional: but that is a rule of thumb, not a line LITFL set out to draw.</p>
+      <h3>Where the P can be</h3>
+      <p>If the atria and ventricles depolarise simultaneously the P disappears inside the QRS. If the atria are activated after the ventricles, the inverted P appears after the QRS. All three are PJCs.</p>
+      <h3>Aberrancy</h3>
+      <p>LITFL note that PJCs arriving early in the cycle may conduct aberrantly, most commonly with a right bundle branch block pattern. So a premature wide beat is not automatically ventricular: if it is an early junctional beat with RBBB aberrancy, the retrograde P (preceding, buried in, or following the QRS) is what gives it away.</p>
+      <h3>Rarity</h3>
+      <p>Junctional ectopics are much less common than PACs or PVCs: which is useful clinically, because a narrow premature beat is far more likely to be atrial. The short PR or absent P is what should make you say junctional.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <div class="pager">
+    <a href="../rhythms/">← All rhythms</a>
+    <a href="../reference/">Reference values →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js"></script>
+<script src="../assets/js/ecg-rhythm-generators.js"></script>
+<script src="../assets/js/ecg-reference.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script>
+(function () {
+  var RHYTHM_ID = "pjc";
+  var strip = new Ecg.Strip(document.getElementById("strip"), RHYTHM_ID,
+    { seconds: 6, labels: false });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var resetBtn = document.getElementById("btn-reset-cal");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  // Rhythm strips can be chaotic; respect reduced-motion by freezing instead.
+  if (reduced) { strip.freezeAt(4200); setPlay(false); } else { strip.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on
+      ? "Click one point, then another. Drag either marker to fine-tune."
+      : "Measurement off.";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (strip._calipers) {
+      strip._calipers.a = null;
+      strip._calipers.b = null;
+      strip.draw();
+      readout.textContent = "Cleared. Click two points to measure again.";
+    }
+  });
+
+  strip.onCaliperChange = function (m) {
+    if (!m) { readout.textContent = "Click a second point to measure."; return; }
+    readout.textContent =
+      m.ms + " ms  ·  " + m.smallSquares + " small squares (" + m.bigSquares +
+      " big)  ·  rate " + m.rateFrom1500 + " bpm";
+  };
+
+  var QUESTIONS = [
+  {
+    "stem": "A premature narrow-complex beat with a P wave inverted in lead II and a PR interval of 80 ms. What is it?",
+    "options": [
+      "PAC",
+      "PJC",
+      "PVC",
+      "Blocked PAC"
+    ],
+    "answer": 1,
+    "why": "The inverted P reflects retrograde atrial activation from the junction, and a PR under 120 ms puts the focus at the AV junction rather than in the atrium. A low atrial PAC would show the same inverted P but with a PR of 120 ms or more."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

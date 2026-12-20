@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>McGinn-White pattern (S1Q3T3): ECG</title>
+<meta name="description" content="S in I · Q in III · inverted T in III">
+<link rel="stylesheet" href="../assets/css/site.css?v=320ba657">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/" aria-current="page">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../twelve/">12-lead</a> / McGinn-White pattern (S1Q3T3)</p>
+
+  <h1>McGinn-White pattern (S1Q3T3)</h1>
+  <p class="muted" style="margin-top:-0.5rem">S in I · Q in III · inverted T in III</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder twelve">
+      <canvas id="lead" role="img" aria-label="Twelve-lead ECG showing McGinn-White pattern (S1Q3T3)"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-focus" aria-pressed="false">Zoom III</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV · 3×4 layout</span>
+    </div>
+    <div class="readout" id="readout">All twelve leads, scrolling continuously.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p>The McGinn-White pattern is a <strong>prominent S wave in lead I, a Q wave in lead III, and an inverted T wave in lead III</strong>. It reflects acute right ventricular strain and axis deviation from sudden pulmonary hypertension.</p>
+  <p>It is <strong>specific but not sensitive</strong>: it appears in fewer than 25% of pulmonary emboli. Its presence suggests a large PE with right ventricular dysfunction. Its absence means nothing at all.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this ECG</th></tr></thead>
+    <tbody>
+      <tr><td>S in lead I</td><td>Prominent</td><td class="num">−3.8 mm</td></tr>
+      <tr><td>Q in lead III</td><td>Present</td><td class="num">Yes</td></tr>
+      <tr><td>T in lead III</td><td>Inverted</td><td class="num">−2.9 mm</td></tr>
+      <tr><td>Axis</td><td>Rightward from RV strain</td><td class="num">+122°</td></tr>
+      <tr><td>Rate</td><td>Often sinus tachycardia</td><td class="num">108 bpm</td></tr>
+      <tr><td>Sensitivity</td><td>Under 25% of PE</td><td class="num">Absence proves nothing</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>Do not use it to rule out PE.</strong> Fewer than one in four pulmonary emboli show S1Q3T3. It is taught because it is memorable and specific for a large embolus, not because it is a screening test. A normal ECG does not exclude PE: nothing on the ECG does.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the ECG above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is there a deep S wave in lead I?</label><span class="answer">−3.8 mm</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is there a Q wave in lead III?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is the T wave inverted in lead III?</label><span class="answer">−2.9 mm</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is there right axis deviation?</label><span class="answer">+122°</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Is the patient tachycardic?</label><span class="answer">108 bpm</span></li>
+    <li><input type="checkbox" id="c6"><label for="c6">Does the patient have pleuritic pain, hypoxia or risk factors?</label><span class="answer">The clinical picture is what matters</span></li>
+    <li><input type="checkbox" id="c7"><label for="c7">Are there other RV strain signs?</label><span class="answer">T inversion V1–V4, RBBB, P pulmonale</span></li>
+  </ul>
+
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>The history</h3>
+      <p>Described in 1935 by Sylvester McGinn and Paul Dudley White in JAMA, in patients with confirmed pulmonary embolism and acute right heart strain. It has been a fixture of ECG teaching since, despite its low sensitivity.</p>
+      <h3>What it actually represents</h3>
+      <p>Acute right ventricular pressure overload swings the QRS axis rightward: that produces the deep S in I (the vector moving away from lead I) and the tall R with a Q in III. The T inversion in III is the strain pattern.</p>
+      <h3>How to use it</h3>
+      <p>As one piece of evidence in a patient you already suspect has a PE. Combine it with the clinical score, D-dimer and imaging. Never let a normal ECG reassure you out of investigating.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <p class="small muted">
+    Reference: <a href="https://litfl.com/mcginn-white-pattern/" rel="noopener">LITFL: McGinn-White Pattern (S1Q3T3)</a> and <a href="https://litfl.com/right-ventricular-hypertrophy-rvh-ecg-library/" rel="noopener">LITFL: Right Ventricular Hypertrophy</a>.
+  </p>
+
+  <div class="pager">
+    <a href="../twelve/">← All 12-lead patterns</a>
+    <a href="../learn/axis.html">ECG axis explained →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-12lead.js?v=7bb9bc61"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=41065b1b"></script>
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var SPEC = "s1q3t3";
+  var FOCUS = "III";
+  var lead = new Ecg12.Lead(document.getElementById("lead"), Ecg12Specs.get(SPEC),
+    { paused: true });
+  /* Exposed deliberately: lets the page be inspected and driven from the console, and
+     lets the build's regression tests assert the rendered lead layout. */
+  window.ecgLead = lead;
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var focusBtn = document.getElementById("btn-focus");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "\u275A\u275A Pause" : "\u25B6 Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  /* A twelve-lead is dense; animating it by default is distracting and, for
+     reduced-motion users, unhelpful. Start paused unless motion is fine. */
+  if (reduced) { lead.pause(); setPlay(false); }
+  else { lead.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () {
+    if (lead.playing) { lead.pause(); setPlay(false); }
+    else { lead.play(); setPlay(true); }
+  });
+
+  var zoomed = false;
+  focusBtn.addEventListener("click", function () {
+    zoomed = !zoomed;
+    focusBtn.setAttribute("aria-pressed", String(zoomed));
+    if (zoomed) {
+      lead.leads = [FOCUS];
+      lead.cols = 1;
+      lead.rows = 1;
+      focusBtn.textContent = "Show all 12";
+      readout.textContent = "Single lead " + FOCUS + ": the diagnostic lead for this pattern.";
+    } else {
+      lead.leads = Ecg12.PRINT_ORDER.slice();
+      lead.cols = 4;
+      lead.rows = 3;
+      focusBtn.textContent = "Zoom " + FOCUS;
+      readout.textContent = "All twelve leads, scrolling continuously.";
+    }
+    /* _resize() derives cellW and pxPerMm from cols/rows, so it must run after the
+       layout change or the single-lead view stays a quarter-width cell. */
+    lead._resize();
+    lead.draw();
+  });
+
+  var QUESTIONS = [
+  {
+    "stem": "A patient with pleuritic chest pain and hypoxia has an S wave in I, a Q wave in III and an inverted T in III. A colleague says this confirms pulmonary embolism. Are they right?",
+    "options": [
+      "Yes, S1Q3T3 is diagnostic",
+      "No, it is specific but appears in under 25% of PE, and its absence proves nothing",
+      "Yes, but only with a D-dimer",
+      "No, it indicates inferior STEMI"
+    ],
+    "answer": 1,
+    "why": "S1Q3T3 is specific for large PE with right heart strain but present in fewer than a quarter of cases. It supports the diagnosis in a patient you already suspect, but it is not diagnostic and a normal ECG does not exclude PE."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

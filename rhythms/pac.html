@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Premature Atrial Complex (PAC): ECG</title>
+<meta name="description" content="An early beat with an &lt;em&gt;abnormal P wave&lt;/em&gt; and a normal narrow QRS.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../rhythms/">Rhythms</a> / Premature Atrial Complex (PAC)</p>
+
+  <h1>Premature Atrial Complex (PAC)</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lead II · sinus 72 bpm · early beat with a different P wave</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img" aria-label="Premature Atrial Complex (PAC) ECG strip at 25 mm/s"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="false">Show labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <button class="ctl" id="btn-reset-cal">Clear</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points on the strip to measure between them.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p><strong>An early beat with an <em>abnormal P wave</em> and a normal narrow QRS.</strong></p>
+  <p>A PAC arises from ectopic tissue somewhere in the atria. Because it still travels down the normal conduction system, the <strong>QRS is narrow</strong>: the P wave is what gives it away.</p>
+  <p>That P wave has a <strong>different shape and axis</strong> from the sinus P: flatter, notched, or inverted depending on where in the atrium it started. It may also hide in the preceding T wave, making the T look peaked or camel-humped.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this strip</th></tr></thead>
+    <tbody>
+      <tr><td>P wave</td><td>Abnormal: different morphology and axis</td><td class="num">Axis −10° vs sinus +58°</td></tr>
+      <tr><td>QRS</td><td>Narrow, normal</td><td class="num">80 ms</td></tr>
+      <tr><td>Timing</td><td>Premature</td><td class="num">Early in the cycle</td></tr>
+      <tr><td>Pause afterwards</td><td>NOT fully compensatory</td><td class="num">2058 ms (not 1666)</td></tr>
+      <tr><td>Why not compensatory</td><td>The PAC resets the SA node</td><td class="num">That is the discriminator</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The rule that names this rhythm:</strong> Early beat + abnormal P + narrow QRS + a pause that is not exactly twice the RR. The P wave is the diagnosis; the QRS is normal.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the strip above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is the beat premature?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is the P wave a different shape from the sinus P?</label><span class="answer">Yes, flatter, different axis</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is the QRS narrow?</label><span class="answer">80 ms</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is the pause exactly twice the RR?</label><span class="answer">No, 2058 ms, not 1666</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Could the P be hidden in the preceding T?</label><span class="answer">Look for a peaked or humped T</span></li>
+    <li><input type="checkbox" id="c6"><label for="c6">Is it conducted aberrantly?</label><span class="answer">Occasionally: RBBB morphology, but the P is still there</span></li>
+  </ul>
+
+  <h2>Try it yourself</h2>
+  <p>
+    Press <strong>Measure</strong> and click two points on the strip. On a regular
+    rhythm, click two adjacent R peaks to get the rate. On an irregular rhythm, do
+    several: they will not match, and that is the finding.
+  </p>
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>The pause is the discriminator</h3>
+      <p>A PVC is followed by a fully compensatory pause: the two RRs either side add to exactly 2 × normal RR. A PAC usually resets the SA node, so the pause is shorter than fully compensatory. If you cannot decide whether an early beat is atrial or ventricular, measure the pause.</p>
+      <h3>Low atrial ectopics</h3>
+      <p>PACs arising near the AV node activate the atria backwards, giving an inverted P with a relatively short PR: but still 120 ms or more. Under 120 ms and it is classified as a junctional complex instead.</p>
+      <h3>Blocked and aberrant PACs</h3>
+      <p>A very early PAC may find the AV node still refractory and not conduct at all: you see a P with no QRS, which can be mistaken for a blocked beat or a pause. Alternatively it may conduct with aberrancy, usually RBBB morphology.</p>
+      <h3>Why the count matters</h3>
+      <p>Frequent PACs are associated with atrial fibrillation and with atrial enlargement. On a monitor, a run of PACs deserves attention even though each one is benign.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <div class="pager">
+    <a href="../rhythms/">← All rhythms</a>
+    <a href="../reference/">Reference values →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js"></script>
+<script src="../assets/js/ecg-rhythm-generators.js"></script>
+<script src="../assets/js/ecg-reference.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script>
+(function () {
+  var RHYTHM_ID = "pac";
+  var strip = new Ecg.Strip(document.getElementById("strip"), RHYTHM_ID,
+    { seconds: 6, labels: false });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var resetBtn = document.getElementById("btn-reset-cal");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  // Rhythm strips can be chaotic; respect reduced-motion by freezing instead.
+  if (reduced) { strip.freezeAt(4200); setPlay(false); } else { strip.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on
+      ? "Click one point, then another. Drag either marker to fine-tune."
+      : "Measurement off.";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (strip._calipers) {
+      strip._calipers.a = null;
+      strip._calipers.b = null;
+      strip.draw();
+      readout.textContent = "Cleared. Click two points to measure again.";
+    }
+  });
+
+  strip.onCaliperChange = function (m) {
+    if (!m) { readout.textContent = "Click a second point to measure."; return; }
+    readout.textContent =
+      m.ms + " ms  ·  " + m.smallSquares + " small squares (" + m.bigSquares +
+      " big)  ·  rate " + m.rateFrom1500 + " bpm";
+  };
+
+  var QUESTIONS = [
+  {
+    "stem": "An early beat with a narrow QRS and a P wave that is flatter and differently shaped from the sinus P. The pause afterwards is 1.5 times the normal RR. What is it, and why does the pause matter?",
+    "options": [
+      "PVC :  the pause is compensatory",
+      "PAC :  the pause is not fully compensatory because the SA node was reset",
+      "PJC :  there should be no P wave",
+      "Normal sinus beat"
+    ],
+    "answer": 1,
+    "why": "An abnormal P with a narrow QRS is a PAC. Because the ectopic impulse often reaches and resets the SA node, the pause is shorter than the fully compensatory 2\u00d7 RR seen after a PVC :  which is how you tell the two apart when morphology is unclear."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

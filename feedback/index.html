@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send feedback: ecg.fifoems.app</title>
+<meta name="description" content="Report an ECG content issue, usability problem or accessibility barrier on ecg.fifoems.app.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<meta name="theme-color" content="#07090d">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+  <nav class="main" aria-label="Main navigation">
+    <a href="../search/" class="site-search-link">Search</a>
+    <a href="../learn/">Learn</a><a href="../rhythms/">Rhythms</a><a href="../twelve/">12-lead</a><a href="../practice/">Practice</a>
+  </nav>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+  <p class="crumbs"><a href="../">Home</a> / Feedback</p>
+  <h1>Send feedback</h1>
+  <p class="lede">Found an ECG explanation that needs correcting, or a part of the site that is hard to use? Send a report so it can be reviewed.</p>
+
+  <section class="panel" aria-labelledby="before-submitting">
+    <h2 id="before-submitting" style="margin-top:0">Before you submit</h2>
+    <ul>
+      <li>Reports are posted to the public <strong>fifoems-ecg</strong> GitHub issue tracker. Anyone can read them, including your GitHub username.</li>
+      <li>Do not include patient names, dates of birth, workplaces, record numbers or any other patient-identifiable or confidential information.</li>
+      <li>When you can, include the page or ECG, what seems wrong or unclear, and what you expected instead.</li>
+    </ul>
+    <p><a class="ctl" id="github-feedback" href="https://github.com/ScotsOnGit/fifoems-ecg/issues/new">Open the GitHub feedback form</a></p>
+    <p class="muted">A GitHub account is needed to submit an issue. If you do not want your feedback to be public, please do not use this form.</p>
+  </section>
+
+  <p class="muted">Feedback is reviewed by the site owner. Clinical content is not independently reviewed.</p>
+</main>
+<footer class="site"><div class="wrap">
+  <p class="small" style="margin:0 0 .5rem">Educational use only. Not a clinical decision tool. Written by Michael Fullarton, AHPRA registered paramedic. Not independently clinically reviewed. See <a href="../reference/#provenance">provenance</a>.</p>
+  <p class="small" style="margin:0"><a href="../">Home</a> · <a href="../learn/">Learn</a> · <a href="../rhythms/">Rhythms</a> · <a href="../twelve/">12-lead</a> · <a href="../reference/">References</a> · <a href="../practice/">Practice</a> · <a href="../sources/">Sources</a></p>
+</div></footer>
+<script>
+(function () {
+  "use strict";
+  var link = document.getElementById("github-feedback");
+  var page = "[Paste the page or ECG URL here]";
+  try {
+    var referrer = new URL(document.referrer);
+    if (referrer.origin === window.location.origin) page = referrer.href;
+  } catch (_) {}
+  var body = [
+    "## Type of feedback",
+    "Clinical content / usability / accessibility / other",
+    "",
+    "## Page or ECG",
+    page,
+    "",
+    "## What seems wrong or unclear?",
+    "",
+    "## What did you expect instead?",
+    "",
+    "Please do not include patient-identifiable or confidential information."
+  ].join("\n");
+  link.href = "https://github.com/ScotsOnGit/fifoems-ecg/issues/new?title=" + encodeURIComponent("ECG site feedback") + "&body=" + encodeURIComponent(body);
+})();
+</script>
+</body>
+</html>

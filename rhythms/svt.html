@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVT (AVNRT): ECG</title>
+<meta name="description" content="Fast, regular, narrow, and no visible P waves.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../rhythms/">Rhythms</a> / SVT (AVNRT)</p>
+
+  <h1>SVT (AVNRT)</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lead II · 180 bpm · narrow</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img" aria-label="SVT (AVNRT) ECG strip at 25 mm/s"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="false">Show labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <button class="ctl" id="btn-reset-cal">Clear</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points on the strip to measure between them.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p><strong>Fast, regular, narrow, and no visible P waves.</strong></p>
+  <p>The rate is high, the rhythm is perfectly regular, the QRS is narrow: and there is no P wave you can point to. The P is buried inside the QRS because the atria and ventricles are activating almost simultaneously.</p>
+  <p>That combination is the classic AV nodal re-entrant tachycardia.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this strip</th></tr></thead>
+    <tbody>
+      <tr><td>Rate</td><td>Typically 140–280</td><td class="num">180 bpm</td></tr>
+      <tr><td>Rhythm</td><td>Perfectly regular</td><td class="num">No variation</td></tr>
+      <tr><td>QRS</td><td>Narrow</td><td class="num">Under 120 ms</td></tr>
+      <tr><td>P waves</td><td>Hidden or retrograde</td><td class="num">Not visible before the QRS</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The rule that names this rhythm:</strong> A regular, narrow-complex tachycardia with no visible P waves. It starts and stops abruptly: that suddenness is a clue.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the strip above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is the rate over 150?</label><span class="answer">180 bpm</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is it perfectly regular?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is the QRS narrow?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Are P waves visible?</label><span class="answer">No</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Was the onset sudden?</label><span class="answer">Ask the patient: abrupt onset is typical</span></li>
+  </ul>
+
+  <h2>Try it yourself</h2>
+  <p>
+    Press <strong>Measure</strong> and click two points on the strip. On a regular
+    rhythm, click two adjacent R peaks to get the rate. On an irregular rhythm, do
+    several: they will not match, and that is the finding.
+  </p>
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>The mechanism</h3>
+      <p>A re-entry circuit within the AV node. A premature beat travels down one pathway and back up the other, setting up a loop that fires the ventricles rapidly. Because the circuit is in the AV node, the QRS stays narrow.</p>
+      <h3>Why the P is hidden</h3>
+      <p>The atria and ventricles depolarise almost together, so the P wave falls inside the QRS. Sometimes you see a small retrograde P just after the QRS (a pseudo-R' in V1 or pseudo-S in inferior leads).</p>
+      <h3>Vagal manoeuvres and adenosine</h3>
+      <p>Both slow AV nodal conduction and can break the circuit. Modified Valsalva is first-line in most protocols. Adenosine is diagnostic as well as therapeutic: it transiently blocks the AV node and reveals the underlying atrial rhythm.</p>
+      <h3>Do not miss VT</h3>
+      <p>A wide-complex tachycardia is VT until proven otherwise, even if the patient looks well. SVT with aberrancy exists but is the less likely explanation.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <div class="pager">
+    <a href="../rhythms/">← All rhythms</a>
+    <a href="../reference/">Reference values →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js"></script>
+<script src="../assets/js/ecg-rhythm-generators.js"></script>
+<script src="../assets/js/ecg-reference.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script>
+(function () {
+  var RHYTHM_ID = "svt";
+  var strip = new Ecg.Strip(document.getElementById("strip"), RHYTHM_ID,
+    { seconds: 6, labels: false });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var resetBtn = document.getElementById("btn-reset-cal");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  // Rhythm strips can be chaotic; respect reduced-motion by freezing instead.
+  if (reduced) { strip.freezeAt(4200); setPlay(false); } else { strip.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on
+      ? "Click one point, then another. Drag either marker to fine-tune."
+      : "Measurement off.";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (strip._calipers) {
+      strip._calipers.a = null;
+      strip._calipers.b = null;
+      strip.draw();
+      readout.textContent = "Cleared. Click two points to measure again.";
+    }
+  });
+
+  strip.onCaliperChange = function (m) {
+    if (!m) { readout.textContent = "Click a second point to measure."; return; }
+    readout.textContent =
+      m.ms + " ms  ·  " + m.smallSquares + " small squares (" + m.bigSquares +
+      " big)  ·  rate " + m.rateFrom1500 + " bpm";
+  };
+
+  var QUESTIONS = [
+  {
+    "stem": "A regular narrow-complex tachycardia at 180 bpm with no visible P waves, sudden onset. What is the most likely rhythm?",
+    "options": [
+      "Sinus tachycardia",
+      "AVNRT (SVT)",
+      "Atrial fibrillation",
+      "Ventricular tachycardia"
+    ],
+    "answer": 1,
+    "why": "Regular, narrow, fast and no visible P with an abrupt onset is classic AVNRT. AF is irregular and VT is wide."
+  },
+  {
+    "stem": "Why is the QRS narrow in AVNRT?",
+    "options": [
+      "The ventricles are not activated",
+      "Conduction still uses the normal His-Purkinje system",
+      "The rate is too fast to widen",
+      "It is an atrial rhythm"
+    ],
+    "answer": 1,
+    "why": "The re-entry circuit is in the AV node, so the impulse still travels down the normal fast conduction system. Narrow QRS means supraventricular origin."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

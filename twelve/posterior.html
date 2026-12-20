@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Posterior myocardial infarction: ECG</title>
+<meta name="description" content="Horizontal ST depression V1–V3 · tall broad R · upright T">
+<link rel="stylesheet" href="../assets/css/site.css?v=320ba657">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/" aria-current="page">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../twelve/">12-lead</a> / Posterior myocardial infarction</p>
+
+  <h1>Posterior myocardial infarction</h1>
+  <p class="muted" style="margin-top:-0.5rem">Horizontal ST depression V1–V3 · tall broad R · upright T</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder twelve">
+      <canvas id="lead" role="img" aria-label="Twelve-lead ECG showing Posterior myocardial infarction"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-focus" aria-pressed="false">Zoom V2</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV · 3×4 layout</span>
+    </div>
+    <div class="readout" id="readout">All twelve leads, scrolling continuously.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p>V1–V3 do not look at the posterior wall from the front. They look at its <strong>back</strong>, so every injury change is inverted. ST elevation becomes <strong>ST depression</strong>, the Q wave becomes a <strong>tall broad R</strong>, and terminal T inversion becomes an <strong>upright T</strong>.</p>
+  <p>This is why posterior MI is missed. There is no ST elevation to see. What you get is horizontal depression in V1–V3 in a patient with ischaemic symptoms, and if you read that as anterior ischaemia you have the territory exactly backwards.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this ECG</th></tr></thead>
+    <tbody>
+      <tr><td>ST segment V1–V3</td><td>Horizontal depression</td><td class="num">V2 −2.0 mm</td></tr>
+      <tr><td>R wave V2</td><td>Tall, broad, R/S &gt; 1</td><td class="num">R/S 1.73</td></tr>
+      <tr><td>T wave V1–V3</td><td>Upright</td><td class="num">V2 +0.25 mV</td></tr>
+      <tr><td>Limb leads</td><td>No ST elevation: this is not a frontal injury</td><td class="num">All 0.0 mm</td></tr>
+      <tr><td>Confirmed by</td><td>ST elevation and Q waves in V7–V9</td><td class="num">Only 0.5 mm needed</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>Only 0.5 mm.</strong> The threshold for posterior MI on V7–V9 is half a millimetre, because the posterior leads sit further from the heart and see less voltage. Do not wait for a dramatic elevation on those leads.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the ECG above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is there horizontal (not downsloping) ST depression in V1–V3?</label><span class="answer">Required</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is the R wave in V2 dominant (R/S &gt; 1)?</label><span class="answer">Required</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is the T wave upright rather than inverted?</label><span class="answer">Required: inverted T argues against</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is there an inferior or lateral infarct as well?</label><span class="answer">Look: posterior extension accompanies 15–20%</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Have posterior leads V7–V9 been applied?</label><span class="answer">Confirms the diagnosis</span></li>
+  </ul>
+
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why it is missed</h3>
+      <p>Posterior MI accompanies 15–20% of STEMIs, usually with an inferior or lateral infarct. Isolated posterior MI is only 5–10% of infarcts, and because it has no ST elevation it is the one people send home.</p>
+      <h3>The flip test</h3>
+      <p>Take the V2 complex and turn it upside down. If the result looks like a STEMI, you are looking at a posterior infarct. That is the reciprocal relationship drawn out literally.</p>
+      <h3>Why it matters for the patient</h3>
+      <p>Posterior extension means a much larger area of myocardium is infarcted, with more left ventricular dysfunction and higher mortality. Always look for it in an inferior or lateral infarct.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <p class="small muted">
+    Reference: <a href="https://litfl.com/posterior-myocardial-infarction-ecg-library/" rel="noopener">LITFL: Posterior Myocardial Infarction</a>.
+  </p>
+
+  <div class="pager">
+    <a href="../twelve/">← All 12-lead patterns</a>
+    <a href="../learn/axis.html">ECG axis explained →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-12lead.js?v=7bb9bc61"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=41065b1b"></script>
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var SPEC = "posterior";
+  var FOCUS = "V2";
+  var lead = new Ecg12.Lead(document.getElementById("lead"), Ecg12Specs.get(SPEC),
+    { paused: true });
+  /* Exposed deliberately: lets the page be inspected and driven from the console, and
+     lets the build's regression tests assert the rendered lead layout. */
+  window.ecgLead = lead;
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var focusBtn = document.getElementById("btn-focus");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "\u275A\u275A Pause" : "\u25B6 Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  /* A twelve-lead is dense; animating it by default is distracting and, for
+     reduced-motion users, unhelpful. Start paused unless motion is fine. */
+  if (reduced) { lead.pause(); setPlay(false); }
+  else { lead.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () {
+    if (lead.playing) { lead.pause(); setPlay(false); }
+    else { lead.play(); setPlay(true); }
+  });
+
+  var zoomed = false;
+  focusBtn.addEventListener("click", function () {
+    zoomed = !zoomed;
+    focusBtn.setAttribute("aria-pressed", String(zoomed));
+    if (zoomed) {
+      lead.leads = [FOCUS];
+      lead.cols = 1;
+      lead.rows = 1;
+      focusBtn.textContent = "Show all 12";
+      readout.textContent = "Single lead " + FOCUS + ": the diagnostic lead for this pattern.";
+    } else {
+      lead.leads = Ecg12.PRINT_ORDER.slice();
+      lead.cols = 4;
+      lead.rows = 3;
+      focusBtn.textContent = "Zoom " + FOCUS;
+      readout.textContent = "All twelve leads, scrolling continuously.";
+    }
+    /* _resize() derives cellW and pxPerMm from cols/rows, so it must run after the
+       layout change or the single-lead view stays a quarter-width cell. */
+    lead._resize();
+    lead.draw();
+  });
+
+  var QUESTIONS = [
+  {
+    "stem": "A 62-year-old with chest pain has horizontal ST depression in V1–V3, a tall dominant R in V2, and upright T waves in V2–V3. What is happening?",
+    "options": [
+      "Anterior ischaemia",
+      "Posterior myocardial infarction",
+      "Normal variant",
+      "Left ventricular hypertrophy"
+    ],
+    "answer": 1,
+    "why": "Horizontal depression with a dominant R and upright T in V1–V3 is the mirror image of an anterior STEMI. The depression is the reciprocal of posterior ST elevation, and the tall R is the reciprocal of a Q wave."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Early R wave transition: ECG</title>
+<meta name="description" content="R taller than S in V1–V2 · counterclockwise rotation">
+<link rel="stylesheet" href="../assets/css/site.css?v=320ba657">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/" aria-current="page">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../twelve/">12-lead</a> / Early R wave transition</p>
+
+  <h1>Early R wave transition</h1>
+  <p class="muted" style="margin-top:-0.5rem">R taller than S in V1–V2 · counterclockwise rotation</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder twelve">
+      <canvas id="lead" role="img" aria-label="Twelve-lead ECG showing Early R wave transition"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-focus" aria-pressed="false">Zoom V2</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV · 3×4 layout</span>
+    </div>
+    <div class="readout" id="readout">All twelve leads, scrolling continuously.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p>The <strong>transition</strong> is the lead where the R wave first becomes taller than the S wave. Normally that happens at <strong>V3–V4</strong>.</p>
+  <p>Here it happens at <strong>V1 or V2</strong>. On its own it is a normal variant, produced by a more anteriorly rotated heart, and it needs no action.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this ECG</th></tr></thead>
+    <tbody>
+      <tr><td>Transition</td><td>V1–V2</td><td class="num">V1</td></tr>
+      <tr><td>R in V1</td><td>Taller than S</td><td class="num">3.8 vs 3.0 mm</td></tr>
+      <tr><td>R in V2</td><td>Clearly dominant</td><td class="num">6.2 vs 3.9 mm</td></tr>
+      <tr><td>QRS</td><td>Narrow, normal axis</td><td class="num">88 ms</td></tr>
+      <tr><td>Meaning</td><td>Benign variant: unless RVH or posterior MI</td><td class="num">Check the rest</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>Early transition is the mirror image of poor progression.</strong> Neither is a diagnosis. Early transition can reflect right ventricular hypertrophy, a posterior infarct, or simply how the heart sits in the chest: so read it alongside RVH voltage, inferior ST changes and any Q waves in V6.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the ECG above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is R taller than S in V1 or V2?</label><span class="answer">Yes, V1 3.8 vs 3.0 mm</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is the QRS narrow with a normal axis?</label><span class="answer">Yes, otherwise consider RVH</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is there right axis deviation?</label><span class="answer">No, that would favour RVH</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Any T-wave inversion in V1–V3?</label><span class="answer">No, that would favour RVH strain</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Any tall R or ST depression in V1–V3?</label><span class="answer">No, that would suggest posterior MI</span></li>
+  </ul>
+
+  <p class="small muted">Also see: <a href="prwp.html">Poor (late) R wave progression</a></p>
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why the transition moves</h3>
+      <p>The precordial leads look at the heart from the front. Where the R first exceeds the S depends on how the heart sits and on the balance of right and left ventricular muscle. A more anteriorly rotated heart transitions early; more posteriorly, late.</p>
+      <h3>Two ends of one spectrum</h3>
+      <p>Early transition (V1–V2), normal (V3–V4) and late/poor progression (V5–V6) are the same measurement read at three points. Learning them together stops each one being memorised as an isolated rule.</p>
+      <h3>What would make it serious</h3>
+      <p>Right ventricular hypertrophy, tall R with right axis deviation and T inversion in V1–V3. Or a posterior infarct, tall wide R in V2–V3 with ST depression. Neither is present here.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <p class="small muted">
+    Reference: <a href="https://litfl.com/r-wave-ecg-library/" rel="noopener">LITFL: R wave (transition: normal V3-4, early R>S in V1/2, PRWP R<3 mm V3)</a>.
+  </p>
+
+  <div class="pager">
+    <a href="../twelve/">← All 12-lead patterns</a>
+    <a href="../learn/axis.html">ECG axis explained →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-12lead.js?v=7bb9bc61"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=41065b1b"></script>
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var SPEC = "earlyTransition";
+  var FOCUS = "V2";
+  var lead = new Ecg12.Lead(document.getElementById("lead"), Ecg12Specs.get(SPEC),
+    { paused: true });
+  /* Exposed deliberately: lets the page be inspected and driven from the console, and
+     lets the build's regression tests assert the rendered lead layout. */
+  window.ecgLead = lead;
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var focusBtn = document.getElementById("btn-focus");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "\u275A\u275A Pause" : "\u25B6 Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  /* A twelve-lead is dense; animating it by default is distracting and, for
+     reduced-motion users, unhelpful. Start paused unless motion is fine. */
+  if (reduced) { lead.pause(); setPlay(false); }
+  else { lead.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () {
+    if (lead.playing) { lead.pause(); setPlay(false); }
+    else { lead.play(); setPlay(true); }
+  });
+
+  var zoomed = false;
+  focusBtn.addEventListener("click", function () {
+    zoomed = !zoomed;
+    focusBtn.setAttribute("aria-pressed", String(zoomed));
+    if (zoomed) {
+      lead.leads = [FOCUS];
+      lead.cols = 1;
+      lead.rows = 1;
+      focusBtn.textContent = "Show all 12";
+      readout.textContent = "Single lead " + FOCUS + ": the diagnostic lead for this pattern.";
+    } else {
+      lead.leads = Ecg12.PRINT_ORDER.slice();
+      lead.cols = 4;
+      lead.rows = 3;
+      focusBtn.textContent = "Zoom " + FOCUS;
+      readout.textContent = "All twelve leads, scrolling continuously.";
+    }
+    /* _resize() derives cellW and pxPerMm from cols/rows, so it must run after the
+       layout change or the single-lead view stays a quarter-width cell. */
+    lead._resize();
+    lead.draw();
+  });
+
+  var QUESTIONS = [
+  {
+    "stem": "A well patient has an R wave taller than S in V1 and V2, a narrow QRS, normal axis and no ST or T changes. What does this mean?",
+    "options": [
+      "A normal variant: early transition",
+      "Right ventricular hypertrophy",
+      "A posterior myocardial infarct",
+      "Anterior ischaemia"
+    ],
+    "answer": 0,
+    "why": "Early transition in isolation, with normal axis, narrow QRS and no T-wave changes, is a benign variant. RVH would give right axis deviation and T inversion in V1-V3; posterior MI would give a tall wide R with ST depression."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

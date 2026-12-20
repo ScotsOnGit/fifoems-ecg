@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normal values and where they become abnormal: ecg.fifoems.app</title>
+<meta name="description" content="Reference ranges for every ECG interval, P wave, PR, QRS, QT and QTc, with the threshold at which each becomes abnormal, and the diagnosis it signals.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../practice/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / Reference values</p>
+
+  <h1>Normal values</h1>
+  <p class="muted" style="margin-top:-0.5rem">
+    Every interval, its reference range, and the threshold where it stops being normal.
+  </p>
+
+  <p>
+    An ECG is read by measurement. Each interval has a textbook range; anything
+    outside it is a finding, and most findings have a name. The table below gives
+    the range, the threshold, and what crossing it means.
+  </p>
+
+  <div class="callout warn">
+    <p class="small">
+      <strong>QRS duration is where most sites get it wrong.</strong> There are three
+      thresholds, not two: normal is 70–100 ms, anything over 100 ms is abnormal
+      (intraventricular conduction delay), but bundle branch block is only diagnosed
+      at 120 ms or more. The middle band is real and it is examinable.
+    </p>
+  </div>
+
+  <h2>Reference table</h2>
+  <div id="reftable"></div>
+
+  <h2>QTc: the one that needs the rate</h2>
+  <p>
+    QT lengthens as the rate slows and shortens as it rises, so a raw QT means
+    nothing on its own. QTc is the QT corrected to a heart rate of 60 bpm.
+  </p>
+
+  <table class="ref">
+    <thead><tr><th>Measure</th><th>Formula</th><th>Limitation</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Bazett</td>
+        <td class="num">QTc = QT ÷ √RR</td>
+        <td>Over-corrects above 100 bpm, under-corrects below 60</td>
+      </tr>
+      <tr>
+        <td>Fridericia</td>
+        <td class="num">QTc = QT ÷ ∛RR</td>
+        <td>More accurate outside 60–100 bpm</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="small muted">
+    Most monitors use Bazett. If the QTc is near a decision threshold, work it both
+    ways and say which you used.
+  </p>
+
+  <h3>Try the calculator</h3>
+  <div class="panel">
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:flex-end">
+      <label class="small">QT (ms)<br>
+        <input id="qtIn" type="number" value="360" min="200" max="700"
+               style="width:7rem;font:inherit;padding:0.4rem;background:#0a0f15;color:var(--ink);border:1px solid var(--line);border-radius:6px">
+      </label>
+      <label class="small">RR (ms)<br>
+        <input id="rrIn" type="number" value="750" min="300" max="2000"
+               style="width:7rem;font:inherit;padding:0.4rem;background:#0a0f15;color:var(--ink);border:1px solid var(--line);border-radius:6px">
+      </label>
+      <label class="small">Sex<br>
+        <select id="sexIn"
+                style="font:inherit;padding:0.4rem;background:#0a0f15;color:var(--ink);border:1px solid var(--line);border-radius:6px">
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+        </select>
+      </label>
+    </div>
+    <div class="readout" id="qtcOut" style="border-top:0;background:transparent;padding-left:0"></div>
+  </div>
+
+  <h2>Where these values come from</h2>
+  <p class="small muted">
+    All reference values on this site are taken from the LITFL ECG Library. Each row
+    in the table above is traceable to one of these pages.
+  </p>
+  <div id="sources"></div>
+
+  <h2 id="provenance">Provenance and review</h2>
+  <table class="ref">
+    <tbody>
+      <tr>
+        <th style="width:34%">Clinical sources</th>
+        <td>
+          <a href="https://litfl.com/ecg-library/" rel="noopener">LITFL: Life in the Fast Lane</a>
+          is the default. Their ECG library is written by practising emergency physicians and
+          cardiologists (Australasian), which is why it is the first place a value here is
+          checked. Each row above links to the specific page it came from.
+        </td>
+      </tr>
+      <tr>
+        <th>When a different source is used</th>
+        <td>
+          LITFL is the default, not a restriction. Where a pattern is newer than their library,
+          or where a study is the actual origin of a number, this site cites that source
+          directly: for example
+          <a href="https://litfl.com/activate-or-wait-001/" rel="noopener">LITFL's precordial swirl case</a>
+          alongside
+          <a href="https://pubmed.ncbi.nlm.nih.gov/40319770/" rel="noopener">Goss, Meyers, Friedman and Smith, <em>J Electrocardiol</em> 2025</a>,
+          which is where the published criteria came from.
+        </td>
+      </tr>
+      <tr>
+        <th>What makes a source acceptable</th>
+        <td>
+          It has to be <strong>authoritative and checkable</strong>: written or reviewed by
+          clinicians working in the field, published where the reasoning can be inspected, and
+          consistent with other expert sources on the same point. Where two good sources
+          disagree, both are shown rather than one being picked silently: the rate range is
+          an example, quoted as LITFL's 50–100 bpm with the commonly taught 60–100 alongside.
+          A blog post, a manufacturer's leaflet or an uncredited figure is not enough on its own.
+        </td>
+      </tr>
+      <tr>
+        <th>Written by</th>
+        <td>
+          Michael Fullarton, AHPRA registered paramedic.
+        </td>
+      </tr>
+      <tr>
+        <th>Where a local standard differs</th>
+        <td>
+          This site teaches the cited ranges. If your service, laboratory or guideline sets a
+          different cut-off for a measurement you act on, <strong>use yours</strong>: a local
+          standard is written for your population and your decisions, and this page cannot
+          override it.
+        </td>
+      </tr>
+      <tr>
+        <th>Review status</th>
+        <td>
+          Values checked against the cited sources at the time of writing.
+          <strong>This has not been independently clinically reviewed.</strong> It is a
+          teaching resource, not a validated clinical decision tool, and no peer-review or
+          accreditation claim is made.
+        </td>
+      </tr>
+      <tr>
+        <th>Corrections</th>
+        <td>
+          If a value here disagrees with your local guideline or the current source page, treat
+          that as a fault in this site and say so: the aim is that every number is traceable
+          and current, not that a fixed set is defended.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a>
+
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../practice/">Practice</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-reference.js?v=33865d3b"></script>
+<script>
+(function () {
+  var R = window.EcgReference;
+
+  // ---------------------------------------------------------- reference table
+  var host = document.getElementById("reftable");
+  var table = document.createElement("table");
+  table.className = "ref";
+
+  var head = document.createElement("tr");
+  ["Measurement", "Normal", "In squares", "Outside normal", "Source"].forEach(function (h) {
+    var th = document.createElement("th");
+    th.textContent = h;
+    head.appendChild(th);
+  });
+  table.appendChild(head);
+
+  R.PARAMS.forEach(function (p) {
+    var tr = document.createElement("tr");
+
+    var tdName = document.createElement("td");
+    var strong = document.createElement("strong");
+    strong.textContent = p.label;
+    tdName.appendChild(strong);
+    if (p.note) {
+      var note = document.createElement("div");
+      note.className = "small muted";
+      note.style.marginTop = "0.35rem";
+      note.style.maxWidth = "46ch";
+      note.textContent = p.note;
+      tdName.appendChild(note);
+    }
+    tr.appendChild(tdName);
+
+    var tdNorm = document.createElement("td");
+    tdNorm.className = "num";
+    tdNorm.textContent = p.normal;
+    tr.appendChild(tdNorm);
+
+    var tdSq = document.createElement("td");
+    tdSq.className = "small muted";
+    tdSq.textContent = p.squares || "Not available";
+    tr.appendChild(tdSq);
+
+    var tdAb = document.createElement("td");
+    tdAb.className = "small";
+    var parts = [];
+    if (p.low) parts.push("Low: " + p.low);
+    if (p.borderline) parts.push("Borderline: " + p.borderline);
+    if (p.high) parts.push("High: " + p.high);
+    if (p.abnormal) parts.push(p.abnormal);
+    if (p.lowShort) parts.push(p.lowShort);
+    tdAb.textContent = parts.length ? parts.join(". ") : "Not available";
+    tr.appendChild(tdAb);
+
+    /* The citation sits on the row it supports, not in a list at the bottom, so a
+       reader checking one number does not have to scroll away to find out where it
+       came from. */
+    var tdSrc = document.createElement("td");
+    tdSrc.className = "small";
+    var srcDef = R.SOURCES[p.src];
+    if (srcDef) {
+      var a = document.createElement("a");
+      a.href = srcDef.url;
+      a.textContent = "LITFL";
+      a.rel = "noopener";
+      a.title = srcDef.short;
+      tdSrc.appendChild(a);
+    } else {
+      tdSrc.textContent = "Not available";
+    }
+    tr.appendChild(tdSrc);
+
+    table.appendChild(tr);
+  });
+  host.appendChild(table);
+
+  // -------------------------------------------------------------- sources
+  var shost = document.getElementById("sources");
+  var ul = document.createElement("ul");
+  ul.className = "checklist";
+  Object.keys(R.SOURCES).forEach(function (key) {
+    var s = R.SOURCES[key];
+    var li = document.createElement("li");
+    var span = document.createElement("span");
+    span.className = "answer";
+    span.textContent = key;
+    var a = document.createElement("a");
+    a.href = s.url;
+    a.textContent = s.short;
+    a.rel = "noopener";
+    li.appendChild(span);
+    li.appendChild(a);
+    li.appendChild(document.createElement("span"));
+    ul.appendChild(li);
+  });
+  shost.appendChild(ul);
+
+  // ------------------------------------------------------------ calculator
+  var qtIn = document.getElementById("qtIn");
+  var rrIn = document.getElementById("rrIn");
+  var sexIn = document.getElementById("sexIn");
+  var out = document.getElementById("qtcOut");
+
+  function update() {
+    var qt = parseFloat(qtIn.value);
+    var rr = parseFloat(rrIn.value);
+    if (!isFinite(qt) || !isFinite(rr) || rr <= 0) {
+      out.textContent = "Enter a QT and an RR in milliseconds.";
+      return;
+    }
+    var baz = R.qtcBazett(qt, rr);
+    var fri = R.qtcFridericia(qt, rr);
+    var b = R.CHECKS.qtc(baz, sexIn.value);
+    var f = R.CHECKS.qtc(fri, sexIn.value);
+    var rate = Math.round(60000 / rr);
+    out.textContent =
+      "Rate " + rate + " bpm  ·  Bazett QTc " + Math.round(baz) + " ms (" + b.label + ")" +
+      "  ·  Fridericia QTc " + Math.round(fri) + " ms (" + f.label + ")";
+  }
+
+  qtIn.addEventListener("input", update);
+  rrIn.addEventListener("input", update);
+  sexIn.addEventListener("change", update);
+  update();
+})();
+</script>
+</body>
+</html>

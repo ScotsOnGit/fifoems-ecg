@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tricyclic overdose and sodium channel blockade: ECG</title>
+<meta name="description" content="Wide QRS · terminal R in aVR · sinus tachycardia">
+<link rel="stylesheet" href="../assets/css/site.css?v=320ba657">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/" aria-current="page">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../twelve/">12-lead</a> / Tricyclic overdose and sodium channel blockade</p>
+
+  <h1>Tricyclic overdose and sodium channel blockade</h1>
+  <p class="muted" style="margin-top:-0.5rem">Wide QRS · terminal R in aVR · sinus tachycardia</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder twelve">
+      <canvas id="lead" role="img" aria-label="Twelve-lead ECG showing Tricyclic overdose and sodium channel blockade"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-focus" aria-pressed="false">Zoom aVR</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV · 3×4 layout</span>
+    </div>
+    <div class="readout" id="readout">All twelve leads, scrolling continuously.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p>Tricyclics block the cardiac fast sodium channel. That slows intraventricular conduction, so the <strong>QRS widens</strong>, and because the right bundle is more susceptible the terminal delay points rightwards: producing a <strong>dominant terminal R wave in aVR</strong>.</p>
+  <p>They also block muscarinic receptors, which gives <strong>sinus tachycardia</strong>, and potassium channels, which prolongs the QT. Seizures and ventricular dysrhythmias are the things that kill people.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this ECG</th></tr></thead>
+    <tbody>
+      <tr><td>QRS</td><td>&gt; 100 ms</td><td class="num">145 ms</td></tr>
+      <tr><td>aVR terminal R</td><td>&gt; 3 mm, or R/S &gt; 0.7</td><td class="num">R 5.6 mm, R/S 0.75</td></tr>
+      <tr><td>Rate</td><td>Sinus tachycardia</td><td class="num">118 bpm</td></tr>
+      <tr><td>QT</td><td>Prolonged</td><td class="num">400 ms</td></tr>
+      <tr><td>QRS &gt; 100 ms</td><td>Predicts seizures</td><td class="num">Threshold crossed</td></tr>
+      <tr><td>QRS &gt; 160 ms</td><td>Predicts ventricular arrhythmia</td><td class="num">Not yet</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The QRS width is the number that matters.</strong> Under 100 ms is reassuring. Over 100 ms predicts seizures. Over 160 ms predicts ventricular arrhythmia. Sodium bicarbonate is the treatment, and the QRS narrowing as you give it is your evidence that it is working.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the ECG above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is the QRS over 100 ms in lead II?</label><span class="answer">Primary criterion</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is there a terminal R wave in aVR over 3 mm?</label><span class="answer">Highly suggestive</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is the R/S ratio in aVR greater than 0.7?</label><span class="answer">Criterion met at 0.75</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is there sinus tachycardia?</label><span class="answer">Anticholinergic effect</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Was an ECG taken in a deliberate self-poisoning?</label><span class="answer">Should be routine: it screens for this</span></li>
+    <li><input type="checkbox" id="c6"><label for="c6">Avoid Ia and Ic antiarrhythmics</label><span class="answer">They worsen the block</span></li>
+  </ul>
+
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why aVR specifically</h3>
+      <p>The right-sided conducting system is more vulnerable to sodium channel blockade, so the terminal delay of the QRS points to the right, towards aVR. That is why a dominant R in aVR is such a good sign of sodium channel blockade.</p>
+      <h3>What else blocks sodium channels</h3>
+      <p>Type Ia (quinidine, procainamide) and Ic (flecainide) antiarrhythmics, local anaesthetics (bupivacaine, ropivacaine), antimalarials (chloroquine, hydroxychloroquine), carbamazepine, propranolol, quinine. The pattern is the same.</p>
+      <h3>Treatment</h3>
+      <p>IV sodium bicarbonate, hyperventilate to pH 7.50–7.55, benzodiazepines for seizures, crystalloid for hypotension. Avoid procainamide, flecainide, beta-blockers and amiodarone.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <p class="small muted">
+    Reference: <a href="https://litfl.com/tricyclic-overdose-sodium-channel-blocker-toxicity/" rel="noopener">LITFL: Tricyclic Overdose / Sodium Channel Blockade</a>.
+  </p>
+
+  <div class="pager">
+    <a href="../twelve/">← All 12-lead patterns</a>
+    <a href="../learn/axis.html">ECG axis explained →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-12lead.js?v=7bb9bc61"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=41065b1b"></script>
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var SPEC = "tca";
+  var FOCUS = "aVR";
+  var lead = new Ecg12.Lead(document.getElementById("lead"), Ecg12Specs.get(SPEC),
+    { paused: true });
+  /* Exposed deliberately: lets the page be inspected and driven from the console, and
+     lets the build's regression tests assert the rendered lead layout. */
+  window.ecgLead = lead;
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var focusBtn = document.getElementById("btn-focus");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "\u275A\u275A Pause" : "\u25B6 Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  /* A twelve-lead is dense; animating it by default is distracting and, for
+     reduced-motion users, unhelpful. Start paused unless motion is fine. */
+  if (reduced) { lead.pause(); setPlay(false); }
+  else { lead.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () {
+    if (lead.playing) { lead.pause(); setPlay(false); }
+    else { lead.play(); setPlay(true); }
+  });
+
+  var zoomed = false;
+  focusBtn.addEventListener("click", function () {
+    zoomed = !zoomed;
+    focusBtn.setAttribute("aria-pressed", String(zoomed));
+    if (zoomed) {
+      lead.leads = [FOCUS];
+      lead.cols = 1;
+      lead.rows = 1;
+      focusBtn.textContent = "Show all 12";
+      readout.textContent = "Single lead " + FOCUS + ": the diagnostic lead for this pattern.";
+    } else {
+      lead.leads = Ecg12.PRINT_ORDER.slice();
+      lead.cols = 4;
+      lead.rows = 3;
+      focusBtn.textContent = "Zoom " + FOCUS;
+      readout.textContent = "All twelve leads, scrolling continuously.";
+    }
+    /* _resize() derives cellW and pxPerMm from cols/rows, so it must run after the
+       layout change or the single-lead view stays a quarter-width cell. */
+    lead._resize();
+    lead.draw();
+  });
+
+  var QUESTIONS = [
+  {
+    "stem": "A patient who took an unknown overdose has sinus tachycardia at 118, a QRS of 145 ms in lead II, and a terminal R wave of 5 mm in aVR. What is the diagnosis and first treatment?",
+    "options": [
+      "SVT: give adenosine",
+      "Tricyclic overdose: give sodium bicarbonate",
+      "Hyperkalaemia: give calcium",
+      "VT: give amiodarone"
+    ],
+    "answer": 1,
+    "why": "The combination of wide QRS, dominant terminal R in aVR and sinus tachycardia is sodium channel blockade, most commonly tricyclics. Sodium bicarbonate is the treatment. Amiodarone and class Ic antiarrhythmics would worsen the conduction delay."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

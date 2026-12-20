@@ -1,0 +1,471 @@
+[
+ {
+  "kind": "rhythm",
+  "id": "nsr",
+  "answer": "Normal Sinus Rhythm",
+  "hint": "P before every QRS, constant PR, rate 60\u2013100. The reference for all of these.",
+  "group": "Sinus"
+ },
+ {
+  "kind": "rhythm",
+  "id": "bradycardia",
+  "answer": "Sinus Bradycardia",
+  "hint": "Same sinus criteria, but the rate is under 60.",
+  "group": "Sinus"
+ },
+ {
+  "kind": "rhythm",
+  "id": "tachycardia",
+  "answer": "Sinus Tachycardia",
+  "hint": "Same sinus criteria, rate over 100 :  a sign, not a diagnosis.",
+  "group": "Sinus"
+ },
+ {
+  "kind": "rhythm",
+  "id": "sinusArrhythmia",
+  "answer": "Sinus Arrhythmia",
+  "hint": "RR varies with breathing. Irregular but every beat is sinus.",
+  "group": "Sinus"
+ },
+ {
+  "kind": "rhythm",
+  "id": "firstDegree",
+  "answer": "First-Degree AV Block",
+  "hint": "PR over 200 ms and every P conducts. No dropped beats.",
+  "group": "AV block"
+ },
+ {
+  "kind": "rhythm",
+  "id": "wenckebach",
+  "answer": "Mobitz I (Wenckebach)",
+  "hint": "PR lengthens beat by beat, then a beat drops, then it resets.",
+  "group": "AV block"
+ },
+ {
+  "kind": "rhythm",
+  "id": "mobitzII",
+  "answer": "Mobitz II",
+  "hint": "Constant PR, then a beat drops. No warning lengthening.",
+  "group": "AV block"
+ },
+ {
+  "kind": "rhythm",
+  "id": "thirdDegree",
+  "answer": "Third-Degree (Complete) AV Block",
+  "hint": "P waves and QRS complexes march independently. No relationship at all.",
+  "group": "AV block"
+ },
+ {
+  "kind": "rhythm",
+  "id": "af",
+  "answer": "Atrial Fibrillation",
+  "hint": "Irregularly irregular, no P waves, fibrillatory baseline.",
+  "group": "Atrial"
+ },
+ {
+  "kind": "rhythm",
+  "id": "flutter",
+  "answer": "Atrial Flutter (2:1)",
+  "hint": "Sawtooth baseline, atrial ~300, ventricular ~150. The 2:1 clue.",
+  "group": "Atrial"
+ },
+ {
+  "kind": "rhythm",
+  "id": "svt",
+  "answer": "SVT (AVNRT)",
+  "hint": "Fast, regular, narrow, no visible P. Abrupt onset.",
+  "group": "Atrial"
+ },
+ {
+  "kind": "rhythm",
+  "id": "avrt",
+  "answer": "AVRT (orthodromic)",
+  "hint": "Regular, narrow, 200-300, with a RETROGRADE P visible well AFTER the QRS (long RP).",
+  "group": "Atrial"
+ },
+ {
+  "kind": "rhythm",
+  "id": "afPreExcited",
+  "answer": "AF with WPW (pre-excited AF)",
+  "hint": "Irregular, wide, faster than 200 (up to 300). The AXIS STAYS STABLE - unlike polymorphic VT.",
+  "group": "Atrial"
+ },
+ {
+  "kind": "rhythm",
+  "id": "interpolatedPVC",
+  "answer": "Interpolated PVC",
+  "hint": "A wide early beat with NO pause after it - the sinus RRs are unchanged either side. Squeezed between two normal beats.",
+  "group": "Ventricular"
+ },
+ {
+  "kind": "rhythm",
+  "id": "pac",
+  "answer": "Premature Atrial Complex",
+  "hint": "Early beat with an ABNORMAL P (different shape/axis) and a narrow QRS. The pause is NOT fully compensatory.",
+  "group": "Atrial"
+ },
+ {
+  "kind": "rhythm",
+  "id": "pjc",
+  "answer": "Premature Junctional Complex",
+  "hint": "Early narrow beat with an INVERTED P and a PR under 120 ms - or no P at all.",
+  "group": "Junctional"
+ },
+ {
+  "kind": "rhythm",
+  "id": "atrialPaced",
+  "answer": "Atrial paced rhythm",
+  "hint": "A spike, then a P, then a NARROW QRS. Only the atrium is paced; the AV node is doing the rest.",
+  "group": "Devices"
+ },
+ {
+  "kind": "rhythm",
+  "id": "dualChamberPaced",
+  "answer": "Dual chamber (DDD) paced",
+  "hint": "TWO spikes per cycle - one before the P, one before a wide LBBB-like QRS.",
+  "group": "Devices"
+ },
+ {
+  "kind": "rhythm",
+  "id": "bigeminy",
+  "answer": "Ventricular Bigeminy",
+  "hint": "Every second beat is a wide premature complex. Fixed pattern.",
+  "group": "Ventricular"
+ },
+ {
+  "kind": "rhythm",
+  "id": "vt",
+  "answer": "Ventricular Tachycardia",
+  "hint": "Wide, regular, fast. VT until proven otherwise.",
+  "group": "Ventricular"
+ },
+ {
+  "kind": "rhythm",
+  "id": "vf",
+  "answer": "Ventricular Fibrillation",
+  "hint": "No identifiable complexes at all. Shockable.",
+  "group": "Ventricular"
+ },
+ {
+  "kind": "rhythm",
+  "id": "asystole",
+  "answer": "Asystole",
+  "hint": "Flat. Confirm the leads before believing it.",
+  "group": "Arrest"
+ },
+ {
+  "kind": "rhythm",
+  "id": "torsades",
+  "answer": "Polymorphic VT / Torsades de Pointes",
+  "hint": "Wide complexes changing shape continuously on a long QT. Twisting.",
+  "group": "Ventricular"
+ },
+ {
+  "kind": "rhythm",
+  "id": "aivr",
+  "answer": "Accelerated Idioventricular Rhythm",
+  "hint": "Wide regular 50\u2013120 with AV dissociation. Often reperfusion.",
+  "group": "Ventricular"
+ },
+ {
+  "kind": "rhythm",
+  "id": "ventricularEscape",
+  "answer": "Ventricular Escape Rhythm",
+  "hint": "Wide regular under 50 bpm, no conducted P. A rescue rhythm.",
+  "group": "Ventricular"
+ },
+ {
+  "kind": "rhythm",
+  "id": "isolatedPVC",
+  "answer": "Premature Ventricular Complexes",
+  "hint": "Occasional early wide beat on a sinus background, then a compensatory pause.",
+  "group": "Ventricular"
+ },
+ {
+  "kind": "rhythm",
+  "id": "highGradeBlock",
+  "answer": "High-Grade AV Block (4:1)",
+  "hint": "Four P per QRS. Very slow ventricular rate.",
+  "group": "AV block"
+ },
+ {
+  "kind": "rhythm",
+  "id": "twoToOneBlock",
+  "answer": "2:1 AV Block",
+  "hint": "Two P per QRS. Mobitz I cannot be told from II here :  that is the point.",
+  "group": "AV block"
+ },
+ {
+  "kind": "rhythm",
+  "id": "threeToOneBlock",
+  "answer": "3:1 AV Block",
+  "hint": "Three P per QRS. A 3:1 ratio is high-grade by definition.",
+  "group": "AV block"
+ },
+ {
+  "kind": "rhythm",
+  "id": "acceleratedJunctional",
+  "answer": "Accelerated Junctional Rhythm",
+  "hint": "Narrow and regular at 60\u2013100 with inverted P and a short PR.",
+  "group": "Junctional"
+ },
+ {
+  "kind": "twelve",
+  "id": "normal",
+  "answer": "Normal 12-lead",
+  "hint": "aVR inverted, normal axis, no ST deviation, R grows V1\u2192V4.",
+  "group": "Normal"
+ },
+ {
+  "kind": "twelve",
+  "id": "rbbb",
+  "answer": "Right bundle branch block",
+  "hint": "rsR\u2032 in V1 with R\u2032 dominant, broad slurred S in I and V6, normal axis.",
+  "group": "Conduction"
+ },
+ {
+  "kind": "twelve",
+  "id": "lbbb",
+  "answer": "Left bundle branch block",
+  "hint": "Dominant S in V1, broad monophasic R in I and V6, no septal Q.",
+  "group": "Conduction"
+ },
+ {
+  "kind": "twelve",
+  "id": "inferiorStemi",
+  "answer": "Inferior STEMI",
+  "hint": "ST up in II/III/aVF, reciprocal down aVL, precordials flat.",
+  "group": "Ischaemia"
+ },
+ {
+  "kind": "twelve",
+  "id": "anteriorStemi",
+  "answer": "Anterior STEMI",
+  "hint": "ST up V2\u2013V5 peaking V3/V4, limb leads flat, V6 spared.",
+  "group": "Ischaemia"
+ },
+ {
+  "kind": "twelve",
+  "id": "lateralStemi",
+  "answer": "Lateral STEMI",
+  "hint": "ST up in I/aVL/V5/V6, reciprocal down III, V2\u2013V4 flat.",
+  "group": "Ischaemia"
+ },
+ {
+  "kind": "twelve",
+  "id": "hyperkalaemia",
+  "answer": "Hyperkalaemia",
+  "hint": "Tall tented T, flattened P, long PR, widening QRS.",
+  "group": "Metabolic"
+ },
+ {
+  "kind": "twelve",
+  "id": "hypokalaemia",
+  "answer": "Hypokalaemia",
+  "hint": "Flat T, ST depression, prominent U wave, long apparent QT.",
+  "group": "Metabolic"
+ },
+ {
+  "kind": "twelve",
+  "id": "hypothermia",
+  "answer": "Hypothermia (Osborn waves)",
+  "hint": "J-point notch (Osborn wave), bradycardia, long QT.",
+  "group": "Metabolic"
+ },
+ {
+  "kind": "twelve",
+  "id": "lvh",
+  "answer": "Left ventricular hypertrophy",
+  "hint": "Sokolow S_V1+R_V5 \u2265 35 mm. Strain is discordant: elevated V1\u2013V3, depressed laterally.",
+  "group": "Chamber"
+ },
+ {
+  "kind": "twelve",
+  "id": "brugada",
+  "answer": "Brugada (type 1)",
+  "hint": "Coved ST \u2265 2 mm in V1\u2013V3 with an inverted T. Narrow QRS :  not RBBB.",
+  "group": "Inherited"
+ },
+ {
+  "kind": "twelve",
+  "id": "wellens",
+  "answer": "Wellens syndrome (type B)",
+  "hint": "Deep symmetric T inversion V2\u2013V3, no ST elevation, no Q wave.",
+  "group": "Ischaemia"
+ },
+ {
+  "kind": "twelve",
+  "id": "digoxin",
+  "answer": "Digoxin effect",
+  "hint": "Scooped 'reverse tick' ST depression, short QT, flat T.",
+  "group": "Drugs"
+ },
+ {
+  "kind": "twelve",
+  "id": "lafb",
+  "answer": "Left anterior fascicular block",
+  "hint": "Left axis past \u221245, qR in I/aVL, rS in II/III/aVF, narrow QRS.",
+  "group": "Conduction"
+ },
+ {
+  "kind": "twelve",
+  "id": "lpfb",
+  "answer": "Left posterior fascicular block",
+  "hint": "Right axis past +90, rS in I/aVL, qR in III/aVF. Diagnosis of exclusion.",
+  "group": "Conduction"
+ },
+ {
+  "kind": "twelve",
+  "id": "rvh",
+  "answer": "Right ventricular hypertrophy",
+  "hint": "Right axis, dominant R in V1, dominant S in V5/V6, P pulmonale.",
+  "group": "Chamber"
+ },
+ {
+  "kind": "twelve",
+  "id": "pericarditis",
+  "answer": "Pericarditis",
+  "hint": "Widespread elevation, PR depression, reciprocal only in aVR.",
+  "group": "Ischaemia"
+ },
+ {
+  "kind": "twelve",
+  "id": "posterior",
+  "answer": "Posterior MI",
+  "hint": "Horizontal ST depression V1-V3 with a TALL dominant R and an UPRIGHT T. The mirror image of an anterior infarct.",
+  "group": "Ischaemia"
+ },
+ {
+  "kind": "twelve",
+  "id": "rvInfarct",
+  "answer": "Right ventricular infarction",
+  "hint": "STE in V1 exceeding that in V2, and STE in III greater than in II, on top of an inferior infarct.",
+  "group": "Ischaemia"
+ },
+ {
+  "kind": "twelve",
+  "id": "hypercalcaemia",
+  "answer": "Hypercalcaemia",
+  "hint": "The QT is SHORT. Look for a space that should be there and is not; an Osborn wave appears when severe.",
+  "group": "Metabolic"
+ },
+ {
+  "kind": "twelve",
+  "id": "tca",
+  "answer": "Tricyclic overdose",
+  "hint": "Wide QRS with a terminal R wave in aVR, plus sinus tachycardia. QRS width predicts seizures.",
+  "group": "Drugs"
+ },
+ {
+  "kind": "twelve",
+  "id": "wpw",
+  "answer": "Wolff-Parkinson-White",
+  "hint": "PR under 120 ms with a slurred upstroke (delta wave) and a QRS over 110 ms.",
+  "group": "Conduction"
+ },
+ {
+  "kind": "twelve",
+  "id": "deWinter",
+  "answer": "De Winter T waves",
+  "hint": "Upsloping ST depression with TALL symmetrical precordial T waves and NO ST elevation. An anterior STEMI equivalent.",
+  "group": "Ischaemia"
+ },
+ {
+  "kind": "twelve",
+  "id": "sgarbossa",
+  "answer": "LBBB with Sgarbossa criteria",
+  "hint": "LBBB with CONCORDANT ST elevation where the QRS is positive - the block should never produce that.",
+  "group": "Ischaemia"
+ },
+ {
+  "kind": "twelve",
+  "id": "paced",
+  "answer": "Ventricular paced rhythm",
+  "hint": "A narrow spike immediately before a broad LBBB-like QRS. Spike, then wide.",
+  "group": "Devices"
+ },
+ {
+  "kind": "twelve",
+  "id": "hypocalcaemia",
+  "answer": "Hypocalcaemia",
+  "hint": "QT prolonged, but the T wave itself is normal :  the extra time is flat ST segment.",
+  "group": "Metabolic"
+ },
+ {
+  "kind": "twelve",
+  "id": "hypomagnesaemia",
+  "answer": "Hypomagnesaemia",
+  "hint": "PR prolonged, QT prolonged, QRS and ST normal. Isolated magnesium loss.",
+  "group": "Metabolic"
+ },
+ {
+  "kind": "twelve",
+  "id": "bifascicular",
+  "answer": "Bifascicular block",
+  "hint": "RBBB (wide, rsR' V1) PLUS left axis deviation past -45.",
+  "group": "Conduction"
+ },
+ {
+  "kind": "twelve",
+  "id": "trifascicular",
+  "answer": "Trifascicular block",
+  "hint": "Bifascicular pattern with a slow, wide ventricular escape :  complete AV block on top.",
+  "group": "Conduction"
+ },
+ {
+  "kind": "twelve",
+  "id": "lae",
+  "answer": "Left atrial enlargement",
+  "hint": "Broad BIFID P in II (>40 ms between peaks), biphasic P in V1 with a deep terminal negative.",
+  "group": "Chamber"
+ },
+ {
+  "kind": "twelve",
+  "id": "biatrial",
+  "answer": "Biatrial enlargement",
+  "hint": "P tall AND broad in II (>=2.5 mm, >=120 ms) with a large biphasic P in V1 :  both atria.",
+  "group": "Chamber"
+ },
+ {
+  "kind": "twelve",
+  "id": "prwp",
+  "answer": "Poor R wave progression",
+  "hint": "R wave <=3 mm in V3 :  it fails to grow across the precordium. Not diagnostic alone.",
+  "group": "Chamber"
+ },
+ {
+  "kind": "twelve",
+  "id": "avrElevation",
+  "answer": "ST elevation in aVR",
+  "hint": "ST UP in aVR with widespread ST depression in I, II, V4-V6. Subendocardial ischaemia.",
+  "group": "Ischaemia"
+ },
+ {
+  "kind": "twelve",
+  "id": "s1q3t3",
+  "answer": "McGinn-White pattern (S1Q3T3)",
+  "hint": "S in I, Q in III, inverted T in III. Right heart strain :  think PE, but only 25% show it.",
+  "group": "Chamber"
+ },
+ {
+  "kind": "twelve",
+  "id": "crochetage",
+  "answer": "Crochetage sign",
+  "hint": "A NOTCH cut into the R apex in II, III and aVF (trough stays high), with an incomplete RBBB :  think ASD.",
+  "group": "Chamber"
+ },
+ {
+  "kind": "twelve",
+  "id": "brugadaBiphasicP",
+  "answer": "Brugada pattern with biphasic P waves",
+  "hint": "Coved ST >2 mm in V1-V3 with an inverted T, NARROW QRS, and biphasic P in V1-V2.",
+  "group": "Inherited"
+ },
+ {
+  "kind": "twelve",
+  "id": "pPulmonale",
+  "answer": "P pulmonale (right atrial enlargement)",
+  "hint": "P is TALL and peaked: over 2.5 mm in II/III/aVF and over 1.5 mm in V1-V2, but NOT broad.",
+  "group": "Chamber"
+ }
+]

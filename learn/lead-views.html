@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore the 12 ECG leads: ecg.fifoems.app</title>
+<meta name="description" content="Explore where the ECG electrodes sit and how each of the twelve leads views the heart, with a selectable 12-lead trace.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+<style>
+.lead-explorer { margin:1.25rem 0; }
+.lead-view-layout { display:grid; gap:1rem; }
+.lead-picker { margin:0; padding:1rem; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
+.lead-picker legend { padding:0 .35rem; font-weight:700; }
+.lead-group + .lead-group { margin-top:.9rem; }
+.lead-group-label { margin:0 0 .4rem; color:var(--ink-3); font:600 .68rem/1.3 var(--mono); letter-spacing:.09em; text-transform:uppercase; }
+.lead-buttons { display:flex; flex-wrap:wrap; gap:.45rem; }
+.lead-button { min-width:3rem; min-height:2.75rem; padding:.45rem .7rem; border:1px solid #43546a; border-radius:7px; background:#101720; color:var(--ink-2); font:700 .95rem/1 var(--mono); cursor:pointer; }
+.lead-button:hover,.lead-button:focus-visible { border-color:var(--accent); color:var(--ink); outline:2px solid transparent; }
+.lead-button[aria-pressed="true"] { border-color:var(--warm); background:#302817; color:#ffe49b; box-shadow:0 0 0 1px #ffd66644; }
+.lead-display { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(16rem,.95fr); gap:1rem; margin-top:1rem; align-items:stretch; }
+.lead-figure,.lead-readout { min-width:0; padding:1rem; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
+.lead-figure { margin:0; }
+.lead-figure svg { display:block; width:100%; height:auto; }
+.lead-figure figcaption { margin:.65rem 0 0; color:var(--ink-3); font-size:.8rem; line-height:1.45; }
+.body-shape { fill:#101720; stroke:#61748c; stroke-width:2.2; }
+.bone { fill:#242c38; stroke:#75869a; stroke-width:2; stroke-linejoin:round; }
+.body-detail { fill:none; stroke:#435267; stroke-width:1.5; }
+.body-label { fill:#91a2b8; font:600 11px ui-monospace,monospace; letter-spacing:.11em; }
+.node-ring { fill:#0b1017; stroke:#71839b; stroke-width:2; }
+.node-dot { fill:#71839b; }
+.electrode-label { fill:#c5d2e1; font:700 11px ui-monospace,monospace; }
+.electrode.is-positive .node-ring { stroke:#ffd666; stroke-width:3; filter:drop-shadow(0 0 5px #ffd666); }
+.electrode.is-positive .node-dot { fill:#ffd666; }
+.electrode.is-reference .node-ring { stroke:#2fa8ff; stroke-width:3; filter:drop-shadow(0 0 5px #2fa8ff); }
+.electrode.is-reference .node-dot { fill:#2fa8ff; }
+.electrode.is-ground { opacity:.45; }
+.lead-axis { fill:none; stroke:#ffd666; stroke-width:4; stroke-linecap:round; stroke-dasharray:2 11; marker-end:url(#arrowhead); animation:axis-flow 1s linear infinite; filter:drop-shadow(0 0 3px #ffd66699); }
+.lead-axis[hidden] { display:none; }
+.axis-static { fill:none; stroke:#ffd666; stroke-width:1.5; stroke-dasharray:5 5; opacity:.7; }
+.heart-core { fill:#a83d4b; stroke:#f08b93; stroke-width:2; opacity:.6; transform-box:fill-box; transform-origin:center; animation:heart-beat 1.1s ease-in-out infinite; filter:drop-shadow(0 0 5px #f8717180); }
+.heart-detail { fill:none; stroke:#f3a0a5; stroke-width:2; stroke-linecap:round; opacity:.6; transform-box:fill-box; transform-origin:center; animation:heart-beat 1.1s ease-in-out infinite; }
+.wct-mark { fill:#2fa8ff; stroke:#d6f0ff; stroke-width:1.5; }
+.lead-readout h2 { margin:.15rem 0 .25rem; }
+.lead-direction { margin:.5rem 0 .9rem; color:var(--warm); font:600 .92rem/1.4 var(--mono); }
+.lead-facts { display:grid; gap:.6rem; margin:1rem 0; }
+.lead-fact { padding:.7rem .8rem; border:1px solid var(--line); border-radius:8px; background:#0a0e14; }
+.lead-fact dt { margin-bottom:.15rem; color:var(--ink-3); font:600 .66rem/1.3 var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+.lead-fact dd { margin:0; color:var(--ink); font-size:.95rem; }
+.lead-formula { font-family:var(--mono); font-size:.88rem; }
+.lead-motion { display:flex; align-items:center; gap:.7rem; margin-top:1rem; }
+.lead-motion .ctl { min-height:2.65rem; }
+.lead-cycle { margin-top:.8rem; }
+.lead-cycle .ctl { min-height:2.65rem; }
+.ecg-section { margin-top:1.4rem; }
+.ecg-section h2 { margin-bottom:.35rem; }
+.ecg-grid-wrap { position:relative; height:min(70vh,620px); min-height:430px; background:#000; }
+.ecg-grid-wrap canvas { display:block; width:100%; height:100%; }
+.ecg-hit-grid { position:absolute; inset:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); padding:5%; gap:1.8%; pointer-events:none; }
+.ecg-hit { min-width:0; border:2px solid transparent; border-radius:4px; background:transparent; pointer-events:auto; cursor:pointer; }
+.ecg-hit:hover { background:#ffd6660b; }
+.ecg-hit:focus-visible { outline:3px solid #2fa8ff; outline-offset:-3px; }
+.ecg-hit[aria-pressed="true"] { border-color:#ffd666; background:#ffd6660b; box-shadow:inset 0 0 0 1px #ffd66666; }
+.ecg-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.7rem .9rem; border-top:1px solid var(--line); background:var(--panel-2); }
+.ecg-status { min-height:1.5em; color:var(--ink-3); font-size:.82rem; }
+.signal-key { margin:.85rem 0 0; padding:.8rem; border-left:3px solid var(--accent); background:#111a24; color:var(--ink-2); font-size:.9rem; }
+.lead-explainer { margin:1.2rem 0; }
+.motion-paused .lead-axis,.motion-paused .heart-core,.motion-paused .heart-detail { animation-play-state:paused; }
+@keyframes axis-flow { to { stroke-dashoffset:-26; } }
+@keyframes heart-beat { 0%,100% { transform:scale(1); } 12% { transform:scale(1.18); } 25% { transform:scale(1); } 42% { transform:scale(1.1); } 58% { transform:scale(1); } }
+@media(max-width:720px) { .lead-display { grid-template-columns:1fr; } .lead-figure { max-width:34rem; margin-inline:auto; } .ecg-grid-wrap { min-height:360px; height:58vh; } }
+@media(prefers-reduced-motion:reduce) { .lead-axis,.heart-core,.heart-detail { animation:none; } }
+</style>
+</head>
+<body id="lead-view-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+  <nav class="main" aria-label="Main navigation">
+    <a href="../search/" class="site-search-link">Search</a><a href="./" aria-current="page">Learn</a><a href="../rhythms/">Rhythms</a><a href="../twelve/">12-lead</a><a href="../practice/">Practice</a>
+  </nav>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+  <p class="crumbs"><a href="../">Home</a> / <a href="./">Learn</a> / 12 lead views</p>
+  <h1>Explore the 12 lead views</h1>
+  <p class="muted" style="margin-top:-.5rem">Choose a lead to connect its electrode view with the ECG trace.</p>
+  <p>A 12-lead ECG uses ten electrodes to create twelve views of the heart's electrical activity. Select a lead to see its direction on the body and locate it in the ECG below. The trace stays still unless you choose to cycle through the leads.</p>
+
+  <section class="lead-explorer" aria-label="Interactive lead explorer">
+    <fieldset class="lead-picker">
+      <legend>Select a lead</legend>
+      <div class="lead-group"><p class="lead-group-label">Limb leads · frontal plane</p><div class="lead-buttons" role="group" aria-label="Limb leads">
+        <button class="lead-button" type="button" data-lead="I" aria-pressed="false">I</button><button class="lead-button" type="button" data-lead="II" aria-pressed="false">II</button><button class="lead-button" type="button" data-lead="III" aria-pressed="false">III</button><button class="lead-button" type="button" data-lead="aVR" aria-pressed="false">aVR</button><button class="lead-button" type="button" data-lead="aVL" aria-pressed="false">aVL</button><button class="lead-button" type="button" data-lead="aVF" aria-pressed="false">aVF</button>
+      </div></div>
+      <div class="lead-group"><p class="lead-group-label">Chest leads · horizontal plane</p><div class="lead-buttons" role="group" aria-label="Chest leads">
+        <button class="lead-button" type="button" data-lead="V1" aria-pressed="false">V1</button><button class="lead-button" type="button" data-lead="V2" aria-pressed="false">V2</button><button class="lead-button" type="button" data-lead="V3" aria-pressed="false">V3</button><button class="lead-button" type="button" data-lead="V4" aria-pressed="false">V4</button><button class="lead-button" type="button" data-lead="V5" aria-pressed="false">V5</button><button class="lead-button" type="button" data-lead="V6" aria-pressed="false">V6</button>
+      </div></div>
+    </fieldset>
+
+    <div class="lead-view-layout">
+    <div class="lead-display">
+      <figure class="lead-figure">
+        <svg id="lead-body" viewBox="0 0 500 560" role="img" aria-labelledby="body-title body-desc">
+          <title id="body-title">Anterior torso and 12-lead electrode positions</title>
+          <desc id="body-desc">Anterior view from the clavicles to the hips. RA and LA sit over the right and left clavicles; RL and LL sit over the right and left iliac fossae. Chest electrodes V1 to V6 are shown on the chest.</desc>
+          <defs><marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#ffd666"/></marker></defs>
+          <path class="body-shape" d="M177 106 Q205 78 230 74 L270 74 Q295 78 323 106 L365 130 Q390 149 382 190 L362 300 Q355 336 348 376 L365 408 L347 454 Q310 472 250 472 Q190 472 153 454 L135 408 L152 376 Q145 336 138 300 L118 190 Q110 149 135 130Z"/>
+          <g aria-hidden="true">
+            <path class="heart-core" d="M290 266 C279 252 244 224 243 200 C241 177 260 165 278 174 C285 177 289 184 292 190 C300 169 323 165 338 179 C360 200 339 229 321 246 C310 256 301 263 290 270Z"/>
+            <path class="heart-detail" d="M290 188 C289 207 295 224 305 243 M292 207 C279 204 266 196 257 185 M300 217 C314 211 328 199 337 187 M302 237 C291 229 279 220 268 215"/>
+          </g>
+          <!-- Clavicles, sternum and ribs, viewed from the front. -->
+          <path class="bone" d="M250 112 Q229 109 210 99 L174 92 Q158 91 145 101 Q175 109 205 114 Q230 120 250 130 Q270 120 295 114 Q325 109 355 101 Q342 91 326 92 L290 99 Q271 109 250 112Z"/>
+          <path class="bone" d="M239 119 Q250 112 261 119 L267 242 Q250 251 233 242Z"/>
+          <path class="body-detail" d="M250 131 L250 310 M177 139 Q207 132 235 143 M265 143 Q293 132 323 139 M158 171 Q200 166 234 177 M266 177 Q300 166 342 171 M151 205 Q197 199 233 211 M267 211 Q303 199 349 205 M153 239 Q199 230 233 245 M267 245 Q301 230 347 239 M160 271 Q200 259 234 275 M266 275 Q300 259 340 271 M174 300 Q207 286 237 302 M263 302 Q293 286 326 300 M188 328 Q216 313 242 328 M258 328 Q284 313 312 328"/>
+          <path class="bone" d="M250 350 Q225 338 203 350 L161 377 Q150 390 153 407 Q159 419 175 410 L212 389 Q231 379 250 390 Q269 379 288 389 L325 410 Q341 419 347 407 Q350 390 339 377 L297 350 Q275 338 250 350Z"/>
+          <path class="body-detail" d="M190 406 Q220 420 250 414 Q280 420 310 406 M176 437 Q212 451 250 450 Q288 451 324 437"/>
+          <text class="body-label" x="250" y="65" text-anchor="middle">CLAVICLES</text>
+          <text class="body-label" x="250" y="222" text-anchor="middle">STERNUM</text>
+          <text class="body-label" x="250" y="326" text-anchor="middle">ABDOMEN</text>
+          <text class="body-label" x="250" y="489" text-anchor="middle">ANTERIOR VIEW · PATIENT'S RIGHT IS ON YOUR LEFT</text>
+          <g class="electrode" data-node="RA" transform="translate(167 108)"><circle class="node-ring" r="8"/><circle class="node-dot" r="3"/><text class="electrode-label" x="-38" y="-10">RA</text></g>
+          <g class="electrode" data-node="LA" transform="translate(333 108)"><circle class="node-ring" r="8"/><circle class="node-dot" r="3"/><text class="electrode-label" x="12" y="-10">LA</text></g>
+          <g class="electrode" data-node="RL" transform="translate(171 392)"><circle class="node-ring" r="8"/><circle class="node-dot" r="3"/><text class="electrode-label" x="-40" y="20">RL · neutral</text></g>
+          <g class="electrode" data-node="LL" transform="translate(329 392)"><circle class="node-ring" r="8"/><circle class="node-dot" r="3"/><text class="electrode-label" x="12" y="20">LL</text></g>
+          <g class="electrode" data-node="V1" transform="translate(230 198)"><circle class="node-ring" r="6"/><circle class="node-dot" r="2.5"/><text class="electrode-label" x="-27" y="-8">V1</text></g>
+          <g class="electrode" data-node="V2" transform="translate(270 198)"><circle class="node-ring" r="6"/><circle class="node-dot" r="2.5"/><text class="electrode-label" x="8" y="-8">V2</text></g>
+          <g class="electrode" data-node="V3" transform="translate(285 230)"><circle class="node-ring" r="6"/><circle class="node-dot" r="2.5"/><text class="electrode-label" x="8" y="-5">V3</text></g>
+          <g class="electrode" data-node="V4" transform="translate(310 230)"><circle class="node-ring" r="6"/><circle class="node-dot" r="2.5"/><text class="electrode-label" x="8" y="-5">V4</text></g>
+          <g class="electrode" data-node="V5" transform="translate(338 230)"><circle class="node-ring" r="6"/><circle class="node-dot" r="2.5"/><text class="electrode-label" x="8" y="-5">V5</text></g>
+          <g class="electrode" data-node="V6" transform="translate(359 230)"><circle class="node-ring" r="6"/><circle class="node-dot" r="2.5"/><text class="electrode-label" x="8" y="-5">V6</text></g>
+          <path id="axis-guide" class="lead-axis" hidden d=""/>
+        </svg>
+        <figcaption id="diagram-caption">Select a lead to show its viewing direction. The arrow represents a lead axis, not a current path through the body.</figcaption>
+      </figure>
+
+      <section class="lead-readout" aria-live="polite" aria-atomic="true">
+        <p class="eyebrow" id="lead-plane">Choose one of the twelve leads</p>
+        <h2 id="lead-name">No lead selected</h2>
+        <p class="lead-direction" id="lead-direction">Your selected view will appear here.</p>
+        <p id="lead-summary">Choose a lead using the buttons above or by selecting a trace in the ECG below.</p>
+        <dl class="lead-facts">
+        <div class="lead-fact"><dt>Positive electrode</dt><dd id="lead-positive">Select a lead</dd></div>
+          <div class="lead-fact"><dt>Negative or reference</dt><dd id="lead-reference">Select a lead</dd></div>
+          <div class="lead-fact"><dt>Voltage comparison</dt><dd id="lead-formula" class="lead-formula">Select a lead</dd></div>
+        </dl>
+        <p class="signal-key"><strong>Reading the direction:</strong> for depolarisation, a net electrical vector towards the positive pole tends to produce an upward deflection. A vector away tends to produce a downward deflection; one nearly perpendicular to the lead may produce a small net deflection.</p>
+        <div class="lead-motion"><button type="button" class="ctl" id="toggle-motion" aria-pressed="true">Pause animation</button><span class="ctl-note">The heart pulse and axis animation are illustrative.</span></div>
+        <div class="lead-cycle"><button type="button" class="ctl" id="toggle-cycle" aria-pressed="false">Cycle through leads</button><span class="ctl-note">Starts only when you ask it to.</span></div>
+      </section>
+    </div>
+    <section class="ecg-section" aria-labelledby="ecg-title">
+      <h2 id="ecg-title">Select a lead in the ECG</h2>
+      <p class="small muted">This is a static normal 12-lead example. Select any trace to synchronise the body view above.</p>
+      <div class="strip-card">
+        <div class="ecg-grid-wrap"><canvas id="lead-ecg" role="img" aria-label="Static normal 12-lead ECG. Select a trace using the accessible lead controls layered over the ECG."></canvas><div class="ecg-hit-grid" id="ecg-hit-grid" role="group" aria-label="Select a lead trace"></div></div>
+        <div class="ecg-controls"><span class="ctl-note">25 mm/s · 10 mm/mV · 3 × 4 layout</span><span class="ecg-status" id="ecg-status" aria-live="polite">Choose any lead above or in the ECG.</span></div>
+      </div>
+    </section>
+    </div>
+  </section>
+
+  <div class="callout lead-explainer"><p><strong>The lead is a voltage view, not a wire showing the route of current.</strong> The heart's net electrical vector changes during each beat. Every lead records the part of that vector aligned with its own axis. The arrows here show the direction assigned to each lead, not the route the electrical impulse travels through the myocardium.</p><p class="small" style="margin-bottom:0">The limb leads view the frontal plane. V1 to V6 view the horizontal plane. For chest leads, Wilson's central terminal (WCT) is a calculated reference from RA, LA and LL, not a separate physical electrode at the heart.</p></div>
+
+  <p class="small">Sources: <a href="https://litfl.com/ecg-limb-lead-reversal-ecg-library/" rel="noopener">LITFL, ECG Limb Lead Reversal</a>; <a href="https://litfl.com/ecg-axis-interpretation/" rel="noopener">LITFL, ECG Axis Interpretation</a>; <a href="https://litfl.com/ecg-lead-positioning/" rel="noopener">LITFL, ECG Lead Positioning</a>.</p>
+  <p class="small muted">Torso limb-electrode positions are shown for this educational illustration only. Real ECG deflections depend on the changing cardiac vector, lead placement, anatomy and the phase of the cardiac cycle.</p>
+  <div class="pager"><a href="03-calibration-and-lead-placement.html">← Calibration and lead placement</a><a href="lead-placements.html">Alternative lead placements →</a></div>
+</main>
+<footer class="site"><div class="wrap">
+  <p class="small" style="margin:0 0 .5rem">Educational use only. Not a clinical decision tool.</p>
+  <p class="small" style="margin:0 0 .5rem">Written by Michael Fullarton, AHPRA registered paramedic. Not independently clinically reviewed. See <a href="../reference/#provenance">provenance</a>.</p>
+  <p class="small" style="margin:0"><a href="../">Home</a> · <a href="./">Learn</a> · <a href="../rhythms/">Rhythms</a> · <a href="../twelve/">12-lead</a> · <a href="../reference/">References</a> · <a href="../practice/">Practice</a> · <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a></p>
+</div></footer>
+<script src="../assets/js/ecg-12lead.js?v=7bb9bc61"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=41065b1b"></script>
+<script src="../assets/js/lead-views.js?v=torso-heart-centre-20261217"></script>
+<script src="../assets/js/learning-progress.js?v=2"></script>
+</body>
+</html>

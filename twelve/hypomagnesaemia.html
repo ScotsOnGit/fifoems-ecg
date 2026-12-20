@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hypomagnesaemia: ECG</title>
+<meta name="description" content="Long PR · long QT · normal QRS and ST · ectopy">
+<link rel="stylesheet" href="../assets/css/site.css?v=320ba657">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/" aria-current="page">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../twelve/">12-lead</a> / Hypomagnesaemia</p>
+
+  <h1>Hypomagnesaemia</h1>
+  <p class="muted" style="margin-top:-0.5rem">Long PR · long QT · normal QRS and ST · ectopy</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder twelve">
+      <canvas id="lead" role="img" aria-label="Twelve-lead ECG showing Hypomagnesaemia"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-focus" aria-pressed="false">Zoom II</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV · 3×4 layout</span>
+    </div>
+    <div class="readout" id="readout">All twelve leads, scrolling continuously.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p>Magnesium is the quiet one. The ECG changes are <strong>prolonged PR and prolonged QT</strong>, with a normal QRS and normal ST segments: and a predisposition to atrial and ventricular ectopy, VT and torsades de pointes.</p>
+  <p>It is the reason a long QT that will not correct after you have fixed the potassium is still a long QT. <strong>Check magnesium.</strong></p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this ECG</th></tr></thead>
+    <tbody>
+      <tr><td>PR interval</td><td>Prolonged</td><td class="num">215 ms</td></tr>
+      <tr><td>QT</td><td>Prolonged</td><td class="num">480 ms</td></tr>
+      <tr><td>QRS</td><td>Normal: isolated Mg loss does not widen it</td><td class="num">84 ms</td></tr>
+      <tr><td>ST segment</td><td>Normal</td><td class="num">No deviation</td></tr>
+      <tr><td>Rhythm</td><td>Ectopy, VT, torsades</td><td class="num">The dangerous part</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>LITFL is careful here.</strong> Most studies of magnesium and the ECG did not exclude patients with low potassium or low calcium, so the changes attributed to magnesium alone are uncertain. The one study of genuinely isolated hypomagnesaemia found no significant QRS or ST difference. So treat the PR/QT changes as suggestive, not diagnostic.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the ECG above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is the PR prolonged?</label><span class="answer">215 ms</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is the QT prolonged?</label><span class="answer">480 ms</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Are the QRS and ST segments normal?</label><span class="answer">Yes, supporting, not against</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is there ectopy, VT or torsades?</label><span class="answer">The clinical consequence</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Has magnesium been checked?</label><span class="answer">Especially if potassium correction did not fix the QT</span></li>
+    <li><input type="checkbox" id="c6"><label for="c6">Is potassium also low?</label><span class="answer">They usually travel together</span></li>
+  </ul>
+
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why it matters for torsades</h3>
+      <p>Magnesium is the treatment for torsades de pointes: 2 g IV bolus is standard. Recognising hypomagnesaemia as the cause means you treat the cause rather than just the rhythm.</p>
+      <h3>The honest caveat</h3>
+      <p>LITFL notes that the literature on the ECG in hypomagnesaemia is confounded. Most patients with low magnesium also have low potassium or calcium, and those produce their own changes. Say "suggestive" rather than "diagnostic".</p>
+      <h3>Correction targets</h3>
+      <p>Magnesium above 1.0 mmol/L, and potassium above 4.0 mmol/L. Correcting both is often what actually suppresses the ectopy and supraventricular tachyarrhythmias.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <p class="small muted">
+    Reference: <a href="https://litfl.com/hypomagnesaemia-ecg-library/" rel="noopener">LITFL: Hypomagnesaemia</a> and <a href="https://litfl.com/qt-interval-ecg-library/" rel="noopener">LITFL: QT Interval</a>.
+  </p>
+
+  <div class="pager">
+    <a href="../twelve/">← All 12-lead patterns</a>
+    <a href="../learn/axis.html">ECG axis explained →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-12lead.js?v=7bb9bc61"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=41065b1b"></script>
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var SPEC = "hypomagnesaemia";
+  var FOCUS = "II";
+  var lead = new Ecg12.Lead(document.getElementById("lead"), Ecg12Specs.get(SPEC),
+    { paused: true });
+  /* Exposed deliberately: lets the page be inspected and driven from the console, and
+     lets the build's regression tests assert the rendered lead layout. */
+  window.ecgLead = lead;
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var focusBtn = document.getElementById("btn-focus");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "\u275A\u275A Pause" : "\u25B6 Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  /* A twelve-lead is dense; animating it by default is distracting and, for
+     reduced-motion users, unhelpful. Start paused unless motion is fine. */
+  if (reduced) { lead.pause(); setPlay(false); }
+  else { lead.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () {
+    if (lead.playing) { lead.pause(); setPlay(false); }
+    else { lead.play(); setPlay(true); }
+  });
+
+  var zoomed = false;
+  focusBtn.addEventListener("click", function () {
+    zoomed = !zoomed;
+    focusBtn.setAttribute("aria-pressed", String(zoomed));
+    if (zoomed) {
+      lead.leads = [FOCUS];
+      lead.cols = 1;
+      lead.rows = 1;
+      focusBtn.textContent = "Show all 12";
+      readout.textContent = "Single lead " + FOCUS + ": the diagnostic lead for this pattern.";
+    } else {
+      lead.leads = Ecg12.PRINT_ORDER.slice();
+      lead.cols = 4;
+      lead.rows = 3;
+      focusBtn.textContent = "Zoom " + FOCUS;
+      readout.textContent = "All twelve leads, scrolling continuously.";
+    }
+    /* _resize() derives cellW and pxPerMm from cols/rows, so it must run after the
+       layout change or the single-lead view stays a quarter-width cell. */
+    lead._resize();
+    lead.draw();
+  });
+
+  var QUESTIONS = [
+  {
+    "stem": "A patient's QT remains prolonged despite potassium correction, with a long PR and a normal QRS and ST. What should you check next?",
+    "options": [
+      "Calcium only",
+      "Magnesium",
+      "Digoxin level",
+      "Thyroid function"
+    ],
+    "answer": 1,
+    "why": "Hypomagnesaemia prolongs the PR and QT while leaving the QRS and ST normal. It commonly accompanies hypokalaemia and is a reason the QT fails to correct once potassium alone is replaced."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

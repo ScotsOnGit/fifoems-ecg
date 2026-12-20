@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The ECG paper: ecg.fifoems.app</title>
+<meta name="description" content="What the small and large squares on ECG paper mean: 40 ms and 200 ms horizontally, 0.1 mV and 0.5 mV vertically, at 25 mm/s and 10 mm/mV.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/" aria-current="page">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../practice/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../learn/">Learn</a> / The paper</p>
+
+  <h1>The paper</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lesson 1 · 5 minutes</p>
+
+  <p>
+    Every number you will ever quote off an ECG comes from counting squares. If you
+    know what one square is worth, you can measure anything on the page. If you do
+    not, you are guessing.
+  </p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img"
+        aria-label="ECG strip on gridded paper showing normal sinus rhythm, for studying the grid."></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points to measure the distance between them.</div>
+  </div>
+
+  <h2>Two settings do all the work</h2>
+
+  <p>
+    A standard ECG is recorded at two fixed settings. They are printed on the
+    paper, and if they are ever different, the strip is not interpretable until you
+    correct for it.
+  </p>
+
+  <table class="ref">
+    <thead><tr><th>Setting</th><th>Standard value</th><th>What it controls</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Paper speed</strong></td><td class="num">25 mm/s</td><td>How far the paper moves per second: the horizontal (time) axis</td></tr>
+      <tr><td><strong>Gain</strong></td><td class="num">10 mm/mV</td><td>How tall 1 millivolt is drawn: the vertical (voltage) axis</td></tr>
+    </tbody>
+  </table>
+
+  <h2>The grid</h2>
+
+  <p>
+    The paper is a grid of 1 mm squares, with every fifth line drawn heavier. That
+    gives you two squares to count: the <strong>small square</strong> and the
+    <strong>big square</strong> (5 small squares across).
+  </p>
+
+  <table class="ref">
+    <thead><tr><th></th><th>Horizontally (time)</th><th>Vertically (voltage)</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Small square</strong> (1 mm)</td>
+        <td class="num">40 ms = 0.04 s</td>
+        <td class="num">0.1 mV</td>
+      </tr>
+      <tr>
+        <td><strong>Big square</strong> (5 mm)</td>
+        <td class="num">200 ms = 0.2 s</td>
+        <td class="num">0.5 mV</td>
+      </tr>
+      <tr>
+        <td><strong>Five big squares</strong></td>
+        <td class="num">1 second</td>
+        <td class="num">2.5 mV</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p>
+      <strong>Why 40 ms?</strong> At 25 mm/s the paper travels 25 mm in one second,
+      so each 1 mm square takes 1 ÷ 25 of a second, which is 0.04 s or 40 ms.
+      Every time value on an ECG is 40 ms multiplied by something.
+    </p>
+  </div>
+
+  <h2>Count in squares, convert later</h2>
+
+  <p>
+    The people who are fast at this never think in milliseconds. They count
+    squares, and convert only when they have to write it down.
+  </p>
+
+  <table class="ref">
+    <thead><tr><th>You see</th><th>Say</th><th>Means</th></tr></thead>
+    <tbody>
+      <tr><td>2 small squares between beats</td><td class="num">150 bpm</td><td>Fast</td></tr>
+      <tr><td>3 big squares between beats</td><td class="num">100 bpm</td><td>Top of normal</td></tr>
+      <tr><td>4 big squares</td><td class="num">75 bpm</td><td>Comfortable</td></tr>
+      <tr><td>5 big squares</td><td class="num">60 bpm</td><td>Bottom of normal</td></tr>
+      <tr><td>6 big squares</td><td class="num">50 bpm</td><td>Slow</td></tr>
+    </tbody>
+  </table>
+
+  <p class="small muted">
+    That sequence, 300, 150, 100, 75, 60, 50, is worth memorising. It is the
+    whole of the 300 method, which the next lesson covers.
+  </p>
+
+  <h3>One thing to be careful about</h3>
+  <p>
+    Monitors often display a grid that is not to scale, and screens zoom. Measuring
+    off a monitor is only valid if you know the grid on that screen is 25 mm/s. On
+    paper, or on a strip drawn to true scale like the ones here, counting is
+    reliable.
+  </p>
+
+  <div class="pager">
+    <a href="../learn/">← Learn</a>
+    <a href="02-paper-speed.html">50 mm/s →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../practice/">Practice</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js?v=5a55a8d1"></script>
+<script>
+(function () {
+  var strip = new Ecg.Strip(document.getElementById("strip"), "nsr", { seconds: 6 });
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var calBtn = document.getElementById("btn-calipers");
+  var readout = document.getElementById("readout");
+  function setPlay(p) { playBtn.textContent = p ? "❚❚ Pause" : "▶ Play"; playBtn.setAttribute("aria-pressed", String(p)); }
+  if (reduced) {
+    strip.freezeAt(4200);
+    setPlay(false);
+  } else {
+    strip.play();
+    setPlay(true);
+  }
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on ? "Click two points to measure." : "Measurement off.";
+  });
+  strip.onCaliperChange = function (m) {
+    if (!m) { readout.textContent = "Click a second point to measure."; return; }
+    readout.textContent = m.ms + " ms  ·  " + m.smallSquares + " small squares  ·  " +
+      m.bigSquares + " big squares  ·  " + m.rateFrom1500 + " bpm";
+  };
+})();
+</script>
+<script src="../assets/js/learning-progress.js?v=2"></script>
+</body>
+</html>

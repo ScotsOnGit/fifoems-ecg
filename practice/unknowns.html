@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unknowns: practice reading unlabelled ECGs</title>
+<meta name="description" content="Read unlabelled ECG strips and twelve-leads, commit to an answer, then reveal the diagnosis and the measurements that prove it.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+<style>
+  /* Practice-specific layout. Kept local to this page so it cannot affect the
+     reference pages. */
+  .deck-bar {
+    display: flex; flex-wrap: wrap; gap: .5rem; align-items: center;
+    margin: .8rem 0 1rem;
+  }
+  .deck-stat {
+    font: 600 .78rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    color: var(--muted, #8b9bb0);
+    padding: .35rem .6rem;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 6px;
+  }
+  .deck-stat b { color: #2fa8ff; font-weight: 700; }
+
+  .unknown-holder {
+    position: relative;
+    background: #000;
+    border: 1px solid rgba(47,168,255,.22);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .unknown-holder.rhythm { height: min(48vh, 340px); }
+  .unknown-holder.twelve { height: min(70vh, 560px); }
+  .unknown-holder canvas { display: block; width: 100%; height: 100%; }
+
+  /* The badge that says which view you are looking at, without naming the answer. */
+  .kind-tag {
+    position: absolute; top: .6rem; right: .7rem;
+    font: 700 .68rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: #7fc4ff; background: rgba(0,0,0,.65);
+    border: 1px solid rgba(47,168,255,.35);
+    border-radius: 5px; padding: .3rem .5rem;
+  }
+
+  .answer-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: .45rem; margin: 1rem 0;
+  }
+  .answer-grid button {
+    text-align: left; font: inherit; font-size: .84rem; line-height: 1.25;
+    color: var(--foreground, #e8eef6);
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 7px; padding: .5rem .65rem;
+    cursor: pointer; transition: background .12s, border-color .12s;
+  }
+  .answer-grid button:hover:not(:disabled) { background: rgba(47,168,255,.10); border-color: rgba(47,168,255,.4); }
+  .answer-grid button:disabled { cursor: default; opacity: .55; }
+  .answer-grid button.chosen { border-color: #2fa8ff; background: rgba(47,168,255,.16); opacity: 1; }
+  .answer-grid button.right { border-color: #4ade80; background: rgba(74,222,128,.16); opacity: 1; }
+  .answer-grid button.wrong { border-color: #ff6b6b; background: rgba(255,107,107,.14); opacity: 1; }
+
+  .verdict-box {
+    border-left: 3px solid #2fa8ff;
+    background: rgba(47,168,255,.06);
+    padding: .9rem 1.1rem; border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  .verdict-box h3 { margin: 0 0 .35rem; font-size: 1.15rem; }
+
+  /* A big, unmissable correctness banner. The point is that you know instantly. */
+  .verdict-banner {
+    display: inline-block;
+    font: 700 .8rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: .3rem .6rem; border-radius: 5px; margin-bottom: .55rem;
+  }
+  .verdict-banner.hit  { background: rgba(74,222,128,.18); color: #4ade80; border: 1px solid rgba(74,222,128,.45); }
+  .verdict-banner.miss { background: rgba(255,107,107,.16); color: #ff8a8a; border: 1px solid rgba(255,107,107,.45); }
+  .verdict-box.hit { border-left-color: #4ade80; background: rgba(74,222,128,.06); }
+  .verdict-box.miss { border-left-color: #ff6b6b; background: rgba(255,107,107,.06); }
+
+  .reveal-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .9rem; }
+</style>
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../practice/" aria-current="page">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / Practice</p>
+
+  <h1>Unknowns</h1>
+  <p class="lede">
+    Reading an ECG with the answer written on it teaches you nothing. These strips are
+    <strong>unlabelled</strong>: no title, no rate, no lead hints. Commit to an answer, then
+    check yourself against the measurements that define it.
+  </p>
+
+  <div class="deck-bar">
+    <span class="deck-stat">Card <b id="st-pos">1</b> of <b id="st-total">67</b></span>
+    <span class="deck-stat">Score <b id="st-score">0</b>/<b id="st-seen">0</b></span>
+    <span class="deck-stat">Streak <b id="st-streak">0</b></span>
+  </div>
+
+  <!-- Verdict sits directly above the ECG so committing produces feedback in
+       the same eyeline as the strip. A previous version put it below the answer
+       list, more than a thousand pixels down, and it looked like nothing happened. -->
+  <div id="result" aria-live="polite"></div>
+
+  <div class="strip-card">
+    <div class="unknown-holder rhythm" id="holder">
+      <canvas id="ecg" role="img" aria-label="Unlabelled ECG for interpretation practice" aria-describedby="unknown-accessible-note"></canvas>
+      <span class="kind-tag" id="kind-tag">Rhythm strip</span>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-hint" aria-pressed="false">Give me a hint</button>
+      <button class="ctl" id="btn-skip">Skip</button>
+      <span class="ctl-note" id="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">What is this rhythm? Pick an answer below.</div>
+  </div>
+
+  <p id="unknown-accessible-note" class="small muted">This ECG is unlabelled by design. It is either a six-second Lead II rhythm strip or a twelve-lead tracing. After you commit to an answer, the result, reasoning and model measurements are provided as text below.</p>
+
+  <div id="hint-box" style="display:none" class="callout">
+    <p class="small" style="margin:0"><strong>Hint:</strong> <span id="hint-text"></span></p>
+  </div>
+
+  <div id="answer-section">
+    <h2 id="answer-heading">Your answer</h2>
+    <p class="small muted" id="pick-note">Choose one. You cannot change it once you commit: that is the point.</p>
+    <div class="answer-grid" id="answers"></div>
+  </div>
+
+  <div class="reveal-row" id="nav-row" style="display:none">
+    <button class="ctl" id="btn-next">Next unknown →</button>
+    <button class="ctl" id="btn-link">Read the full page</button>
+    <button class="ctl" id="btn-restart">Start again, reshuffled</button>
+  </div>
+
+  <h2>How to use this</h2>
+  <ol class="small">
+    <li><strong>Look first, decide second.</strong> Nothing on this page tells you the rate or rhythm: work it out.</li>
+    <li><strong>Rate, then rhythm, then intervals, then the rest.</strong> If the rate is 40 and wide, that narrows it to a handful before you look at anything else.</li>
+    <li><strong>Say your reasoning out loud.</strong> "Wide, regular, 168, no P waves" is a diagnosis in progress. Guessing a name is not.</li>
+    <li><strong>Pick your answer.</strong> The moment you do, a banner appears above the strip saying
+      <strong>Correct</strong> or <strong>Incorrect</strong>, the right answer plus the reasoning, and the
+      measurements that define it. The full list of 67 answers collapses to just yours and the right one.</li>
+    <li><strong>Press "Next unknown"</strong> to move on, or "Read the full page" to go to the reference page for that diagnosis.</li>
+    <li><strong>Wrong answers are the useful ones.</strong> When you are wrong the numbers shown are what you were looking for.</li>
+  </ol>
+
+  <div class="callout">
+    <p class="small" style="margin:0">
+      All 67 cards come from the same strips as the <a href="../rhythms/">rhythm library</a> and
+      <a href="../twelve/">twelve-lead patterns</a>, so every answer is the one the reference page
+      gives, checked against LITFL.
+    </p>
+  </div>
+
+  <div class="pager">
+    <a href="../rhythms/">← Rhythm library</a>
+    <a href="../twelve/">12-lead patterns →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../practice/">Practice</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js?v=5a55a8d1"></script>
+<script src="../assets/js/ecg-rhythm-generators.js?v=911e89de"></script>
+<script src="../assets/js/ecg-12lead.js?v=8bed7797"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=c878463a"></script>
+<script src="../assets/js/unknowns.js?v=e4081151"></script>
+</body>
+</html>

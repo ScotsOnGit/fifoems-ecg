@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate: ecg.fifoems.app</title>
+<meta name="description" content="Three ways to get the rate off an ECG, the 300 method, the 1500 method and the six-second count, and which one to trust when the rhythm is irregular.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/" aria-current="page">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../practice/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../learn/">Learn</a> / Rate</p>
+
+  <h1>Rate</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lesson 4 · 6 minutes</p>
+
+  <p>
+    Three methods. All correct, all useful, and each one fails in a different
+    situation. Knowing which one you are using, and why, is the difference between
+    a number and a rate.
+  </p>
+  <div class="callout"><p><strong>These square shortcuts assume 25 mm/s.</strong> At 50 mm/s use 600 divided by the number of large squares, or 3000 divided by the number of small squares. See <a href="02-paper-speed.html">the paper-speed lesson</a> for the conversion and examples.</p></div>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img"
+        aria-label="Animated ECG strip of normal sinus rhythm for practising rate calculation."></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <span class="ctl-note">Count the squares yourself, then check</span>
+    </div>
+    <div class="readout" id="readout">Click two R peaks to measure the interval and derive the rate.</div>
+  </div>
+
+  <h2>Method 1: the 300 method</h2>
+  <p>
+    Find an R peak that sits on a heavy line. Count the <em>big</em> squares to the
+    next R peak. Divide 300 by that number.
+  </p>
+  <p>
+    It works because 300 is not a magic number: at 25 mm/s there are 300 big squares
+    in a minute. Big squares per beat, inverted, gives beats per minute.
+  </p>
+  <table class="ref">
+    <thead><tr><th>Big squares</th><th>Rate</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="num">300</td></tr>
+      <tr><td class="num">2</td><td class="num">150</td></tr>
+      <tr><td class="num">3</td><td class="num">100</td></tr>
+      <tr><td class="num">4</td><td class="num">75</td></tr>
+      <tr><td class="num">5</td><td class="num">60</td></tr>
+      <tr><td class="num">6</td><td class="num">50</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted">
+    Learn that column and you will never count again at a normal rate. The visual
+    scan goes straight to "that is about four squares, so about seventy-five".
+  </p>
+
+  <h2>Method 2: the 1500 method</h2>
+  <p>
+    Same idea, finer resolution: count <em>small</em> squares between R peaks and
+    divide 1500 by that. 1500 small squares per minute, so it is the same
+    arithmetic at 40 ms instead of 200 ms.
+  </p>
+  <p>
+    Use it when the rate is fast and big squares are too coarse: a rate of 160
+    lands under two big squares, where a half-square error is 100 bpm. In small
+    squares the same error is 20 bpm.
+  </p>
+
+  <h2>Method 3: the six-second count</h2>
+  <p>
+    Count the QRS complexes in 30 big squares, six seconds of paper, and multiply
+    by 10. On this site the whole strip is six seconds, so it is one pass of the
+    eye.
+  </p>
+  <p>
+    This is the only one of the three that gives you an <em>average</em>. The other
+    two measure one interval. In a regular rhythm that does not matter. In atrial
+    fibrillation, the 300 method tells you the rate between two particular beats and
+    can be wildly unrepresentative: the six-second count is the one to use.
+  </p>
+
+  <div class="callout">
+    <p>
+      <strong>The trap.</strong> Every method measures <em>ventricular</em> rate,
+      because it counts R peaks. In a rhythm where some P waves do not conduct: a
+      heart block, or atrial flutter with variable block: the atrial rate is
+      different and cannot be counted from the R peaks. If you need the atrial rate,
+      count P waves over six seconds separately.
+    </p>
+  </div>
+
+  <h2>What counts as normal</h2>
+  <table class="ref">
+    <thead><tr><th>Rate</th><th>Name</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td class="num">Under 60</td><td>Bradycardia</td><td>Normal in trained athletes at rest</td></tr>
+      <tr><td class="num">60–100</td><td>Normal</td><td>The conventional range</td></tr>
+      <tr><td class="num">Over 100</td><td>Tachycardia</td><td>Atrial or ventricular: the QRS tells you which</td></tr>
+    </tbody>
+  </table>
+  <div class="callout">
+    <p class="small">
+      <strong>Sources disagree, and that is worth knowing.</strong> LITFL quotes
+      50–100 bpm as the adult normal range, while 60–100 is the more commonly taught
+      convention. The difference is real: an asymptomatic 55 in a fit patient is
+      normal by one standard and bradycardic by the other. Quote the convention your
+      service uses, and say which.
+    </p>
+  </div>
+
+  <p class="small muted">
+    These are conventions, not physiology. A fit 25-year-old at 52 is not bradycardic
+    in any meaningful sense; a 78-year-old at 105 is tachycardic even if the rate is
+    "only just" over the line. Rate is one number in a clinical picture.
+  </p>
+
+  <p class="small muted">
+    Rate reference from LITFL, "ECG Rate Interpretation" (Cadogan &amp; Buttner, 2019).
+    See the <a href="../reference/">reference page</a> for all sources.
+  </p>
+
+  <div class="pager">
+    <a href="03-calibration-and-lead-placement.html">← Calibration and lead placement</a>
+    <a href="../learn/03-intervals.html">Intervals →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../practice/">Practice</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js?v=5a55a8d1"></script>
+<script>
+(function () {
+  var strip = new Ecg.Strip(document.getElementById("strip"), "nsr", { seconds: 6 });
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var calBtn = document.getElementById("btn-calipers");
+  var readout = document.getElementById("readout");
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+  if (reduced) {
+    strip.freezeAt(4200);
+    setPlay(false);
+  } else {
+    strip.play();
+    setPlay(true);
+  }
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on ? "Click two R peaks." : "Measurement off.";
+  });
+  strip.onCaliperChange = function (m) {
+    if (!m) {
+      readout.textContent = "Click a second R peak.";
+      return;
+    }
+    readout.textContent = m.ms + " ms  ·  " + m.bigSquares + " big squares  ·  300 method: " +
+      m.rateFrom300 + " bpm  ·  1500 method: " + m.rateFrom1500 + " bpm";
+  };
+})();
+</script>
+<script src="../assets/js/learning-progress.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twelve-lead patterns: ECG</title>
+<meta name="description" content="Seventeen twelve-lead ECG patterns with animated, correctly calibrated strips: STEMI territories, bundle branch blocks, hypertrophy, Brugada, Wellens, electrolytes and drugs.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/" aria-current="page">12-lead</a>
+      <a href="../practice/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / 12-lead</p>
+  <h1>Twelve-lead patterns</h1>
+  <section class="panel pattern-finder" aria-label="Find a twelve-lead pattern">
+    <label for="pattern-search"><strong>Find a pattern</strong></label>
+    <p class="small muted">Search by name, ECG feature, lead or category.</p>
+    <input id="pattern-search" type="search" placeholder="e.g. aVR, reciprocal change, bundle branch block" autocomplete="off">
+    <p id="pattern-count" class="small muted" aria-live="polite"></p>
+  </section>
+  <p>
+    Half of ECG interpretation is <strong>which leads</strong> show the change. These strips are
+    drawn on a real twelve-lead grid from a single cardiac vector, so a change appears in the leads
+    that actually show it: and the reciprocal change in the opposite leads is real geometry, not
+    something drawn in by hand.
+  </p>
+
+  <p class="small">Not sure how the leads are oriented? <a href="../learn/lead-views.html">Explore all 12 lead views on an animated body diagram</a>.</p>
+
+  <div class="callout">
+    <p class="small">
+      <strong>Axis is the key to most of this page.</strong> Left versus right, and deviation versus
+      normal, decides half of these diagnoses. If that is still fuzzy, read
+      <a href="../learn/axis.html">ECG axis explained</a> first.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h2 style="margin-top:0">Foundations <span class="small muted" style="font-weight:400">· 1</span></h2>
+    <p class="small muted" style="margin-top:-0.4rem">Start here. Everything else on the site is a described change from this.</p>
+    <ul class="checklist">
+      <li>
+        <span class="answer">I–V6</span>
+        <label><a href="normal-twelve.html"><strong>Normal 12-lead</strong></a><br>
+          <span class="small muted">Sinus rhythm · axis +60° · all twelve leads</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0">Ischaemia <span class="small muted" style="font-weight:400">· 10</span></h2>
+    <p class="small muted" style="margin-top:-0.4rem">ST segment and T wave changes: the patterns that change what you do next.</p>
+    <ul class="checklist">
+      <li>
+        <span class="answer">II III aVF</span>
+        <label><a href="inferior-stemi.html"><strong>Inferior STEMI</strong></a><br>
+          <span class="small muted">ST elevation II, III, aVF · reciprocal in I and aVL</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">V1–V2 → V5–V6</span>
+        <label><a href="precordial-swirl.html"><strong>Precordial swirl</strong></a>
+          <span class="badge-new">New</span><br>
+          <span class="small muted">STE V1–V2 · reciprocal STD V5–V6 · normal QRS · proximal LAD</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">V2–V5</span>
+        <label><a href="anterior-stemi.html"><strong>Anterior STEMI</strong></a><br>
+          <span class="small muted">ST elevation V2–V5, maximal V3–V4 · anterior territory</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">I aVL V5–6</span>
+        <label><a href="lateral-stemi.html"><strong>Lateral STEMI</strong></a><br>
+          <span class="small muted">ST elevation I, aVL, V5–V6 · reciprocal in III and aVF</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">P wide + biphasic</span>
+        <label><a href="bachmann.html"><strong>Bachmann bundle block</strong></a><br>
+          <span class="small muted">P ≥120 ms, biphasic (+/−) in II, III, aVF · interatrial block</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">V2–V3</span>
+        <label><a href="wellens.html"><strong>Wellens syndrome</strong></a><br>
+          <span class="small muted">Deeply inverted T waves in V2–V3 · critical LAD stenosis</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">V1–V6 + I aVL</span>
+        <label><a href="wellens-extensive.html"><strong>Wellens (anterolateral)</strong></a><br>
+          <span class="small muted">Inversion extends through V1–V6 with I and aVL · same critical LAD stenosis</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">all</span>
+        <label><a href="pericarditis.html"><strong>Pericarditis</strong></a><br>
+          <span class="small muted">Widespread concave ST elevation · PR depression · aVR reciprocal</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">V1–V3</span>
+        <label><a href="posterior.html"><strong>Posterior MI</strong></a><br>
+          <span class="small muted">Horizontal ST depression V1–V3 · tall broad R · upright T</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">V1 + III</span>
+        <label><a href="rv-infarct.html"><strong>RV infarction</strong></a><br>
+          <span class="small muted">ST elevation V1 · III &gt; II · V1 above V2</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">V1–V6</span>
+        <label><a href="de-winter.html"><strong>De Winter T waves</strong></a><br>
+          <span class="small muted">Upsloping ST depression · tall symmetric T · aVR elevation</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">I aVL V5–6</span>
+        <label><a href="sgarbossa.html"><strong>Sgarbossa in LBBB</strong></a><br>
+          <span class="small muted">Concordant ST change · excessive discordance</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">aVR ↑</span>
+        <label><a href="avr-elevation.html"><strong>ST elevation in aVR</strong></a><br>
+          <span class="small muted">aVR elevation + widespread ST depression</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0">Conduction <span class="small muted" style="font-weight:400">· 7</span></h2>
+    <p class="small muted" style="margin-top:-0.4rem">The wiring. Wide complexes, blocks, and an extra pathway.</p>
+    <ul class="checklist">
+      <li>
+        <span class="answer">V1 V6</span>
+        <label><a href="rbbb.html"><strong>Right bundle branch block</strong></a><br>
+          <span class="small muted">rsR′ in V1 · wide slurred S in I and V6 · QRS ≥ 120 ms</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">I V1 V6</span>
+        <label><a href="lbbb.html"><strong>Left bundle branch block</strong></a><br>
+          <span class="small muted">Dominant S in V1 · broad monophasic R in I, aVL, V5–V6</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">axis −45°</span>
+        <label><a href="lafb.html"><strong>Left anterior fascicular block</strong></a><br>
+          <span class="small muted">Left axis deviation · qR in I and aVL · rS in II, III, aVF</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">axis +120°</span>
+        <label><a href="lpfb.html"><strong>Left posterior fascicular block</strong></a><br>
+          <span class="small muted">Right axis deviation · rS in I, aVL · qR in III, aVF</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">PR + Δ</span>
+        <label><a href="wpw.html"><strong>WPW</strong></a><br>
+          <span class="small muted">Short PR · delta wave · wide QRS</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">RBBB + LAD</span>
+        <label><a href="bifascicular.html"><strong>Bifascicular block</strong></a><br>
+          <span class="small muted">RBBB + left anterior fascicular block · left axis deviation</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">CHB + RBBB</span>
+        <label><a href="trifascicular.html"><strong>Trifascicular block</strong></a><br>
+          <span class="small muted">Bifascicular block + complete heart block · slow wide escape</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0">Chamber <span class="small muted" style="font-weight:400">· 8</span></h2>
+    <p class="small muted" style="margin-top:-0.4rem">Hypertrophy, atrial size, and the voltage that comes with both.</p>
+    <ul class="checklist">
+      <li>
+        <span class="answer">V5–V6</span>
+        <label><a href="lvh.html"><strong>Left ventricular hypertrophy</strong></a><br>
+          <span class="small muted">Sokolow-Lyon voltage · lateral strain pattern</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">V1</span>
+        <label><a href="rvh.html"><strong>Right ventricular hypertrophy</strong></a><br>
+          <span class="small muted">Right axis deviation · dominant R in V1</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">P mitrale</span>
+        <label><a href="lae.html"><strong>Left atrial enlargement</strong></a><br>
+          <span class="small muted">Broad bifid P (P mitrale) · biphasic P in V1 with terminal negativity</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">P both</span>
+        <label><a href="biatrial.html"><strong>Biatrial enlargement</strong></a><br>
+          <span class="small muted">Tall AND broad P in II · large biphasic P in V1</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">Transition V1–2</span>
+        <label><a href="early-r-transition.html"><strong>Early R wave transition</strong></a><br>
+          <span class="small muted">R taller than S by V1–V2 · usually a normal variant</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">R in V3</span>
+        <label><a href="prwp.html"><strong>Poor R wave progression</strong></a><br>
+          <span class="small muted">R wave ≤3 mm in V3 · transition at V5–V6, if at all</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">I III</span>
+        <label><a href="s1q3t3.html"><strong>McGinn-White (S1Q3T3)</strong></a><br>
+          <span class="small muted">S in I · Q in III · inverted T in III</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">II III aVF</span>
+        <label><a href="crochetage.html"><strong>Crochetage sign</strong></a><br>
+          <span class="small muted">Notch on the R apex in II, III and aVF · with incomplete RBBB</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">P pulmonale</span>
+        <label><a href="p-pulmonale.html"><strong>P pulmonale</strong></a><br>
+          <span class="small muted">Tall peaked P in II, III, aVF · over 1.5 mm in V1–V2</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0">Inherited <span class="small muted" style="font-weight:400">· 2</span></h2>
+    <p class="small muted" style="margin-top:-0.4rem">A channelopathy you may meet once in a career, and must not miss.</p>
+    <ul class="checklist">
+      <li>
+        <span class="answer">V1–V3</span>
+        <label><a href="brugada.html"><strong>Brugada syndrome</strong></a><br>
+          <span class="small muted">Coved ST elevation V1–V3 · inverted T · no RBBB</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">V1–V2 biphasic P</span>
+        <label><a href="brugada-biphasic-p.html"><strong>Brugada with biphasic P</strong></a><br>
+          <span class="small muted">Coved ST elevation V1–V3 · inverted T · biphasic P in V1–V2</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0">Metabolic <span class="small muted" style="font-weight:400">· 6</span></h2>
+    <p class="small muted" style="margin-top:-0.4rem">Electrolytes and temperature. The ECG often changes before the biochemistry comes back.</p>
+    <ul class="checklist">
+      <li>
+        <span class="answer">T waves</span>
+        <label><a href="hyperkalaemia.html"><strong>Hyperkalaemia</strong></a><br>
+          <span class="small muted">Tall tented T waves · broad QRS · flattened P</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">U waves</span>
+        <label><a href="hypokalaemia.html"><strong>Hypokalaemia</strong></a><br>
+          <span class="small muted">ST depression · flat T · prominent U waves</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">J wave</span>
+        <label><a href="hypothermia.html"><strong>Hypothermia</strong></a><br>
+          <span class="small muted">J-point elevation notch · bradycardia · long QT</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">QT short</span>
+        <label><a href="hypercalcaemia.html"><strong>Hypercalcaemia</strong></a><br>
+          <span class="small muted">Short QT · Osborn waves when severe</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">QT long</span>
+        <label><a href="hypocalcaemia.html"><strong>Hypocalcaemia</strong></a><br>
+          <span class="small muted">Long QT from a long ST segment · T wave unchanged</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">PR + QT</span>
+        <label><a href="hypomagnesaemia.html"><strong>Hypomagnesaemia</strong></a><br>
+          <span class="small muted">Long PR · long QT · normal QRS and ST · ectopy</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0">Drugs and toxins <span class="small muted" style="font-weight:400">· 2</span></h2>
+    <p class="small muted" style="margin-top:-0.4rem">Effects of medicines and poisons. QRS width is usually the telling number.</p>
+    <ul class="checklist">
+      <li>
+        <span class="answer">ST scoop</span>
+        <label><a href="digoxin.html"><strong>Digoxin effect</strong></a><br>
+          <span class="small muted">Scooped ST depression · short QT · any arrhythmia</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+      <li>
+        <span class="answer">aVR</span>
+        <label><a href="tca.html"><strong>TCA overdose</strong></a><br>
+          <span class="small muted">Wide QRS · terminal R in aVR · sinus tachycardia</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h2 style="margin-top:0">Devices <span class="small muted" style="font-weight:400">· 1</span></h2>
+    <p class="small muted" style="margin-top:-0.4rem">Pacemakers. A spike, then a wide complex that is not a bundle branch block.</p>
+    <ul class="checklist">
+      <li>
+        <span class="answer">spike</span>
+        <label><a href="paced.html"><strong>Paced rhythm</strong></a><br>
+          <span class="small muted">Pacing spike · broad LBBB-like QRS · discordant ST</span></label>
+        <span class="answer">&nbsp;</span>
+      </li>
+    </ul>
+  </div>
+
+</main>
+
+<style>
+.pattern-finder { position:sticky; top:4.3rem; z-index:2; margin:1rem 0; padding:.85rem 1rem; backdrop-filter:blur(12px); background:rgba(12,17,25,.94); }
+.pattern-finder p { margin:.25rem 0; }
+.pattern-finder input { width:100%; min-height:2.8rem; padding:.65rem .8rem; color:var(--foreground,#e8eef6); background:#080c12; border:1px solid rgba(255,255,255,.2); border-radius:7px; font:inherit; }
+.pattern-finder input:focus-visible { outline:2px solid #2fa8ff; outline-offset:2px; }
+main.wrap > .panel[hidden], main.wrap li[hidden] { display:none !important; }
+@media(max-width:620px) { .pattern-finder { top:6.4rem; } }
+</style>
+<script>
+(() => {
+  const input = document.getElementById('pattern-search');
+  const count = document.getElementById('pattern-count');
+  const groups = [...document.querySelectorAll('main.wrap > .panel')].filter(panel => panel.querySelector('ul.checklist'));
+  const rows = groups.flatMap(panel => [...panel.querySelectorAll('li')].map(row => ({row, panel})));
+  function update() {
+    const query = input.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    rows.forEach(({row}) => {
+      const match = !query || row.textContent.toLocaleLowerCase().includes(query);
+      row.hidden = !match;
+      if (match) visible++;
+    });
+    groups.forEach(panel => { panel.hidden = !panel.querySelector('li:not([hidden])'); });
+    count.textContent = query ? `${visible} of ${rows.length} patterns shown` : `${rows.length} patterns across ${groups.length} categories`;
+  }
+  input.addEventListener('input', update);
+  update();
+})();
+</script>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../practice/">Practice</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

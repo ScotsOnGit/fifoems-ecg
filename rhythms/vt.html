@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ventricular Tachycardia: ECG</title>
+<meta name="description" content="Fast, regular, wide, and no P waves.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../rhythms/">Rhythms</a> / Ventricular Tachycardia</p>
+
+  <h1>Ventricular Tachycardia</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lead II · 168 bpm · wide</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img" aria-label="Ventricular Tachycardia ECG strip at 25 mm/s"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="false">Show labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <button class="ctl" id="btn-reset-cal">Clear</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points on the strip to measure between them.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p><strong>Fast, regular, wide, and no P waves.</strong></p>
+  <p>The QRS is <strong>broad</strong>, over 120 ms, with a flat or slurred top. That is what tells you the impulse is not using the fast conduction system.</p>
+  <p>It is regular, fast, and there are no P waves. That combination is ventricular tachycardia until proven otherwise.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this strip</th></tr></thead>
+    <tbody>
+      <tr><td>Rate</td><td>Usually 120–250</td><td class="num">168 bpm</td></tr>
+      <tr><td>Rhythm</td><td>Regular</td><td class="num">Monomorphic</td></tr>
+      <tr><td>QRS</td><td>Wide, over 120 ms</td><td class="num">150 ms</td></tr>
+      <tr><td>P waves</td><td>Absent or dissociated</td><td class="num">None visible</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The rule that names this rhythm:</strong> A wide-complex tachycardia is VT until proven otherwise. Wide means 120 ms or more, and that alone changes the whole approach.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the strip above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is the QRS wide (3 small squares or more)?</label><span class="answer">Yes, 150 ms</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is the rate over 120?</label><span class="answer">168 bpm</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is the rhythm regular?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Are P waves present?</label><span class="answer">No</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Is the patient stable?</label><span class="answer">Assess perfusion: that decides the treatment</span></li>
+  </ul>
+
+  <h2>Try it yourself</h2>
+  <p>
+    Press <strong>Measure</strong> and click two points on the strip. On a regular
+    rhythm, click two adjacent R peaks to get the rate. On an irregular rhythm, do
+    several: they will not match, and that is the finding.
+  </p>
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>The rule that saves lives</h3>
+      <p>A wide-complex tachycardia is ventricular tachycardia until proven otherwise. Treating VT as SVT can kill a patient. The temptation to assume SVT because the patient is talking is a well-documented cause of harm.</p>
+      <h3>Pulse or no pulse</h3>
+      <p>Pulseless VT is an arrest rhythm: defibrillate immediately. VT with a pulse is treated according to stability: synchronised cardioversion if unstable, drugs if stable.</p>
+      <h3>Monomorphic versus polymorphic</h3>
+      <p>Monomorphic VT has identical complexes beat to beat, suggesting a single re-entry circuit (usually scar from old infarction). Polymorphic VT changes shape continuously; torsades de pointes is the classic form and is associated with a long QT.</p>
+      <h3>Why the QRS is wide</h3>
+      <p>The impulse spreads cell-to-cell through ventricular muscle rather than down the fast Purkinje system, which takes far longer. The same mechanism applies to bundle branch block: which is why a wide QRS does not prove VT on its own.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <div class="pager">
+    <a href="../rhythms/">← All rhythms</a>
+    <a href="../reference/">Reference values →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js"></script>
+<script src="../assets/js/ecg-rhythm-generators.js"></script>
+<script src="../assets/js/ecg-reference.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script>
+(function () {
+  var RHYTHM_ID = "vt";
+  var strip = new Ecg.Strip(document.getElementById("strip"), RHYTHM_ID,
+    { seconds: 6, labels: false });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var resetBtn = document.getElementById("btn-reset-cal");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  // Rhythm strips can be chaotic; respect reduced-motion by freezing instead.
+  if (reduced) { strip.freezeAt(4200); setPlay(false); } else { strip.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on
+      ? "Click one point, then another. Drag either marker to fine-tune."
+      : "Measurement off.";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (strip._calipers) {
+      strip._calipers.a = null;
+      strip._calipers.b = null;
+      strip.draw();
+      readout.textContent = "Cleared. Click two points to measure again.";
+    }
+  });
+
+  strip.onCaliperChange = function (m) {
+    if (!m) { readout.textContent = "Click a second point to measure."; return; }
+    readout.textContent =
+      m.ms + " ms  ·  " + m.smallSquares + " small squares (" + m.bigSquares +
+      " big)  ·  rate " + m.rateFrom1500 + " bpm";
+  };
+
+  var QUESTIONS = [
+  {
+    "stem": "A regular wide-complex tachycardia at 168 bpm in a patient who is alert and talking. What is the safest assumption?",
+    "options": [
+      "SVT with aberrancy",
+      "Ventricular tachycardia",
+      "Sinus tachycardia with bundle branch block",
+      "Atrial flutter with aberrancy"
+    ],
+    "answer": 1,
+    "why": "A wide-complex tachycardia is VT until proven otherwise, regardless of how well the patient looks. Being alert does not make it SVT."
+  },
+  {
+    "stem": "What defines a wide QRS?",
+    "options": [
+      "Over 80 ms",
+      "Over 100 ms",
+      "120 ms or more",
+      "Over 200 ms"
+    ],
+    "answer": 2,
+    "why": "120 ms (three small squares) is the threshold. Over 100 ms is already abnormal, but 120 ms is where bundle branch block and ventricular origin are diagnosed."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

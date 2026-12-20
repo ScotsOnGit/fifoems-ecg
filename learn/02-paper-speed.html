@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading an ECG at 50 mm/s: ecg.fifoems.app</title>
+<meta name="description" content="Learn how 50 mm/s changes ECG time measurements, interval calculations and rate shortcuts, and how to check paper speed and gain.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+<style>
+.speed-callout { border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:1rem; margin:1.2rem 0; }
+.speed-callout strong { color:var(--ink); }
+.speed-ruler { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin:1.2rem 0; }
+.speed-ruler > div { min-width:0; padding:1rem; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+.speed-ruler h3 { margin:0 0 .35rem; }
+.ruler-wrap { margin:.75rem 0; }
+.ruler { height:3.5rem; border:1px solid #2fa8ff66; background-color:#080c12; background-image:linear-gradient(to right, #2fa8ff44 1px, transparent 1px),linear-gradient(to right, #2fa8ff88 1px, transparent 1px); }
+.ruler-wrap.standard { width:50%; }
+.ruler-wrap.standard .ruler { background-size:calc(100% / 25) 100%, calc(100% / 5) 100%; }
+.ruler-wrap.fast { width:100%; }
+.ruler-wrap.fast .ruler { background-size:calc(100% / 50) 100%, calc(100% / 10) 100%; }
+.ruler-labels { display:flex; justify-content:space-between; gap:.5rem; color:var(--ink-2); font: .76rem/1.4 var(--mono); }
+.speed-ruler p { margin:0; font-size:.9rem; }
+.quick-check { margin:1rem 0; padding:1rem; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+.quick-check summary { cursor:pointer; color:var(--accent); font-weight:700; }
+.quick-check p { margin:.8rem 0 0; }
+@media(max-width:600px) { .speed-ruler { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+  <nav class="main" aria-label="Main navigation">
+    <a href="../search/" class="site-search-link">Search</a><a href="./" aria-current="page">Learn</a><a href="../rhythms/">Rhythms</a><a href="../twelve/">12-lead</a><a href="../practice/">Practice</a>
+  </nav>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+  <p class="crumbs"><a href="../">Home</a> / <a href="./">Learn</a> / Paper speed</p>
+  <h1>Reading an ECG at 50 mm/s</h1>
+  <p class="muted" style="margin-top:-.5rem">Lesson 2 · 5 minutes</p>
+  <p>Most ECGs you meet are printed at 25 mm/s. Some are recorded at 50 mm/s to spread the waveform out horizontally. The tracing may look wider, but the heart has not changed speed: you are looking at the same time interval drawn across twice the paper distance.</p>
+
+  <div class="speed-callout"><strong>Check the calibration before measuring.</strong> Read the printed paper speed and gain on the ECG. Do not assume the settings from how the tracing looks or from another page.</div>
+
+  <h2>One second across the grid</h2>
+  <div class="speed-ruler" aria-label="Comparison of one second of ECG paper at two paper speeds">
+    <div><h3>25 mm/s</h3><div class="ruler-wrap standard"><div class="ruler" aria-hidden="true"></div><div class="ruler-labels"><span>0 s</span><span>1 s</span></div></div><p>25 mm in one second: 25 small squares or 5 large squares.</p></div>
+    <div><h3>50 mm/s</h3><div class="ruler-wrap fast"><div class="ruler" aria-hidden="true"></div><div class="ruler-labels"><span>0 s</span><span>1 s</span></div></div><p>50 mm in one second: 50 small squares or 10 large squares.</p></div>
+  </div>
+
+  <h2>Square values change</h2>
+  <table class="ref">
+    <thead><tr><th>Paper speed</th><th>1 small square (1 mm)</th><th>1 large square (5 mm)</th><th>Large squares per second</th></tr></thead>
+    <tbody>
+      <tr><td><strong>25 mm/s</strong></td><td class="num">40 ms</td><td class="num">200 ms</td><td class="num">5</td></tr>
+      <tr><td><strong>50 mm/s</strong></td><td class="num">20 ms</td><td class="num">100 ms</td><td class="num">10</td></tr>
+    </tbody>
+  </table>
+  <p>Use the formula <strong>time = distance ÷ paper speed</strong>. For example, at 50 mm/s, a QRS that spans 6 small squares is 6 × 20 ms = 120 ms. At 25 mm/s, that same 120 ms QRS spans 3 small squares.</p>
+
+  <h2>Rate shortcuts need new numbers</h2>
+  <p>The familiar 300 and 1500 shortcuts only apply at 25 mm/s. At 50 mm/s, use:</p>
+  <table class="ref">
+    <thead><tr><th>Count between R waves</th><th>Rate calculation at 50 mm/s</th></tr></thead>
+    <tbody><tr><td>Large squares</td><td class="num">600 ÷ large squares</td></tr><tr><td>Small squares</td><td class="num">3000 ÷ small squares</td></tr></tbody>
+  </table>
+  <p>For a regular rhythm with 4 large squares between R waves at 50 mm/s, the estimate is 600 ÷ 4 = 150 bpm. For an irregular rhythm, count QRS complexes over a known time interval instead. A six-second count still uses QRS × 10, but six seconds occupies 60 large squares at 50 mm/s, rather than 30 at 25 mm/s.</p>
+
+  <details class="quick-check"><summary>Quick check: an RR interval spans 8 large squares at 50 mm/s. What is the rate?</summary><p>Each large square is 100 ms, so the RR interval is 800 ms (0.8 s). The rate is 60 ÷ 0.8 = 75 bpm, or 600 ÷ 8 = 75 bpm.</p></details>
+
+  <h2>What changes, and what stays the same?</h2>
+  <ul>
+    <li><strong>Time readings change per square.</strong> A square represents half as much time at 50 mm/s.</li>
+    <li><strong>Waveforms look twice as wide in millimetres</strong> for the same duration. This can make closely spaced activity, such as flutter waves, easier to separate visually.</li>
+    <li><strong>Voltage readings do not change with paper speed.</strong> If gain is still 10 mm/mV, 10 mm vertically still represents 1 mV. Check gain separately because it can also be changed.</li>
+    <li><strong>A fixed paper length shows half as much time</strong> at 50 mm/s. A 250 mm strip contains 10 seconds at 25 mm/s or 5 seconds at 50 mm/s.</li>
+  </ul>
+  <p class="small muted">On a screen image, millimetres may no longer be to scale because the image can be resized. Use the printed calibration or the ECG system’s measurements rather than measuring a resized screenshot.</p>
+
+  <p class="small">Source: <a href="https://litfl.com/ecg-rate-interpretation/" rel="noopener">LITFL, ECG Rate Interpretation</a>.</p>
+  <div class="pager"><a href="01-the-paper.html">← The paper</a><a href="03-calibration-and-lead-placement.html">Calibration and lead placement →</a></div>
+</main>
+<footer class="site"><div class="wrap">
+  <p class="small" style="margin:0 0 .5rem">Educational use only. Not a clinical decision tool.</p>
+  <p class="small" style="margin:0 0 .5rem">Written by Michael Fullarton, AHPRA registered paramedic. Not independently clinically reviewed. See <a href="../reference/#provenance">provenance</a>.</p>
+  <p class="small" style="margin:0"><a href="../">Home</a> · <a href="./">Learn</a> · <a href="../rhythms/">Rhythms</a> · <a href="../twelve/">12-lead</a> · <a href="../reference/">References</a> · <a href="../practice/">Practice</a> · <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a></p>
+</div></footer>
+<script src="../assets/js/learning-progress.js?v=2"></script>
+</body>
+</html>

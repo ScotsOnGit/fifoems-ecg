@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interpolated PVC: ECG</title>
+<meta name="description" content="A wide early beat that does &lt;em&gt;not&lt;/em&gt; disturb the sinus rhythm.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../rhythms/">Rhythms</a> / Interpolated PVC</p>
+
+  <h1>Interpolated PVC</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lead II · sinus 72 bpm · a PVC squeezed between two normal beats</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img" aria-label="Interpolated PVC ECG strip at 25 mm/s"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="false">Show labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <button class="ctl" id="btn-reset-cal">Clear</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points on the strip to measure between them.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p><strong>A wide early beat that does <em>not</em> disturb the sinus rhythm.</strong></p>
+  <p>An interpolated PVC is a ventricular ectopic that falls <strong>between</strong> two normal sinus beats without displacing either. The sinus node keeps firing on schedule, so the next normal beat arrives exactly when it would have.</p>
+  <p>The consequence is that the RR interval containing the PVC is <strong>split into two short intervals that add up to one normal RR</strong>: and there is <strong>no compensatory pause</strong>, because nothing was reset.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this strip</th></tr></thead>
+    <tbody>
+      <tr><td>Sinus RR</td><td>Constant: unbroken</td><td class="num">833 ms throughout</td></tr>
+      <tr><td>PVC coupling</td><td>Early, inside the RR</td><td class="num">≈350 ms after the sinus R</td></tr>
+      <tr><td>Gap to next sinus</td><td>Completes the RR</td><td class="num">≈483 ms → total 833 ms</td></tr>
+      <tr><td>Compensatory pause</td><td>ABSENT: this is the point</td><td class="num">No pause at all</td></tr>
+      <tr><td>PVC morphology</td><td>Wide, bizarre, no P</td><td class="num">145 ms</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The rule that names this rhythm:</strong> A wide early beat with no pause afterwards. The sinus RRs before and after are identical, because the sinus node was never reset.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the strip above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is the wide beat premature?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is there a P wave before it?</label><span class="answer">No</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Does a pause follow it?</label><span class="answer">No, the next sinus beat is on time</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Are the sinus RR intervals unchanged?</label><span class="answer">Yes, 833 ms either side</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Do the two split intervals add to one RR?</label><span class="answer">350 + 483 = 833</span></li>
+    <li><input type="checkbox" id="c6"><label for="c6">Is it wide and bizarre?</label><span class="answer">145 ms</span></li>
+  </ul>
+
+  <h2>Try it yourself</h2>
+  <p>
+    Press <strong>Measure</strong> and click two points on the strip. On a regular
+    rhythm, click two adjacent R peaks to get the rate. On an irregular rhythm, do
+    several: they will not match, and that is the finding.
+  </p>
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why the sinus node keeps going</h3>
+      <p>The ventricular ectopic does not conduct backwards to the atrium, so the sinoatrial node is neither depolarised nor reset. Its clock runs on and the next P wave appears on schedule.</p>
+      <h3>Why no pause</h3>
+      <p>A normal PVC is followed by a compensatory pause because the sinus node is reset or the ventricles are refractory when the next sinus impulse arrives. An interpolated PVC falls early enough that the ventricles have recovered in time to conduct the next sinus beat.</p>
+      <h3>Why it matters</h3>
+      <p>An interpolated PVC is the classic cause of a PVC appearing to have no pause, which can make a monitor alarm read oddly. It also means the underlying rate is genuinely unchanged: useful when you are deciding whether the rate is too fast.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <div class="pager">
+    <a href="../rhythms/">← All rhythms</a>
+    <a href="../reference/">Reference values →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js"></script>
+<script src="../assets/js/ecg-rhythm-generators.js"></script>
+<script src="../assets/js/ecg-reference.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script>
+(function () {
+  var RHYTHM_ID = "interpolatedPVC";
+  var strip = new Ecg.Strip(document.getElementById("strip"), RHYTHM_ID,
+    { seconds: 6, labels: false });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var resetBtn = document.getElementById("btn-reset-cal");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  // Rhythm strips can be chaotic; respect reduced-motion by freezing instead.
+  if (reduced) { strip.freezeAt(4200); setPlay(false); } else { strip.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on
+      ? "Click one point, then another. Drag either marker to fine-tune."
+      : "Measurement off.";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (strip._calipers) {
+      strip._calipers.a = null;
+      strip._calipers.b = null;
+      strip.draw();
+      readout.textContent = "Cleared. Click two points to measure again.";
+    }
+  });
+
+  strip.onCaliperChange = function (m) {
+    if (!m) { readout.textContent = "Click a second point to measure."; return; }
+    readout.textContent =
+      m.ms + " ms  ·  " + m.smallSquares + " small squares (" + m.bigSquares +
+      " big)  ·  rate " + m.rateFrom1500 + " bpm";
+  };
+
+  var QUESTIONS = [
+  {
+    "stem": "A wide premature beat with no P wave appears between two sinus beats. The sinus RRs before and after are both 833 ms and there is no pause. What is this?",
+    "options": [
+      "A PVC with a compensatory pause",
+      "An interpolated PVC",
+      "A PAC with aberrancy",
+      "A fusion beat"
+    ],
+    "answer": 1,
+    "why": "An interpolated PVC falls between two sinus beats without resetting the sinus node, so the next sinus beat arrives exactly on time and there is no compensatory pause. A normal PVC is followed by a pause that makes the surrounding RRs sum to twice the normal RR."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

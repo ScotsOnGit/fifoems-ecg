@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Right ventricular infarction: ECG</title>
+<meta name="description" content="ST elevation V1 · III &gt; II · V1 above V2">
+<link rel="stylesheet" href="../assets/css/site.css?v=320ba657">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/" aria-current="page">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../twelve/">12-lead</a> / Right ventricular infarction</p>
+
+  <h1>Right ventricular infarction</h1>
+  <p class="muted" style="margin-top:-0.5rem">ST elevation V1 · III &gt; II · V1 above V2</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder twelve">
+      <canvas id="lead" role="img" aria-label="Twelve-lead ECG showing Right ventricular infarction"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-focus" aria-pressed="false">Zoom III</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV · 3×4 layout</span>
+    </div>
+    <div class="readout" id="readout">All twelve leads, scrolling continuously.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p>The right ventricle is thin-walled and usually survives occlusion better than the left, but when it is infarcted the patient becomes <strong>preload-dependent</strong>. That single fact changes management: they need fluid, and they will crash if you give nitrates.</p>
+  <p>V1 is the only standard lead that looks squarely at the right ventricle, which is why ST elevation there matters. Lead III faces further right than lead II, so <strong>STE III &gt; STE II</strong> suggests RV involvement on top of an inferior infarct.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this ECG</th></tr></thead>
+    <tbody>
+      <tr><td>ST elevation V1</td><td>Suggests RV injury</td><td class="num">+1.9 mm</td></tr>
+      <tr><td>V1 versus V2</td><td>V1 elevation exceeding V2 is highly specific</td><td class="num">V1 +1.9 vs V2 +0.2 mm</td></tr>
+      <tr><td>III versus II</td><td>STE III &gt; STE II</td><td class="num">III +0.8 vs II +0.7 mm</td></tr>
+      <tr><td>Inferior injury</td><td>Present in almost all cases</td><td class="num">II, III, aVF elevated</td></tr>
+      <tr><td>Confirmed by</td><td>V4R elevation (sens 88%, spec 78%)</td><td class="num">Right-sided leads</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>Avoid nitrates.</strong> An RV infarct is preload-dependent. Nitrates drop preload and can produce profound hypotension. Give fluid boluses instead, and maintain rate and AV synchrony: the atrium is doing more work than usual here.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the ECG above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is there an inferior STEMI to begin with?</label><span class="answer">Look for it first: RV infarct rarely occurs alone</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is ST elevation in III greater than in II?</label><span class="answer">Suggests RV involvement</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is V1 elevated more than V2?</label><span class="answer">Highly specific combination</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Have right-sided leads (V4R) been applied?</label><span class="answer">Confirms: V4R is usually sufficient</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Are the lungs clear with distended neck veins?</label><span class="answer">Classic picture</span></li>
+    <li><input type="checkbox" id="c6"><label for="c6">Have nitrates been withheld?</label><span class="answer">Critical: preload dependent</span></li>
+  </ul>
+
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why the lungs are clear</h3>
+      <p>The right ventricle fails to pump, so the lungs are not congested. Instead blood backs up into the venous system: distended neck veins, Kussmaul sign, hypotension. Clear lungs with shock is the giveaway.</p>
+      <h3>Why the ECG can be normal later</h3>
+      <p>RV infarct changes are often transient: around half resolve within ten hours. A normal ECG taken late does not exclude it.</p>
+      <h3>Mortality</h3>
+      <p>From the thrombolytic era: inferior MI alone 6.3% mortality, inferior MI with RV infarction 17%. The relative risk is 2.6, which is why it is worth actively looking for.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <p class="small muted">
+    Reference: <a href="https://litfl.com/right-ventricular-infarction/" rel="noopener">LITFL: Right Ventricular Infarction</a>.
+  </p>
+
+  <div class="pager">
+    <a href="../twelve/">← All 12-lead patterns</a>
+    <a href="../learn/axis.html">ECG axis explained →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-12lead.js?v=7bb9bc61"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=41065b1b"></script>
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var SPEC = "rvInfarct";
+  var FOCUS = "III";
+  var lead = new Ecg12.Lead(document.getElementById("lead"), Ecg12Specs.get(SPEC),
+    { paused: true });
+  /* Exposed deliberately: lets the page be inspected and driven from the console, and
+     lets the build's regression tests assert the rendered lead layout. */
+  window.ecgLead = lead;
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var focusBtn = document.getElementById("btn-focus");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "\u275A\u275A Pause" : "\u25B6 Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  /* A twelve-lead is dense; animating it by default is distracting and, for
+     reduced-motion users, unhelpful. Start paused unless motion is fine. */
+  if (reduced) { lead.pause(); setPlay(false); }
+  else { lead.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () {
+    if (lead.playing) { lead.pause(); setPlay(false); }
+    else { lead.play(); setPlay(true); }
+  });
+
+  var zoomed = false;
+  focusBtn.addEventListener("click", function () {
+    zoomed = !zoomed;
+    focusBtn.setAttribute("aria-pressed", String(zoomed));
+    if (zoomed) {
+      lead.leads = [FOCUS];
+      lead.cols = 1;
+      lead.rows = 1;
+      focusBtn.textContent = "Show all 12";
+      readout.textContent = "Single lead " + FOCUS + ": the diagnostic lead for this pattern.";
+    } else {
+      lead.leads = Ecg12.PRINT_ORDER.slice();
+      lead.cols = 4;
+      lead.rows = 3;
+      focusBtn.textContent = "Zoom " + FOCUS;
+      readout.textContent = "All twelve leads, scrolling continuously.";
+    }
+    /* _resize() derives cellW and pxPerMm from cols/rows, so it must run after the
+       layout change or the single-lead view stays a quarter-width cell. */
+    lead._resize();
+    lead.draw();
+  });
+
+  var QUESTIONS = [
+  {
+    "stem": "Inferior STEMI with ST elevation in III greater than II, V1 elevated more than V2, clear lungs and a systolic BP of 82. What do you do first?",
+    "options": [
+      "Give sublingual GTN",
+      "Give a fluid bolus and avoid nitrates",
+      "Give frusemide",
+      "Start a nitrate infusion"
+    ],
+    "answer": 1,
+    "why": "These findings indicate right ventricular infarction. The RV is preload-dependent, so nitrates and diuretics will drop the blood pressure further. Fluid boluses (if CVP is not already high) plus avoidance of nitrates is the management."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

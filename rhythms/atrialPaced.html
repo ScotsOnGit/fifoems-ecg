@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atrial paced rhythm: ECG</title>
+<meta name="description" content="A spike, then a P wave, then a &lt;em&gt;narrow&lt;/em&gt; QRS: the AV node is doing the rest.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../rhythms/">Rhythms</a> / Atrial paced rhythm</p>
+
+  <h1>Atrial paced rhythm</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lead II · 65 bpm · atrial spike, then a narrow QRS</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img" aria-label="Atrial paced rhythm ECG strip at 25 mm/s"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="false">Show labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <button class="ctl" id="btn-reset-cal">Clear</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points on the strip to measure between them.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p><strong>A spike, then a P wave, then a <em>narrow</em> QRS: the AV node is doing the rest.</strong></p>
+  <p>In atrial pacing the device stimulates the atrium only. You see a <strong>pacing spike</strong>, then a P wave, and then a normal <strong>narrow QRS</strong> because the impulse conducts down the patient's own AV node and His-Purkinje system.</p>
+  <p>That narrow QRS is the whole point: it proves the AV node is working. Compare ventricular pacing, where the spike is followed by a <em>wide</em>, LBBB-shaped complex.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this strip</th></tr></thead>
+    <tbody>
+      <tr><td>Pacing spike</td><td>Before the P wave</td><td class="num">Present</td></tr>
+      <tr><td>P wave</td><td>Present, paced</td><td class="num">After the spike</td></tr>
+      <tr><td>QRS</td><td>NARROW: intrinsic conduction</td><td class="num">82 ms</td></tr>
+      <tr><td>Rate</td><td>At the programmed rate</td><td class="num">65 bpm</td></tr>
+      <tr><td>Mode</td><td>AAI: atrial demand</td><td class="num">Used when AV conduction is intact</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The rule that names this rhythm:</strong> Spike, then P, then a narrow QRS. Atrial pacing plus a narrow QRS means the AV node is healthy.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the strip above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is there a pacing spike?</label><span class="answer">Yes, before the P</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is there a P wave after the spike?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is the QRS narrow?</label><span class="answer">82 ms: AV conduction intact</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is each spike followed by a P?</label><span class="answer">Yes, capture is present</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Is the rate at the lower limit?</label><span class="answer">65 bpm</span></li>
+    <li><input type="checkbox" id="c6"><label for="c6">Any spikes without a P?</label><span class="answer">That would be failure to capture</span></li>
+  </ul>
+
+  <h2>Try it yourself</h2>
+  <p>
+    Press <strong>Measure</strong> and click two points on the strip. On a regular
+    rhythm, click two adjacent R peaks to get the rate. On an irregular rhythm, do
+    several: they will not match, and that is the finding.
+  </p>
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why AAI is chosen</h3>
+      <p>Atrial pacing is used in sinus node dysfunction when AV conduction is intact. Pacing the atrium preserves AV synchrony, which is better haemodynamically than ventricular pacing, and avoids the LBBB-like morphology.</p>
+      <h3>Capture and sensing</h3>
+      <p>Each spike must produce a P (capture). If the atrium is paced when it should have been inhibited by native activity, that is a sensing problem. Look at whether spikes follow native P waves too closely.</p>
+      <h3>What changes it</h3>
+      <p>If AV conduction fails later the patient needs a dual chamber device: which is why you may see an atrial-paced ECG progress to a DDD pattern over time.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <div class="pager">
+    <a href="../rhythms/">← All rhythms</a>
+    <a href="../reference/">Reference values →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js"></script>
+<script src="../assets/js/ecg-rhythm-generators.js"></script>
+<script src="../assets/js/ecg-reference.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script>
+(function () {
+  var RHYTHM_ID = "atrialPaced";
+  var strip = new Ecg.Strip(document.getElementById("strip"), RHYTHM_ID,
+    { seconds: 6, labels: false });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var resetBtn = document.getElementById("btn-reset-cal");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  // Rhythm strips can be chaotic; respect reduced-motion by freezing instead.
+  if (reduced) { strip.freezeAt(4200); setPlay(false); } else { strip.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on
+      ? "Click one point, then another. Drag either marker to fine-tune."
+      : "Measurement off.";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (strip._calipers) {
+      strip._calipers.a = null;
+      strip._calipers.b = null;
+      strip.draw();
+      readout.textContent = "Cleared. Click two points to measure again.";
+    }
+  });
+
+  strip.onCaliperChange = function (m) {
+    if (!m) { readout.textContent = "Click a second point to measure."; return; }
+    readout.textContent =
+      m.ms + " ms  ·  " + m.smallSquares + " small squares (" + m.bigSquares +
+      " big)  ·  rate " + m.rateFrom1500 + " bpm";
+  };
+
+  var QUESTIONS = [
+  {
+    "stem": "A pacing spike followed by a P wave and then a narrow QRS of 82 ms. What does the narrow QRS tell you?",
+    "options": [
+      "The lead is in the ventricle",
+      "The AV node and His-Purkinje system are conducting normally",
+      "The pacemaker is failing",
+      "There is bundle branch block"
+    ],
+    "answer": 1,
+    "why": "Only the atrium is paced, and the narrow QRS is produced by the patient's own AV node and conduction system. Ventricular pacing would give a broad LBBB-like complex instead."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

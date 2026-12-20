@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atrial Fibrillation: ECG</title>
+<meta name="description" content="No P waves. Irregularly irregular. A wavy baseline.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../rhythms/">Rhythms</a> / Atrial Fibrillation</p>
+
+  <h1>Atrial Fibrillation</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lead II · ~109 bpm · irregular</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img" aria-label="Atrial Fibrillation ECG strip at 25 mm/s"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="false">Show labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <button class="ctl" id="btn-reset-cal">Clear</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points on the strip to measure between them.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p><strong>No P waves. Irregularly irregular. A wavy baseline.</strong></p>
+  <p>Three things together make the diagnosis: the rhythm is irregularly irregular, there are <strong>no P waves</strong>, and the baseline is a chaotic wobble rather than flat.</p>
+  <p>The QRS stays narrow because the ventricles are still being activated normally: it is only the atria that are fibrillating.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this strip</th></tr></thead>
+    <tbody>
+      <tr><td>Rhythm</td><td>Irregularly irregular</td><td class="num">No pattern to the R-R</td></tr>
+      <tr><td>P waves</td><td>Absent</td><td class="num">Replaced by fibrillatory waves</td></tr>
+      <tr><td>Baseline</td><td>Chaotic</td><td class="num">Continuous low-amplitude activity</td></tr>
+      <tr><td>QRS</td><td>Narrow</td><td class="num">Unless there is aberrancy</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The rule that names this rhythm:</strong> Irregularly irregular with no P waves. Measure several R-R intervals: if none match and there is no P wave, it is AF.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the strip above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is the rhythm irregularly irregular?</label><span class="answer">Yes, no repeating pattern</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Are there P waves?</label><span class="answer">No</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is the baseline wavy rather than flat?</label><span class="answer">Yes, f waves</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is the QRS narrow?</label><span class="answer">Yes (unless aberrant)</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">What is the rate?</label><span class="answer">Use a six-second count, not a single R-R</span></li>
+  </ul>
+
+  <h2>Try it yourself</h2>
+  <p>
+    Press <strong>Measure</strong> and click two points on the strip. On a regular
+    rhythm, click two adjacent R peaks to get the rate. On an irregular rhythm, do
+    several: they will not match, and that is the finding.
+  </p>
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why the rate method matters</h3>
+      <p>The 300 and 1500 methods both measure one interval. In AF the intervals vary wildly, so a single R-R can be wildly unrepresentative. Count QRS complexes over six seconds and multiply by 10: that is the only method that gives a true average here.</p>
+      <h3>Why it is a stroke risk</h3>
+      <p>Fibrillating atria do not contract, so blood pools in the left atrial appendage and can thrombose. That is why AF carries a five-fold stroke risk and why anticoagulation is the central management question, not rate control.</p>
+      <h3>Rate versus rhythm</h3>
+      <p>In an unstable patient the priority is rate and perfusion. In a stable patient the questions are stroke risk (CHA2DS2-VA) and symptom control.</p>
+      <h3>AF with a wide QRS</h3>
+      <p>If the QRS is wide, it is either AF with bundle branch block or AF with pre-excitation (WPW). The second is dangerous: AV nodal blocking drugs can accelerate conduction down the accessory pathway.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <div class="pager">
+    <a href="../rhythms/">← All rhythms</a>
+    <a href="../reference/">Reference values →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js"></script>
+<script src="../assets/js/ecg-rhythm-generators.js"></script>
+<script src="../assets/js/ecg-reference.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script>
+(function () {
+  var RHYTHM_ID = "af";
+  var strip = new Ecg.Strip(document.getElementById("strip"), RHYTHM_ID,
+    { seconds: 6, labels: false });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var resetBtn = document.getElementById("btn-reset-cal");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  // Rhythm strips can be chaotic; respect reduced-motion by freezing instead.
+  if (reduced) { strip.freezeAt(4200); setPlay(false); } else { strip.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on
+      ? "Click one point, then another. Drag either marker to fine-tune."
+      : "Measurement off.";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (strip._calipers) {
+      strip._calipers.a = null;
+      strip._calipers.b = null;
+      strip.draw();
+      readout.textContent = "Cleared. Click two points to measure again.";
+    }
+  });
+
+  strip.onCaliperChange = function (m) {
+    if (!m) { readout.textContent = "Click a second point to measure."; return; }
+    readout.textContent =
+      m.ms + " ms  ·  " + m.smallSquares + " small squares (" + m.bigSquares +
+      " big)  ·  rate " + m.rateFrom1500 + " bpm";
+  };
+
+  var QUESTIONS = [
+  {
+    "stem": "A strip is irregularly irregular with no P waves and a narrow QRS. Which rate method is most valid?",
+    "options": [
+      "The 300 method on one R-R",
+      "The 1500 method on one R-R",
+      "Count QRS complexes over six seconds and multiply by 10",
+      "Average the first two R-R intervals"
+    ],
+    "answer": 2,
+    "why": "In an irregular rhythm a single R-R is unrepresentative. The six-second count gives the true average ventricular rate."
+  },
+  {
+    "stem": "Why does atrial fibrillation increase stroke risk?",
+    "options": [
+      "The ventricles beat too fast",
+      "Blood pools in the left atrial appendage and can thrombose",
+      "The QRS becomes wide",
+      "The rate is irregular"
+    ],
+    "answer": 1,
+    "why": "Without coordinated atrial contraction, blood stagnates in the left atrial appendage and can form thrombus, which embolises to the brain."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

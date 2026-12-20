@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinical cases: ECG practice</title>
+<meta name="description" content="Practise ECG interpretation through clinical scenarios, rate estimation and self-review.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<style>
+  .case-stats { display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0 1rem; }
+  .case-stats span { padding:.35rem .6rem; border:1px solid rgba(255,255,255,.12); border-radius:6px; color:var(--muted,#8b9bb0); font:600 .78rem/1 ui-monospace,monospace; }
+  .case-stats b { color:#2fa8ff; }
+  .case-prompt { font-size:1.05rem; }
+  .case-ecg { margin:1rem 0; padding:1rem; background:rgba(255,255,255,.025); border:1px solid rgba(255,255,255,.1); border-radius:10px; }
+  .case-ecg h2 { margin:.1rem 0 .35rem; }
+  .case-ecg p { margin:.3rem 0 .7rem; }
+  .case-ecg-canvas { display:block; width:100%; height:min(64vh,560px); min-height:320px; background:#000; border-radius:6px; }
+  .case-ecg-scroll { overflow-x:auto; border:1px solid rgba(47,168,255,.22); border-radius:8px; background:#000; }
+  .case-ecg-scroll.is-zoomed .case-ecg-canvas { width:960px; max-width:none; }
+  .case-ecg-scroll.is-zoomed .case-rhythm-canvas { width:760px; max-width:none; }
+  .case-lead2-scroll { overflow-x:auto; border:1px solid rgba(47,168,255,.22); border-radius:8px; background:#000; }
+  .case-lead2-canvas { display:block; width:100%; min-width:640px; height:260px; }
+  .case-lead2-scroll.is-zoomed .case-lead2-canvas { width:960px; }
+  .case-rhythm-canvas { display:block; width:100%; height:270px; background:#000; border-radius:6px; }
+  .case-input-row { display:flex; flex-wrap:wrap; gap:.6rem; align-items:end; margin:.8rem 0; }
+  .case-input-row label { display:grid; gap:.3rem; font-weight:650; }
+  .case-input-row input { width:min(100%,32rem); min-height:2.7rem; padding:.55rem .7rem; color:var(--foreground,#e8eef6); background:#080c12; border:1px solid rgba(255,255,255,.2); border-radius:6px; font:inherit; }
+  .case-input-row input[type=number] { width:8rem; }
+  .case-feedback { margin:.7rem 0; padding:.75rem .9rem; border-left:3px solid #2fa8ff; background:rgba(47,168,255,.06); border-radius:0 7px 7px 0; }
+  .case-feedback.good { border-color:#4ade80; background:rgba(74,222,128,.06); }
+  .case-feedback.neutral { border-color:#facc15; background:rgba(250,204,21,.05); }
+  .confidence-options { display:flex; flex-wrap:wrap; gap:.5rem; margin:.55rem 0 1rem; }
+  .confidence-options label { display:flex; align-items:center; gap:.4rem; padding:.45rem .65rem; border:1px solid rgba(255,255,255,.15); border-radius:6px; cursor:pointer; }
+  .case-attempt-history { margin:.8rem 0; padding:.65rem .8rem; border:1px solid rgba(255,255,255,.12); border-radius:7px; }
+  .case-attempt-history summary { cursor:pointer; font-weight:650; }
+  .case-attempt-history ol { padding-left:1.4rem; }
+  .case-attempt-history li { margin:.4rem 0; color:var(--muted,#8b9bb0); font-size:.88rem; }
+  .case-timer { font:600 .9rem/1.4 ui-monospace,monospace; }
+  #timer-duration-control:not([hidden]) { display:grid; gap:.3rem; margin:.65rem 0; width:min(100%,18rem); }
+  #timer-duration { color:var(--foreground,#e8eef6); background:#080c12; padding:.5rem; border:1px solid #394553; border-radius:6px; font:inherit; }
+  .case-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0; }
+  .case-findings { padding-left:1.3rem; }
+  .case-findings li { margin:.45rem 0; }
+  .case-lead-question { margin-top:1.2rem; padding-top:1rem; border-top:1px solid rgba(255,255,255,.12); }
+  .case-lead-question h3 { margin-top:0; }
+  .finding-status { display:block; margin:.18rem 0 0 1.6rem; font-size:.78rem; }
+  .case-muted { color:var(--muted,#8b9bb0); font-size:.88rem; }
+  .visually-hidden { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }
+  .summary-builder-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.65rem; }
+  .summary-builder-grid label { display:grid; gap:.3rem; }
+  .summary-builder-grid input { width:100%; min-height:2.6rem; padding:.5rem .65rem; color:var(--foreground,#e8eef6); background:#080c12; border:1px solid rgba(255,255,255,.2); border-radius:6px; font:inherit; }
+  .guide-options { display:grid; gap:.5rem; margin:.8rem 0; }
+  .guide-options label { display:flex; align-items:baseline; gap:.6rem; padding:.55rem .7rem; border:1px solid rgba(255,255,255,.16); border-radius:6px; cursor:pointer; }
+  .guide-options input { flex:none; }
+  .guide-fieldset { border:0; padding:0; margin:0; min-width:0; }
+  .guide-fieldset legend { font-weight:650; }
+  .measure-scroll { overflow-x:auto; background:#000; border:1px solid rgba(47,168,255,.22); border-radius:8px; }
+  #measure-canvas { display:block; width:100%; min-width:680px; touch-action:none; }
+  .measure-controls { display:flex; flex-wrap:wrap; gap:.8rem; margin:.8rem 0; }
+  .measure-controls label { display:grid; gap:.3rem; }
+  .measure-controls select { color:var(--foreground,#e8eef6); background:#080c12; padding:.5rem; border:1px solid #394553; border-radius:6px; font:inherit; }
+  .measure-sliders { display:grid; gap:.4rem; margin:.7rem 0; }
+  .measure-sliders label { display:grid; grid-template-columns:5rem 1fr; align-items:center; gap:.5rem; }
+  .comparison-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+  .comparison-card { min-width:0; padding:.6rem; border:1px solid rgba(255,255,255,.12); border-radius:8px; background:#000; }
+  .comparison-card h3 { margin:.2rem 0 .5rem; }
+  .comparison-canvas { display:block; width:100%; height:310px; }
+  .case-workflow { position:sticky; top:4.3rem; z-index:5; display:flex; align-items:center; gap:.4rem; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; margin:0 -1rem 1rem; padding:.65rem 1rem; border-block:1px solid rgba(255,255,255,.1); background:rgba(7,9,13,.96); backdrop-filter:blur(12px); }
+  .case-workflow::-webkit-scrollbar { display:none; }
+  .case-workflow a { flex:none; padding:.45rem .65rem; border:1px solid rgba(255,255,255,.14); border-radius:999px; color:var(--ink-2); text-decoration:none; font-size:.8rem; }
+  .case-workflow a:hover,.case-workflow a:focus-visible { color:var(--ink); border-color:#2fa8ff; }
+  .case-workflow .workflow-label { flex:none; margin-right:.35rem; color:var(--muted,#8b9bb0); font:600 .68rem/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; }
+  .case-progress-shell { height:3px; margin:-1rem 0 1rem; background:rgba(255,255,255,.08); }
+  .case-progress-bar { display:block; width:25%; height:100%; background:#2fa8ff; transition:width .2s ease; }
+  #rate-heading,#guide-heading,#diagnosis-heading,#summary-heading { scroll-margin-top:5rem; }
+  @media(max-width:620px) { .case-workflow { top:6.4rem; margin-inline:-.6rem; padding-inline:.6rem; } .workflow-label { display:none; } }
+  @media (max-width:760px) { .comparison-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+  <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a><a href="../rhythms/">Rhythms</a>
+    <a href="../twelve/">12-lead</a><a href="./" aria-current="page">Practice</a>
+    </nav>
+</div></header>
+
+<main class="wrap" id="main" tabindex="-1">
+  <p class="crumbs"><a href="../">Home</a> / <a href="./">Practice</a> / Cases</p>
+  <h1>Clinical cases</h1>
+  <p><a href="case-library.html">Browse cases and choose a practice focus</a></p>
+  <p class="lede">Start with the presentation. Estimate the rate, interpret the ECG, then compare your summary with the findings and explanation.</p>
+  <nav class="case-workflow" aria-label="Case practice sections">
+    <span class="workflow-label">Your workflow</span>
+    <a href="#rate-heading">1 · Rate</a><a href="#guide-heading">2 · Features</a><a href="#diagnosis-heading">3 · Diagnosis</a><a href="#summary-heading">4 · Summary</a>
+  </nav>
+  <div class="case-progress-shell" aria-hidden="true"><span class="case-progress-bar" id="workflow-progress"></span></div>
+  <div class="callout"><p class="small" style="margin:0"><strong>Fictional teaching cases.</strong> The diagnosis checker accepts common names and abbreviations. If it does not recognise your wording, reveal the discussion and decide for yourself whether your answer is equivalent.</p></div>
+  <details class="panel"><summary><strong>How saved progress works</strong></summary><p class="case-muted">Case outcomes, confidence, practice mode, timed results and spaced-review scheduling are saved in this browser. The latest 20 outcome summaries per case are kept. Your written interpretation is not saved or included in the history. Use the case library to reset case or lead-choice progress.</p></details>
+
+  <div class="case-stats" aria-live="polite">
+    <span>Case <b id="case-position">1</b> of <b id="case-total">21</b></span>
+    <span>Checked <b id="case-checked">0</b></span>
+    <span>Correct <b id="case-correct">0</b></span>
+    <span>Completed <b id="case-completed">0</b></span>
+    <span>Missed <b id="case-review-count">0</b></span>
+    <span>Lead choices correct on first try <b id="lead-choice-stats">0/0 answered</b></span>
+  </div>
+  <p id="case-set-progress" class="case-muted" hidden aria-live="polite"></p>
+  <p class="case-muted">Case progress, confidence ratings, timed results and spaced-review scheduling are saved in this browser. Your written answers are not stored.</p>
+  <div class="case-actions"><button class="ctl" id="review-missed" hidden>Review due cases</button></div>
+  <section class="panel" aria-label="Practice mode">
+    <label for="case-mode"><strong>Practice mode</strong></label>
+    <div class="measure-controls"><select id="case-mode">
+      <option value="guided">Guided</option>
+      <option value="independent">Independent</option>
+      <option value="assessment">Assessment</option>
+      <option value="timed">Timed challenge</option>
+    </select></div>
+    <label id="timer-duration-control" for="timer-duration" hidden>Time limit
+      <select id="timer-duration"><option value="60">1 minute</option><option value="90" selected>90 seconds</option><option value="120">2 minutes</option><option value="180">3 minutes</option></select>
+    </label>
+    <p id="case-timer" class="case-feedback case-timer" role="timer" aria-live="off" hidden></p>
+    <p id="mode-description" class="case-muted">Use the optional guide and calipers as you interpret the ECG.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="case-title">
+    <p id="case-scope" class="eyebrow" hidden></p>
+    <p class="eyebrow" id="case-category">Clinical case</p>
+    <h2 id="case-title" style="margin-top:0">Loading cases…</h2>
+    <p id="case-scenario" class="case-prompt"></p>
+  </section>
+
+  <section id="twelve-view" class="case-ecg" hidden>
+    <h2>12-lead ECG</h2>
+    <p class="case-muted">Standard 12-lead view. Playback is controlled here.</p>
+    <p class="case-muted small">On a small screen, widen the tracing and swipe sideways to inspect each group of leads.</p>
+    <div id="twelve-scroll" class="case-ecg-scroll"><canvas id="twelve-canvas" class="case-ecg-canvas" role="img" aria-label="Unlabelled twelve-lead ECG for case practice" aria-describedby="ecg-accessibility-hint"></canvas></div>
+    <div class="strip-controls"><button class="ctl" id="toggle-twelve" aria-pressed="false">▶ Play 12-lead</button><button class="ctl ecg-zoom-toggle" data-scroll="twelve-scroll" data-fit="Fit 12-lead to screen" data-zoom="Widen 12-lead view" aria-pressed="false">Widen 12-lead view</button><span class="ctl-note">25 mm/s · 10 mm/mV</span></div>
+  </section>
+
+  <section id="lead2-view" class="case-ecg" hidden>
+    <h2>Lead II rhythm strip</h2>
+    <p class="case-muted">Six seconds at 25 mm/s from the same ECG model. This view stays still so you can count beats and estimate the rate.</p>
+    <p class="case-muted small">Swipe sideways to inspect the full six-second strip; widen it for more detail.</p>
+    <div id="lead2-scroll" class="case-lead2-scroll"><canvas id="lead2-canvas" class="case-lead2-canvas" role="img" aria-label="Static six-second Lead II rhythm strip from this case" aria-describedby="ecg-accessibility-hint"></canvas></div>
+    <div class="case-actions"><button class="ctl ecg-zoom-toggle" data-scroll="lead2-scroll" data-fit="Fit Lead II to screen" data-zoom="Widen Lead II strip" aria-pressed="false">Widen Lead II strip</button></div>
+  </section>
+
+  <section id="rhythm-view" class="case-ecg" hidden>
+    <h2>Six-second Lead II strip</h2>
+    <p class="case-muted">Static view at 25 mm/s and 10 mm/mV. Count the QRS complexes to estimate the rate.</p>
+    <p class="case-muted small">On a small screen, widen the tracing and swipe sideways to inspect the full strip.</p>
+    <div id="rhythm-scroll" class="case-ecg-scroll"><canvas id="rhythm-canvas" class="case-rhythm-canvas" role="img" aria-label="Unlabelled six-second Lead II ECG for case practice" aria-describedby="ecg-accessibility-hint"></canvas></div>
+    <div class="case-actions"><button class="ctl ecg-zoom-toggle" data-scroll="rhythm-scroll" data-fit="Fit rhythm strip to screen" data-zoom="Widen rhythm strip" aria-pressed="false">Widen rhythm strip</button></div>
+  </section>
+
+  <details id="ecg-text-alternative" class="case-ecg-description">
+    <summary>Text description of this ECG (may reveal diagnostic clues)</summary>
+    <p class="case-muted">This description presents the key ECG observations in text. It does not store your response.</p>
+    <p id="ecg-accessibility-hint" class="visually-hidden">For an optional written description of the tracing, open the text description disclosure. It contains diagnostic clues and may help identify the pattern.</p>
+    <ul id="ecg-text-findings" class="case-findings"></ul>
+  </details>
+
+  <section id="comparison-section" class="case-ecg" hidden>
+    <h2>Compare similar ECG patterns</h2>
+    <details id="comparison-details">
+      <summary>Open side-by-side comparison</summary>
+      <p id="comparison-prompt" class="case-muted"></p>
+      <div class="comparison-grid">
+        <div class="comparison-card"><h3>ECG A · This case</h3><canvas id="comparison-current" class="comparison-canvas" role="img" aria-label="Unlabelled current case ECG for comparison"></canvas></div>
+        <div class="comparison-card"><h3>ECG B · Similar pattern</h3><canvas id="comparison-other" class="comparison-canvas" role="img" aria-label="Unlabelled comparison ECG"></canvas></div>
+      </div>
+      <div class="case-actions"><button class="ctl" id="comparison-reveal">Reveal differences</button></div>
+      <ul id="comparison-notes" class="case-findings" hidden></ul>
+      <p><a id="comparison-current-link" href="#">Open this case’s teaching page</a> · <a id="comparison-other-link" href="#">Open the comparison teaching page</a></p>
+    </details>
+  </section>
+
+  <section class="panel" aria-labelledby="rate-heading">
+    <h2 id="rate-heading" style="margin-top:0">1. Estimate the rate</h2>
+    <p class="small muted">For a six-second strip, count the QRS complexes and multiply by ten. This gives an estimate, especially when the rhythm is irregular.</p>
+    <div class="case-input-row">
+      <label for="rate-answer">Estimated ventricular rate (bpm)
+        <input id="rate-answer" type="number" inputmode="numeric" min="0" max="400" placeholder="e.g. 70">
+      </label>
+      <button class="ctl" id="check-rate">Check estimate</button>
+    </div>
+    <div id="rate-feedback" aria-live="polite"></div>
+  </section>
+
+  <section id="measure-section" class="panel" aria-labelledby="measure-heading">
+    <h2 id="measure-heading" style="margin-top:0">Measure the ECG</h2>
+    <details id="measure-details">
+      <summary>Open calipers</summary>
+      <p class="case-muted">This magnified four-second view uses the same ECG model. Select a task and lead, then place two markers on the tracing or use the sliders. QTc uses Bazett and Fridericia estimates from the preceding R–R interval. Compare several beats, especially when the rhythm is irregular.</p>
+      <div class="measure-controls">
+        <label for="measure-task">Measurement<select id="measure-task"></select></label>
+        <label for="measure-lead">Lead<select id="measure-lead"></select></label>
+      </div>
+      <p id="measure-prompt"></p>
+      <div class="measure-scroll"><canvas id="measure-canvas" role="img" aria-label="Magnified ECG tracing with movable measurement markers"></canvas></div>
+      <div class="measure-sliders">
+        <label for="measure-a">Marker A<input id="measure-a" type="range" min="0" max="4000" step="1" value="0"></label>
+        <label for="measure-b">Marker B<input id="measure-b" type="range" min="0" max="4000" step="1" value="4000"></label>
+      </div>
+      <p id="measure-readout" aria-live="off"></p>
+      <div class="case-actions">
+        <button class="ctl" id="measure-check">Check markers</button>
+        <button class="ctl" id="measure-reveal">Show example landmarks</button>
+        <button class="ctl" id="measure-clear">Clear markers</button>
+      </div>
+      <p id="measure-feedback" aria-live="polite"></p>
+    </details>
+  </section>
+
+  <section id="guide-section" class="panel" aria-labelledby="guide-heading">
+    <h2 id="guide-heading" style="margin-top:0">2. Work through the ECG</h2>
+    <details id="guide-details">
+      <summary>Open guided interpretation</summary>
+      <p class="small muted">Use the prompts to examine each feature in order. You can skip this guide and write your own interpretation below.</p>
+      <p id="guide-strip-note" class="case-muted" hidden>The Lead II strip supports rhythm and interval review. A twelve-lead ECG is needed for a full assessment of axis and regional ST and T changes.</p>
+      <p id="guide-progress" class="case-muted" aria-live="polite"></p>
+      <fieldset class="guide-fieldset" id="guide-fieldset">
+        <legend id="guide-question"></legend>
+        <div id="guide-options" class="guide-options"></div>
+      </fieldset>
+      <div class="case-actions">
+        <button class="ctl" id="guide-check">Check feature</button>
+        <button class="ctl" id="guide-explain">Show explanation</button>
+        <button class="ctl" id="guide-next" hidden>Next feature →</button>
+        <button class="ctl" id="guide-restart" hidden>Restart guide</button>
+      </div>
+      <div id="guide-feedback" aria-live="polite"></div>
+    </details>
+  </section>
+
+  <section class="panel" aria-labelledby="diagnosis-heading">
+    <h2 id="diagnosis-heading" style="margin-top:0">3. What is your interpretation?</h2>
+    <div class="case-input-row">
+      <label for="diagnosis-answer">Main rhythm or ECG diagnosis
+        <input id="diagnosis-answer" type="text" autocomplete="off" placeholder="Type your answer in your own words">
+      </label>
+      <button class="ctl" id="check-diagnosis">Check answer</button>
+    </div>
+    <fieldset class="guide-fieldset" aria-describedby="confidence-note">
+      <legend>Before checking, how confident are you?</legend>
+      <div class="confidence-options">
+        <label><input type="radio" name="case-confidence" value="1"> Guessing</label>
+        <label><input type="radio" name="case-confidence" value="2"> Fairly sure</label>
+        <label><input type="radio" name="case-confidence" value="3"> Very sure</label>
+      </div>
+      <p id="confidence-note" class="case-muted small">This rating is saved with your progress in this browser to help you spot confident misses.</p>
+      <p id="confidence-history" class="case-muted small" aria-live="polite"></p>
+    </fieldset>
+    <details id="case-attempt-history" class="case-attempt-history">
+      <summary id="case-attempt-history-summary">Attempt history</summary>
+      <p class="case-muted small">Written answers are not recorded. Recent outcomes, confidence and timing are saved in this browser.</p>
+      <ol id="case-attempt-history-list"></ol>
+    </details>
+    <div id="diagnosis-feedback" aria-live="polite"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="summary-heading">
+    <h2 id="summary-heading" style="margin-top:0">4. Summarise the ECG</h2>
+    <p class="small muted">Before revealing the discussion, write a short summary. Include rate, rhythm, axis where relevant, intervals and the key abnormality.</p>
+    <details id="summary-builder">
+      <summary>Build a structured summary</summary>
+      <p class="case-muted small">Enter your own observations, then insert them into the interpretation box. These fields are not saved.</p>
+      <div class="summary-builder-grid">
+        <label for="summary-rate">Rate<input id="summary-rate" type="text" placeholder="e.g. about 80 bpm"></label>
+        <label for="summary-rhythm">Rhythm<input id="summary-rhythm" type="text" placeholder="e.g. regular sinus rhythm"></label>
+        <label for="summary-axis">Axis<input id="summary-axis" type="text" placeholder="e.g. normal axis or not assessed"></label>
+        <label for="summary-intervals">Intervals<input id="summary-intervals" type="text" placeholder="e.g. PR, QRS, QTc"></label>
+        <label for="summary-changes">Key changes<input id="summary-changes" type="text" placeholder="e.g. ST/T changes and leads"></label>
+      </div>
+      <div class="case-actions"><button class="ctl" id="build-summary" type="button">Insert structured summary</button></div>
+      <p id="summary-builder-feedback" class="case-muted small" aria-live="polite"></p>
+    </details>
+    <label for="summary-answer" class="small"><strong>Your ECG summary</strong></label>
+    <textarea id="summary-answer" rows="4" style="display:block;width:100%;margin:.45rem 0;padding:.7rem;color:var(--foreground,#e8eef6);background:#080c12;border:1px solid rgba(255,255,255,.2);border-radius:6px;font:inherit" placeholder="Write your interpretation here. It stays on this page only."></textarea>
+    <section id="additional-leads-question" class="case-lead-question" hidden aria-labelledby="additional-leads-heading">
+      <h3 id="additional-leads-heading">Before you reveal the discussion</h3>
+      <p id="additional-leads-prompt"></p>
+      <p class="case-muted small">Choose the view that best answers the clinical question. Feedback explains what the selected view can show and why the best option fits.</p>
+      <p id="additional-leads-progress" class="case-muted small" aria-live="polite"></p>
+      <fieldset class="guide-fieldset">
+        <legend class="case-muted">Choose one answer</legend>
+        <div id="additional-leads-options" class="guide-options"></div>
+      </fieldset>
+      <div class="case-actions"><button class="ctl" id="check-additional-leads">Check lead choice</button></div>
+      <p id="additional-leads-feedback" class="case-feedback" aria-live="polite"></p>
+      <p id="additional-leads-source" class="case-muted small"></p>
+      <p id="additional-leads-placement-link" class="small" hidden><a id="open-additional-leads-placement" href="../learn/lead-placements.html">Open the matching placement animation</a></p>
+    </section>
+    <div class="case-actions">
+      <button class="ctl" id="reveal-discussion">Reveal findings and explanation</button>
+    </div>
+    <div id="discussion" hidden>
+      <h3 id="revealed-diagnosis"></h3>
+      <p id="findings-score" class="small muted" aria-live="polite">Reveal the discussion to compare possible key-term matches with your summary, then adjust the ticks for equivalent wording.</p>
+      <ul id="findings-list" class="case-findings"></ul>
+      <p><a id="full-page-link" href="#"><strong>Open the full teaching page →</strong></a></p>
+      <div class="case-actions">
+        <button class="ctl" id="self-correct" hidden>I had an equivalent answer</button>
+        <button class="ctl" id="next-case">Next case →</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="case-session-summary" class="panel" hidden aria-labelledby="case-session-summary-heading" aria-live="polite">
+    <h2 id="case-session-summary-heading" style="margin-top:0">Practice set summary</h2>
+    <div id="case-session-summary-body"></div>
+  </section>
+
+  <p class="case-muted">The six-second view is provided for rate estimation because each column of a standard 12-lead shows only a short segment. Rate feedback allows for the rounding of a six-second count. Educational use only; not a clinical decision tool.</p>
+</main>
+
+<footer class="site"><div class="wrap">
+  <p class="small" style="margin:0 0 .5rem">Educational use only. Not a clinical decision tool.</p>
+  <p class="small" style="margin:0 0 .5rem">Written by Michael Fullarton, paramedic. Not independently clinically reviewed. See <a href="../reference/#provenance">provenance</a>.</p>
+  <p class="small" style="margin:0"><a href="../">Home</a> · <a href="./">Practice</a> · <a href="unknowns.html">Unknowns</a> · <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a></p>
+</div></footer>
+
+<script src="../assets/js/ecg-renderer.js?v=5a55a8d1"></script>
+<script src="../assets/js/ecg-rhythm-generators.js?v=911e89de"></script>
+<script src="../assets/js/ecg-12lead.js?v=8bed7797"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=c878463a"></script>
+<script src="../assets/js/case-guide.js?v=6"></script>
+<script src="../assets/js/case-measure.js?v=6"></script>
+<script src="../assets/js/cases.js?v=23"></script>
+<script>
+(() => {
+  const headings = ['rate-heading','guide-heading','diagnosis-heading','summary-heading'].map(id => document.getElementById(id));
+  const bar = document.getElementById('workflow-progress');
+  const links = [...document.querySelectorAll('.case-workflow a')];
+  function updateWorkflow() {
+    const active = headings.reduce((current, heading, index) => heading && heading.getBoundingClientRect().top <= 180 ? index : current, 0);
+    bar.style.width = `${((active + 1) / headings.length) * 100}%`;
+    links.forEach((link, index) => {
+      if (index === active) link.setAttribute('aria-current','step');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', updateWorkflow, {passive:true});
+  window.addEventListener('resize', updateWorkflow);
+  updateWorkflow();
+})();
+</script>
+</body>
+</html>

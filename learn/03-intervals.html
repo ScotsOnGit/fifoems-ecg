@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intervals, PR, QRS, QT, ecg.fifoems.app</title>
+<meta name="description" content="How to measure the PR interval, the QRS duration and the QT interval on an ECG, what the normal ranges are, and what a widened or prolonged interval means.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/" aria-current="page">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../practice/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../learn/">Learn</a> / Intervals</p>
+
+  <h1>Intervals</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lesson 5 · 8 minutes</p>
+
+  <p>
+    Rate tells you how fast. Intervals tell you what is wrong. Almost every
+    diagnosis you will make from a rhythm strip comes from a duration, not a shape.
+  </p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img"
+        aria-label="Animated ECG strip with P, R and T labels for practising interval measurement."></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="true">Hide labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <span class="ctl-note">Measure onset to onset, not peak to peak</span>
+    </div>
+    <div class="readout" id="readout">Click two points to measure any interval on the strip.</div>
+  </div>
+
+  <h2>The three that matter</h2>
+
+  <table class="ref">
+    <thead>
+      <tr><th>Interval</th><th>Measure from → to</th><th>Normal</th><th>In squares</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>PR</strong></td>
+        <td>Start of the P wave → start of the QRS</td>
+        <td class="num">0.12–0.20 s</td>
+        <td class="num">3–5 small</td>
+      </tr>
+      <tr>
+        <td><strong>QRS</strong></td>
+        <td>Start of the Q → end of the S</td>
+        <td class="num">70–100 ms</td>
+        <td class="num">under 2.5 small</td>
+      </tr>
+      <tr>
+        <td><strong>QT</strong></td>
+        <td>Start of the QRS → end of the T</td>
+        <td class="num">rate-dependent</td>
+        <td class="num">roughly &lt; half the RR</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <p>
+      <strong>Measure onset to onset.</strong> The commonest measurement error is
+      measuring peak to peak, which under-reads the PR and over-reads the QRS. The
+      interval starts where the line first leaves the baseline, not at the top of
+      the wave.
+    </p>
+  </div>
+
+  <h2>PR interval: the AV node's delay</h2>
+  <p>
+    Normal is 0.12 to 0.20 s. A short PR means the impulse bypassed some of the AV
+    node's delay, which is what a pre-excitation syndrome looks like. A long PR means
+    conduction through the AV node is slow.
+  </p>
+  <p>
+    The useful part is not the number on one beat, it is whether it changes. A PR
+    that lengthens beat by beat until a beat is dropped is second-degree block,
+    Mobitz type I. A PR that is long but constant on every beat is first-degree
+    block, which is usually benign on its own.
+  </p>
+
+  <h2>QRS duration: which side of the heart</h2>
+  <p>
+    Under 0.12 s means the impulse is travelling down the normal fast conduction
+    system, so the ventricles depolarise almost simultaneously. That is a
+    <em>narrow-complex</em> rhythm, and it usually means the rhythm originates above
+    the ventricles.
+  </p>
+  <p>
+    0.12 s or more means the impulse is spreading cell to cell across the muscle
+    instead of down a fast fibre. That is a <em>wide-complex</em> rhythm: either it
+    started in the ventricles (ventricular tachycardia), or it started above them
+    but the normal conduction pathway is blocked (a bundle branch block, or a
+    supraventricular rhythm conducted aberrantly).
+  </p>
+  <p>
+    That distinction, narrow or wide, is the single most consequential judgement
+    on a rhythm strip, because a wide tachycardia is treated as ventricular until
+    proven otherwise.
+  </p>
+
+  <div class="callout warn">
+    <p>
+      <strong>There are three thresholds, not two.</strong> Normal QRS is 70–100 ms.
+      A QRS over 100 ms is already abnormal, an intraventricular conduction delay;
+      but bundle branch block is only diagnosed at <strong>120 ms or more</strong>.
+      Treating 100 ms as the block threshold is a common mistake, and treating 120 ms
+      as "normal upper limit" is the opposite one.
+    </p>
+  </div>
+
+  <h2>QT interval: the one people get wrong</h2>
+  <p>
+    QT is the whole of ventricular activity: contraction and recovery. It lengthens
+    as the rate slows and shortens as the rate rises, so a raw QT is meaningless
+    without the rate. That is why it is reported corrected: QTc.
+  </p>
+  <p>
+    A quick bedside check that needs no formula: at a normal rate, the QT should be
+    less than half the RR interval. If the T wave finishes before the halfway point
+    to the next R, the QT is probably fine.
+  </p>
+  <p>
+    A prolonged QT is a risk marker for torsades de pointes. It matters because it
+    can be caused by drugs: including several antiarrhythmics, some antibiotics and
+    some antipsychotics: and by low potassium, low magnesium and low calcium. If
+    you see a long QT in a patient on a QT-prolonging drug, that is a finding to act
+    on.
+  </p>
+
+  <h3>A note on correction formulae</h3>
+  <p>
+    Bazett's formula (QTc = QT ÷ √RR) is the one built into most monitors and it
+    over-corrects at fast rates and under-corrects at slow ones. Fridericia
+    (QT ÷ ∛RR) is more accurate outside normal rates. Monitors will not tell you
+    which they used. If the number matters to a decision, that is worth knowing.
+  </p>
+
+  <p class="small muted" style="margin-top:2rem">
+    All reference ranges on this page are from the LITFL ECG Library: PR from
+    "PR Interval", QRS thresholds from "QRS Interval", QT and QTc from "QT Interval",
+    P wave from "P wave". Full citations on the
+    <a href="../reference/">reference page</a>.
+  </p>
+
+  <div class="pager">
+    <a href="02-rate.html">← Rate</a>
+    <a href="../rhythms/nsr.html">Normal sinus rhythm →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../practice/">Practice</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js?v=5a55a8d1"></script>
+<script>
+(function () {
+  var strip = new Ecg.Strip(document.getElementById("strip"), "nsr", { seconds: 6, labels: true });
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var readout = document.getElementById("readout");
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+  if (reduced) {
+    strip.freezeAt(4200);
+    setPlay(false);
+  } else {
+    strip.play();
+    setPlay(true);
+  }
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.textContent = strip.opts.labels ? "Hide labels" : "Show labels";
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on ? "Click two points to measure an interval." : "Measurement off.";
+  });
+  strip.onCaliperChange = function (m) {
+    if (!m) {
+      readout.textContent = "Click a second point.";
+      return;
+    }
+    readout.textContent = m.ms + " ms  ·  " + m.smallSquares + " small squares  ·  " + m.bigSquares + " big squares";
+  };
+})();
+</script>
+<script src="../assets/js/learning-progress.js?v=2"></script>
+</body>
+</html>

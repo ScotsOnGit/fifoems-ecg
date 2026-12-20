@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ventricular Fibrillation: ECG</title>
+<meta name="description" content="Chaotic, irregular, no identifiable complexes.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../rhythms/">Rhythms</a> / Ventricular Fibrillation</p>
+
+  <h1>Ventricular Fibrillation</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lead II · no organised activity</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img" aria-label="Ventricular Fibrillation ECG strip at 25 mm/s"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="false">Show labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <button class="ctl" id="btn-reset-cal">Clear</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points on the strip to measure between them.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p><strong>Chaotic, irregular, no identifiable complexes.</strong></p>
+  <p>There is nothing to count. No P waves, no QRS complexes, no T waves: just disorganised undulation of varying amplitude.</p>
+  <p>The heart is quivering rather than pumping. This is a cardiac arrest rhythm.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this strip</th></tr></thead>
+    <tbody>
+      <tr><td>Rhythm</td><td>Chaotic</td><td class="num">No pattern at all</td></tr>
+      <tr><td>QRS complexes</td><td>None identifiable</td><td class="num">Nothing to measure</td></tr>
+      <tr><td>Rate</td><td>Not measurable</td><td class="num">Not recorded</td></tr>
+      <tr><td>Amplitude</td><td>Varies</td><td class="num">Coarse or fine</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The rule that names this rhythm:</strong> Chaotic electrical activity with no identifiable complexes. There is nothing to measure: the diagnosis is the absence of organised activity.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the strip above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Are there identifiable QRS complexes?</label><span class="answer">No</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Are there P waves?</label><span class="answer">No</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is there any regular pattern?</label><span class="answer">No</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is the patient responsive with a pulse?</label><span class="answer">Check: if no pulse, this is cardiac arrest</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Have you checked the leads?</label><span class="answer">Always: artefact can mimic VF</span></li>
+  </ul>
+
+  <h2>Try it yourself</h2>
+  <p>
+    Press <strong>Measure</strong> and click two points on the strip. On a regular
+    rhythm, click two adjacent R peaks to get the rate. On an irregular rhythm, do
+    several: they will not match, and that is the finding.
+  </p>
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Check the patient, then the leads</h3>
+      <p>VF on a monitor in a patient who is awake and talking is artefact. Confirm clinical state first. A loose lead or movement produces something that looks like VF but the patient tells you otherwise.</p>
+      <h3>Coarse versus fine</h3>
+      <p>Coarse VF has large amplitude and is more likely to respond to defibrillation. Fine VF has low amplitude and may be mistaken for asystole. Both are treated as VF if there is any doubt.</p>
+      <h3>Treatment</h3>
+      <p>Immediate defibrillation plus high-quality CPR. Every minute of delay reduces survival. Drugs come after rhythm and CPR, not before.</p>
+      <h3>Causes worth reversing</h3>
+      <p>The reversible causes: hypoxia, hypovolaemia, hypo/hyperkalaemia, hypothermia, acidosis, toxins, tamponade, tension pneumothorax, thrombosis, and pulmonary embolism. VF is often the end result of an ischaemic event.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <div class="pager">
+    <a href="../rhythms/">← All rhythms</a>
+    <a href="../reference/">Reference values →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js"></script>
+<script src="../assets/js/ecg-rhythm-generators.js"></script>
+<script src="../assets/js/ecg-reference.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script>
+(function () {
+  var RHYTHM_ID = "vf";
+  var strip = new Ecg.Strip(document.getElementById("strip"), RHYTHM_ID,
+    { seconds: 6, labels: false });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var resetBtn = document.getElementById("btn-reset-cal");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  // Rhythm strips can be chaotic; respect reduced-motion by freezing instead.
+  if (reduced) { strip.freezeAt(4200); setPlay(false); } else { strip.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on
+      ? "Click one point, then another. Drag either marker to fine-tune."
+      : "Measurement off.";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (strip._calipers) {
+      strip._calipers.a = null;
+      strip._calipers.b = null;
+      strip.draw();
+      readout.textContent = "Cleared. Click two points to measure again.";
+    }
+  });
+
+  strip.onCaliperChange = function (m) {
+    if (!m) { readout.textContent = "Click a second point to measure."; return; }
+    readout.textContent =
+      m.ms + " ms  ·  " + m.smallSquares + " small squares (" + m.bigSquares +
+      " big)  ·  rate " + m.rateFrom1500 + " bpm";
+  };
+
+  var QUESTIONS = [
+  {
+    "stem": "The monitor shows a chaotic waveform with no identifiable complexes. The patient is awake, talking, and has a normal radial pulse. What is the most likely explanation?",
+    "options": [
+      "Ventricular fibrillation",
+      "Artefact from a loose lead or movement",
+      "Fine VF",
+      "Asystole"
+    ],
+    "answer": 1,
+    "why": "VF cannot coexist with a conscious patient who has a pulse. Always look at the patient before treating the monitor :  this is artefact."
+  },
+  {
+    "stem": "What is the immediate treatment for VF?",
+    "options": [
+      "Adenosine",
+      "Atropine",
+      "Defibrillation with high-quality CPR",
+      "Fluid bolus"
+    ],
+    "answer": 2,
+    "why": "VF is a shockable arrest rhythm. Defibrillation is the definitive treatment, with CPR minimising the interruption in perfusion."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

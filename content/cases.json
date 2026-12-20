@@ -1,0 +1,1012 @@
+[
+  {
+    "id": "normal-rate",
+    "type": "twelve",
+    "spec": "normal",
+    "page": "../twelve/normal-twelve.html",
+    "diagnosis": "Normal sinus rhythm",
+    "matchGroups": [
+      [
+        "normal",
+        "sinus",
+        "rhythm"
+      ],
+      [
+        "nsr"
+      ],
+      [
+        "sinus",
+        "rhythm"
+      ]
+    ],
+    "scenario": "A routine ECG is taken from an adult who feels well. Start by estimating the ventricular rate from the six-second Lead II strip, then describe the rhythm.",
+    "findings": [
+      "The six-second Lead II strip gives an approximate rate near 70 beats per minute.",
+      "A P wave precedes each QRS, with a consistent PR interval.",
+      "The QRS complexes are narrow and have a consistent shape.",
+      "The overall interpretation is normal sinus rhythm."
+    ],
+    "rateTolerance": 15,
+    "title": "Regular rhythm and rate",
+    "topics": [
+      "rhythm",
+      "rate",
+      "intervals"
+    ],
+    "difficulty": "Foundation"
+  },
+  {
+    "id": "inferior-stemi",
+    "type": "twelve",
+    "spec": "inferiorStemi",
+    "page": "../twelve/inferior-stemi.html",
+    "diagnosis": "Inferior STEMI",
+    "matchGroups": [
+      [
+        "inferior",
+        "stemi"
+      ],
+      [
+        "inferior",
+        "mi"
+      ],
+      [
+        "inferior",
+        "myocardial",
+        "infarction"
+      ],
+      [
+        "inferior",
+        "occlusion",
+        "mi"
+      ],
+      [
+        "inferior",
+        "infarct"
+      ],
+      [
+        "inferior",
+        "infarction"
+      ],
+      [
+        "inferior",
+        "wall",
+        "mi"
+      ],
+      [
+        "inferior",
+        "wall",
+        "infarction"
+      ]
+    ],
+    "scenario": "A person with ongoing central chest discomfort has a twelve-lead ECG recorded. Identify the affected territory and the reciprocal changes.",
+    "findings": [
+      "ST elevation is present in leads II, III and aVF.",
+      "Reciprocal ST depression is present in aVL, the lead opposite the inferior wall.",
+      "The changes localise to the inferior territory.",
+      "The pattern is an inferior ST elevation myocardial infarction."
+    ],
+    "additionalLeads": {
+      "prompt": "With an inferior STEMI, which additional lead is most useful when checking for right ventricular involvement?",
+      "options": [
+        "V4R",
+        "V9",
+        "MCL1",
+        "aVL"
+      ],
+      "answer": 0,
+      "explanation": "Consider right-sided leads when assessing an inferior STEMI for right ventricular involvement. LITFL identifies V4R as the most useful single right-sided lead.",
+      "source": "LITFL: Right Ventricular Infarction",
+      "sourceUrl": "https://litfl.com/right-ventricular-infarction/",
+      "placementMode": "right",
+      "optionExplanations": [
+        "Right-sided chest view: V4R is the most useful single lead for assessing right ventricular involvement in an inferior STEMI.",
+        "V9 is a posterior lead. It helps investigate posterior-wall involvement, not the right ventricle.",
+        "MCL1 is a modified bipolar monitoring view at the V1 position. The question asks for a right-sided precordial view; V4R is the best single lead for that purpose.",
+        "aVL is a standard augmented limb lead, not a right-sided chest lead."
+      ],
+      "optionSources": {
+        "2": {
+          "title": "Johnson Francis, ECG Monitoring in ICU",
+          "url": "https://johnsonfrancis.org/professional/ecg-monitoring-in-intensive-coronary-care-unit-iccu/"
+        }
+      }
+    },
+    "rateTolerance": 15,
+    "title": "Regional changes in the limb leads",
+    "topics": [
+      "ischaemia",
+      "axis",
+      "repolarisation",
+      "rate"
+    ],
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "anterior-stemi",
+    "type": "twelve",
+    "spec": "anteriorStemi",
+    "page": "../twelve/anterior-stemi.html",
+    "diagnosis": "Anterior STEMI",
+    "matchGroups": [
+      [
+        "anterior",
+        "stemi"
+      ],
+      [
+        "anterior",
+        "mi"
+      ],
+      [
+        "anterior",
+        "myocardial",
+        "infarction"
+      ],
+      [
+        "anteroseptal",
+        "stemi"
+      ],
+      [
+        "anterior",
+        "infarct"
+      ],
+      [
+        "anterior",
+        "infarction"
+      ],
+      [
+        "anterior",
+        "wall",
+        "mi"
+      ],
+      [
+        "anterior",
+        "wall",
+        "infarction"
+      ]
+    ],
+    "scenario": "A person with acute chest pain has a twelve-lead ECG. Read the precordial leads and decide which territory is involved.",
+    "findings": [
+      "ST elevation is maximal in the anterior precordial leads, particularly V3 and V4.",
+      "The pattern is an anterior territory occlusion pattern.",
+      "The overall interpretation is anterior STEMI."
+    ],
+    "rateTolerance": 15,
+    "title": "Regional changes in the chest leads",
+    "topics": [
+      "ischaemia",
+      "repolarisation",
+      "rate"
+    ],
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "wellens",
+    "type": "twelve",
+    "spec": "wellens",
+    "page": "../twelve/wellens.html",
+    "diagnosis": "Wellens syndrome",
+    "matchGroups": [
+      [
+        "wellens"
+      ],
+      [
+        "wellens",
+        "syndrome"
+      ],
+      [
+        "wellens",
+        "pattern"
+      ]
+    ],
+    "scenario": "A person who had episodes of chest discomfort is now pain-free. The ECG still has an abnormal anterior T-wave pattern. Interpret it in the context of the history.",
+    "findings": [
+      "There are characteristic abnormal T waves in the anterior leads.",
+      "The pattern is seen during a pain-free interval after chest pain.",
+      "The interpretation is Wellens syndrome, a high-risk pattern associated with critical LAD disease."
+    ],
+    "rateTolerance": 15,
+    "title": "Anterior T-wave changes",
+    "topics": [
+      "ischaemia",
+      "repolarisation",
+      "rate"
+    ],
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "rbbb",
+    "type": "twelve",
+    "spec": "rbbb",
+    "page": "../twelve/rbbb.html",
+    "diagnosis": "Right bundle branch block",
+    "matchGroups": [
+      [
+        "right",
+        "bundle",
+        "branch",
+        "block"
+      ],
+      [
+        "rbbb"
+      ]
+    ],
+    "scenario": "A twelve-lead ECG is recorded during assessment of palpitations. Check the QRS width and the terminal morphology in V1 and the lateral leads.",
+    "findings": [
+      "The QRS is wide.",
+      "There is a terminal R-prime pattern in V1.",
+      "A broad terminal S wave is present in leads I and V6.",
+      "The pattern is right bundle branch block."
+    ],
+    "rateTolerance": 15,
+    "title": "A wide-complex pattern",
+    "topics": [
+      "conduction",
+      "intervals",
+      "repolarisation",
+      "rate"
+    ],
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "wpw",
+    "type": "twelve",
+    "spec": "wpw",
+    "page": "../twelve/wpw.html",
+    "diagnosis": "Wolff-Parkinson-White pattern",
+    "matchGroups": [
+      [
+        "wolff",
+        "parkinson",
+        "white"
+      ],
+      [
+        "wpw"
+      ],
+      [
+        "pre",
+        "excitation"
+      ]
+    ],
+    "scenario": "A younger adult reports episodes of a racing heartbeat. The ECG was recorded between episodes. Look for evidence of ventricular pre-excitation.",
+    "findings": [
+      "The PR interval is short.",
+      "The start of the QRS has a delta wave.",
+      "The QRS is widened by the early ventricular activation.",
+      "The ECG shows a Wolff-Parkinson-White pattern."
+    ],
+    "rateTolerance": 15,
+    "title": "A short interval and slurred QRS",
+    "topics": [
+      "conduction",
+      "intervals",
+      "rate"
+    ],
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "hyperkalaemia",
+    "type": "twelve",
+    "spec": "hyperkalaemia",
+    "page": "../twelve/hyperkalaemia.html",
+    "diagnosis": "Hyperkalaemia",
+    "matchGroups": [
+      [
+        "hyperkalaemia"
+      ],
+      [
+        "hyperkalemia"
+      ],
+      [
+        "hyper",
+        "k"
+      ],
+      [
+        "high",
+        "potassium"
+      ],
+      [
+        "elevated",
+        "potassium"
+      ],
+      [
+        "hyperk"
+      ],
+      [
+        "hyper",
+        "kalemia"
+      ]
+    ],
+    "scenario": "A person with kidney disease reports feeling weak. The ECG has tall, narrow-based T waves with changes to conduction. What electrolyte disturbance does the pattern suggest?",
+    "findings": [
+      "The T waves are tall, peaked and narrow-based.",
+      "The PR interval is prolonged and the QRS is beginning to widen.",
+      "The pattern suggests hyperkalaemia."
+    ],
+    "rateTolerance": 15,
+    "title": "Peaked T waves and conduction changes",
+    "topics": [
+      "electrolytes",
+      "conduction",
+      "repolarisation",
+      "rate"
+    ],
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "pericarditis",
+    "type": "twelve",
+    "spec": "pericarditis",
+    "page": "../twelve/pericarditis.html",
+    "diagnosis": "Acute pericarditis",
+    "matchGroups": [
+      [
+        "pericarditis"
+      ],
+      [
+        "acute",
+        "pericarditis"
+      ]
+    ],
+    "scenario": "A person reports sharp chest pain that changes with position. Examine whether the ST changes are widespread or confined to one coronary territory.",
+    "findings": [
+      "ST elevation is widespread rather than confined to a single territory.",
+      "The pattern includes PR-segment changes.",
+      "The ECG is consistent with acute pericarditis."
+    ],
+    "rateTolerance": 15,
+    "title": "Widespread ST changes",
+    "topics": [
+      "ischaemia",
+      "repolarisation",
+      "rate"
+    ],
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "posterior-mi",
+    "type": "twelve",
+    "spec": "posterior",
+    "page": "../twelve/posterior.html",
+    "diagnosis": "Posterior myocardial infarction",
+    "matchGroups": [
+      [
+        "posterior",
+        "myocardial",
+        "infarction"
+      ],
+      [
+        "posterior",
+        "mi"
+      ],
+      [
+        "posterior",
+        "stemi"
+      ],
+      [
+        "posterior",
+        "infarct"
+      ],
+      [
+        "posterior",
+        "infarction"
+      ],
+      [
+        "posterior",
+        "wall",
+        "mi"
+      ],
+      [
+        "posterior",
+        "wall",
+        "infarction"
+      ]
+    ],
+    "scenario": "A person with chest pain has ST depression and prominent R waves in V1 to V3. Consider whether these may be reciprocal views of an injury on the posterior wall.",
+    "findings": [
+      "There is horizontal ST depression in V1 to V3.",
+      "The anterior leads show relatively tall, broad R waves.",
+      "The pattern is consistent with posterior myocardial infarction."
+    ],
+    "additionalLeads": {
+      "prompt": "Which additional leads would you record to look directly at the posterior wall?",
+      "options": [
+        "Right-sided V4R to V6R",
+        "Posterior V7 to V9",
+        "MCL1 to MCL3",
+        "No additional leads"
+      ],
+      "answer": 1,
+      "explanation": "Posterior leads V7 to V9 provide additional views of the posterior wall. Consider them when ischaemic symptoms and the anterior reciprocal pattern raise suspicion of posterior MI.",
+      "source": "LITFL: Posterior Myocardial Infarction",
+      "sourceUrl": "https://litfl.com/posterior-myocardial-infarction-ecg-library/",
+      "placementMode": "posterior",
+      "optionExplanations": [
+        "Right-sided V4R to V6R look towards the right ventricle. The V1 to V3 reciprocal pattern raises concern for posterior-wall involvement, so record posterior leads.",
+        "V7 to V9 are placed on the posterior chest and directly assess the posterior wall.",
+        "MCL1 to MCL3 are modified chest monitoring views. They do not provide the posterior chest views asked for here.",
+        "The V1 to V3 pattern and symptoms raise suspicion of posterior infarction. V7 to V9 add direct posterior views."
+      ],
+      "optionSources": {
+        "2": {
+          "title": "Johnson Francis, ECG Monitoring in ICU",
+          "url": "https://johnsonfrancis.org/professional/ecg-monitoring-in-intensive-coronary-care-unit-iccu/"
+        }
+      }
+    },
+    "rateTolerance": 15,
+    "title": "Reciprocal changes in V1 to V3",
+    "topics": [
+      "ischaemia",
+      "repolarisation",
+      "rate"
+    ],
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "atrial-fibrillation",
+    "type": "rhythm",
+    "rhythm": "af",
+    "rate": 112,
+    "page": "../rhythms/af.html",
+    "diagnosis": "Atrial fibrillation",
+    "matchGroups": [
+      [
+        "atrial",
+        "fibrillation"
+      ],
+      [
+        "af"
+      ],
+      [
+        "atrial",
+        "fib"
+      ],
+      [
+        "a",
+        "fib"
+      ],
+      [
+        "afib"
+      ]
+    ],
+    "scenario": "A person presents with palpitations. The six-second Lead II strip has an irregularly irregular ventricular rhythm and no consistent P waves.",
+    "findings": [
+      "The R-R intervals are irregularly irregular.",
+      "There are no consistent, discrete P waves.",
+      "The rhythm is atrial fibrillation."
+    ],
+    "rateTolerance": 25,
+    "title": "An irregular rhythm",
+    "topics": [
+      "rhythm",
+      "rate"
+    ],
+    "difficulty": "Foundation"
+  },
+  {
+    "id": "wenckebach",
+    "type": "rhythm",
+    "rhythm": "wenckebach",
+    "rate": 50,
+    "page": "../rhythms/wenckebach.html",
+    "diagnosis": "Mobitz I (Wenckebach) second-degree AV block",
+    "matchGroups": [
+      [
+        "mobitz",
+        "i"
+      ],
+      [
+        "wenckebach"
+      ],
+      [
+        "second",
+        "degree",
+        "av",
+        "block",
+        "type",
+        "i"
+      ],
+      [
+        "second",
+        "degree",
+        "av",
+        "block",
+        "mobitz",
+        "i"
+      ]
+    ],
+    "scenario": "A person being monitored for dizziness has a slow rhythm with grouped beating. Follow the PR intervals before the non-conducted P wave.",
+    "findings": [
+      "The PR interval lengthens across conducted beats.",
+      "A P wave is eventually not followed by a QRS.",
+      "The PR interval resets after the dropped beat.",
+      "This is Mobitz I, also called Wenckebach."
+    ],
+    "rateTolerance": 20,
+    "title": "Grouped beating",
+    "topics": [
+      "rhythm",
+      "conduction",
+      "intervals",
+      "rate"
+    ],
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "mobitz-ii",
+    "type": "rhythm",
+    "rhythm": "mobitzII",
+    "rate": 61,
+    "page": "../rhythms/mobitzII.html",
+    "diagnosis": "Mobitz II second-degree AV block",
+    "matchGroups": [
+      [
+        "mobitz",
+        "ii"
+      ],
+      [
+        "second",
+        "degree",
+        "av",
+        "block",
+        "type",
+        "ii"
+      ],
+      [
+        "second",
+        "degree",
+        "heart",
+        "block",
+        "type",
+        "ii"
+      ],
+      [
+        "second",
+        "degree",
+        "av",
+        "block",
+        "mobitz",
+        "ii"
+      ]
+    ],
+    "scenario": "A person has had a brief faint. The rhythm strip shows intermittent non-conducted P waves. Compare the PR intervals on conducted beats.",
+    "findings": [
+      "Conducted beats have a constant PR interval.",
+      "Some P waves are not followed by a QRS.",
+      "There is no progressive PR lengthening before the dropped beat.",
+      "This is Mobitz II second-degree AV block."
+    ],
+    "rateTolerance": 20,
+    "title": "Intermittent non-conduction",
+    "topics": [
+      "rhythm",
+      "conduction",
+      "intervals",
+      "rate"
+    ],
+    "difficulty": "Intermediate"
+  },
+  {
+    "id": "complete-heart-block",
+    "type": "rhythm",
+    "rhythm": "thirdDegree",
+    "rate": 38,
+    "page": "../rhythms/thirdDegree.html",
+    "diagnosis": "Third-degree (complete) AV block",
+    "matchGroups": [
+      [
+        "third",
+        "degree",
+        "av",
+        "block"
+      ],
+      [
+        "third",
+        "degree",
+        "heart",
+        "block"
+      ],
+      [
+        "complete",
+        "av",
+        "block"
+      ],
+      [
+        "complete",
+        "heart",
+        "block"
+      ],
+      [
+        "av",
+        "dissociation"
+      ]
+    ],
+    "scenario": "A person presents with presyncope and a slow pulse. On the six-second strip, assess whether the P waves maintain a consistent relationship with the QRS complexes.",
+    "findings": [
+      "P waves and QRS complexes occur independently.",
+      "There is no fixed PR relationship.",
+      "The ventricular escape rhythm is slower than the atrial rhythm.",
+      "This is third-degree, or complete, AV block."
+    ],
+    "rateTolerance": 20,
+    "title": "Independent atrial and ventricular activity",
+    "topics": [
+      "rhythm",
+      "conduction",
+      "rate"
+    ],
+    "difficulty": "Advanced"
+  },
+  {
+    "id": "lateral-stemi",
+    "type": "twelve",
+    "spec": "lateralStemi",
+    "page": "../twelve/lateral-stemi.html",
+    "title": "Subtle lateral and reciprocal changes",
+    "topics": [
+      "ischaemia",
+      "repolarisation",
+      "axis",
+      "rate"
+    ],
+    "difficulty": "Advanced",
+    "diagnosis": "Lateral STEMI",
+    "matchGroups": [
+      [
+        "lateral",
+        "stemi"
+      ],
+      [
+        "lateral",
+        "mi"
+      ],
+      [
+        "lateral",
+        "myocardial",
+        "infarction"
+      ],
+      [
+        "high",
+        "lateral",
+        "stemi"
+      ],
+      [
+        "lateral",
+        "infarct"
+      ],
+      [
+        "lateral",
+        "infarction"
+      ],
+      [
+        "lateral",
+        "wall",
+        "mi"
+      ],
+      [
+        "lateral",
+        "wall",
+        "infarction"
+      ]
+    ],
+    "scenario": "A person with ongoing chest pressure has subtle ST changes in the high lateral leads and clearer reciprocal changes inferiorly. Describe the distribution and interpretation.",
+    "findings": [
+      "ST elevation is present in I, aVL, V5 and V6.",
+      "Reciprocal ST depression is present in III and aVF.",
+      "The pattern is a lateral territory ST elevation myocardial infarction."
+    ],
+    "rateTolerance": 15
+  },
+  {
+    "id": "lbbb",
+    "type": "twelve",
+    "spec": "lbbb",
+    "page": "../twelve/lbbb.html",
+    "title": "A broad QRS with lateral morphology",
+    "topics": [
+      "conduction",
+      "intervals",
+      "repolarisation",
+      "rate"
+    ],
+    "difficulty": "Intermediate",
+    "diagnosis": "Left bundle branch block",
+    "matchGroups": [
+      [
+        "left",
+        "bundle",
+        "branch",
+        "block"
+      ],
+      [
+        "lbbb"
+      ]
+    ],
+    "scenario": "A person with exertional breathlessness has a broad QRS. Compare the morphology in V1 with the lateral leads and describe the conduction pattern.",
+    "findings": [
+      "The QRS complexes are broad.",
+      "V1 has a dominant S wave.",
+      "The lateral leads have broad monophasic R waves, with absent lateral Q waves.",
+      "The pattern is left bundle branch block."
+    ],
+    "rateTolerance": 15
+  },
+  {
+    "id": "brugada",
+    "type": "twelve",
+    "spec": "brugada",
+    "page": "../twelve/brugada.html",
+    "title": "A right-precordial ST pattern",
+    "topics": [
+      "conduction",
+      "repolarisation",
+      "rate"
+    ],
+    "difficulty": "Advanced",
+    "diagnosis": "Brugada pattern",
+    "matchGroups": [
+      [
+        "brugada"
+      ],
+      [
+        "brugada",
+        "pattern"
+      ],
+      [
+        "type",
+        "i",
+        "brugada"
+      ]
+    ],
+    "scenario": "A young adult with a recent fever has had a brief loss of consciousness. The ECG shows a coved right-precordial ST pattern and inverted T waves. Describe the ECG finding and its clinical context.",
+    "findings": [
+      "Coved ST elevation with T-wave inversion is present in V1 to V3.",
+      "The QRS is not truly widened and there is no typical right bundle branch block pattern.",
+      "The ECG shows a type 1 Brugada pattern; interpret it with the clinical history."
+    ],
+    "rateTolerance": 15
+  },
+  {
+    "id": "hypokalaemia",
+    "type": "twelve",
+    "spec": "hypokalaemia",
+    "page": "../twelve/hypokalaemia.html",
+    "title": "Flat T waves and a post-T deflection",
+    "topics": [
+      "electrolytes",
+      "repolarisation",
+      "intervals",
+      "rate"
+    ],
+    "difficulty": "Intermediate",
+    "diagnosis": "Hypokalaemia pattern",
+    "matchGroups": [
+      [
+        "hypokalaemia"
+      ],
+      [
+        "hypokalemia"
+      ],
+      [
+        "low",
+        "potassium"
+      ],
+      [
+        "hypok"
+      ],
+      [
+        "hypo",
+        "k"
+      ],
+      [
+        "hypo",
+        "kalemia"
+      ]
+    ],
+    "scenario": "A person with several days of vomiting reports weakness. The ECG has flattened T waves and a small deflection after the T wave in the chest leads. Interpret the pattern.",
+    "findings": [
+      "The T waves are flattened or inverted.",
+      "Prominent U waves are visible in V2 to V3.",
+      "The apparent QT prolongation may reflect T–U fusion.",
+      "The pattern is consistent with hypokalaemia."
+    ],
+    "rateTolerance": 15
+  },
+  {
+    "id": "tca-overdose",
+    "type": "twelve",
+    "spec": "tca",
+    "page": "../twelve/tca.html",
+    "title": "A wide QRS after an overdose",
+    "topics": [
+      "drugs-toxicology",
+      "conduction",
+      "intervals",
+      "rate"
+    ],
+    "difficulty": "Advanced",
+    "diagnosis": "Tricyclic overdose with sodium channel blockade",
+    "matchGroups": [
+      [
+        "tricyclic",
+        "overdose"
+      ],
+      [
+        "tca",
+        "overdose"
+      ],
+      [
+        "sodium",
+        "channel",
+        "blockade"
+      ],
+      [
+        "sodium",
+        "channel",
+        "blocker"
+      ]
+    ],
+    "scenario": "A person is brought in after a suspected medication overdose. The ECG shows sinus tachycardia, a wide QRS and a prominent terminal R wave in aVR. State the likely ECG pattern.",
+    "findings": [
+      "The QRS is widened.",
+      "There is a prominent terminal R wave in aVR.",
+      "Sinus tachycardia is present.",
+      "The pattern is consistent with sodium channel blockade, including tricyclic toxicity."
+    ],
+    "rateTolerance": 20
+  },
+  {
+    "id": "de-winter",
+    "type": "twelve",
+    "spec": "deWinter",
+    "page": "../twelve/de-winter.html",
+    "title": "Upsloping ST depression with tall T waves",
+    "topics": [
+      "ischaemia",
+      "repolarisation",
+      "rate"
+    ],
+    "difficulty": "Advanced",
+    "diagnosis": "De Winter pattern",
+    "matchGroups": [
+      [
+        "de",
+        "winter"
+      ],
+      [
+        "de",
+        "winter",
+        "pattern"
+      ],
+      [
+        "anterior",
+        "occlusion",
+        "mi"
+      ]
+    ],
+    "scenario": "A person with ongoing chest discomfort has upsloping ST depression and tall symmetrical T waves across the precordial leads, without obvious precordial ST elevation. Interpret the pattern.",
+    "findings": [
+      "Upsloping ST depression is present at the J point in the precordial leads.",
+      "Tall symmetrical T waves are present in the precordial leads.",
+      "There is no precordial ST elevation, with reciprocal elevation in aVR.",
+      "The pattern is de Winter, an anterior occlusion pattern."
+    ],
+    "rateTolerance": 15
+  },
+  {
+    "id": "rv-infarct",
+    "type": "twelve",
+    "spec": "rvInfarct",
+    "page": "../twelve/rv-infarct.html",
+    "title": "Inferior changes with right-sided involvement",
+    "topics": [
+      "ischaemia",
+      "repolarisation",
+      "axis",
+      "rate"
+    ],
+    "difficulty": "Advanced",
+    "diagnosis": "Right ventricular infarction",
+    "matchGroups": [
+      [
+        "right",
+        "ventricular",
+        "infarction"
+      ],
+      [
+        "rv",
+        "infarct"
+      ],
+      [
+        "rv",
+        "infarction"
+      ],
+      [
+        "right",
+        "ventricular",
+        "mi"
+      ],
+      [
+        "rv",
+        "mi"
+      ],
+      [
+        "right",
+        "ventricular",
+        "infarct"
+      ]
+    ],
+    "scenario": "A person with chest pain has inferior ST elevation. The elevation is greater in III than II, and V1 is more elevated than V2. Consider the additional territory involved.",
+    "findings": [
+      "Inferior ST elevation is present.",
+      "ST elevation in III is greater than in II.",
+      "V1 has greater ST elevation than V2.",
+      "The pattern suggests right ventricular involvement with an inferior infarction."
+    ],
+    "additionalLeads": {
+      "prompt": "Which additional lead is most useful to assess possible right ventricular involvement?",
+      "options": [
+        "Posterior V7 to V9",
+        "Right-sided V4R",
+        "MCL1",
+        "aVL"
+      ],
+      "answer": 1,
+      "explanation": "Consider right-sided leads when assessing an inferior STEMI for right ventricular involvement. LITFL identifies V4R as the most useful single right-sided lead.",
+      "source": "LITFL: Right Ventricular Infarction",
+      "sourceUrl": "https://litfl.com/right-ventricular-infarction/",
+      "placementMode": "right",
+      "optionExplanations": [
+        "V7 to V9 are posterior leads. They help assess posterior-wall involvement, not right ventricular involvement.",
+        "V4R is the most useful single right-sided lead for assessing right ventricular involvement in an inferior STEMI.",
+        "MCL1 is a modified bipolar monitoring view, not the requested right-sided precordial lead.",
+        "aVL is a standard augmented limb lead, not a right-sided chest lead."
+      ],
+      "optionSources": {
+        "2": {
+          "title": "Johnson Francis, ECG Monitoring in ICU",
+          "url": "https://johnsonfrancis.org/professional/ecg-monitoring-in-intensive-coronary-care-unit-iccu/"
+        }
+      }
+    },
+    "rateTolerance": 15
+  },
+  {
+    "id": "digoxin-effect",
+    "type": "twelve",
+    "spec": "digoxin",
+    "page": "../twelve/digoxin.html",
+    "title": "Scooped ST segments in a person taking digoxin",
+    "topics": [
+      "drugs-toxicology",
+      "repolarisation",
+      "intervals",
+      "rate"
+    ],
+    "difficulty": "Intermediate",
+    "diagnosis": "Digoxin effect",
+    "matchGroups": [
+      [
+        "digoxin",
+        "effect"
+      ],
+      [
+        "digitalis",
+        "effect"
+      ],
+      [
+        "therapeutic",
+        "digoxin",
+        "effect"
+      ]
+    ],
+    "scenario": "A person taking digoxin has scooped, downsloping ST depression and a shortened QT. There is no documented arrhythmia on this tracing. Describe the ECG effect and what it does not establish.",
+    "findings": [
+      "Scooped, downsloping ST depression is present.",
+      "The QT interval is shortened.",
+      "These changes are a digoxin effect and do not by themselves establish digoxin toxicity."
+    ],
+    "rateTolerance": 15
+  }
+]

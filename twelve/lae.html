@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Left atrial enlargement: ECG</title>
+<meta name="description" content="Broad bifid P (P mitrale) · biphasic P in V1 with terminal negativity">
+<link rel="stylesheet" href="../assets/css/site.css?v=320ba657">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/" aria-current="page">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../twelve/">12-lead</a> / Left atrial enlargement</p>
+
+  <h1>Left atrial enlargement</h1>
+  <p class="muted" style="margin-top:-0.5rem">Broad bifid P (P mitrale) · biphasic P in V1 with terminal negativity</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder twelve">
+      <canvas id="lead" role="img" aria-label="Twelve-lead ECG showing Left atrial enlargement"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-focus" aria-pressed="false">Zoom II</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV · 3×4 layout</span>
+    </div>
+    <div class="readout" id="readout">All twelve leads, scrolling continuously.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p>A pressure- or volume-loaded left atrium takes longer to depolarise, so the P wave <strong>broadens and becomes bifid</strong>: the classic P mitrale. Total duration exceeds 110 ms with more than 40 ms between the two peaks.</p>
+  <p>In V1 the same enlargement shows as a <strong>biphasic P with a deep terminal negative portion</strong>: the right atrium gives the initial positive deflection, the enlarged left atrium the late negative one.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this ECG</th></tr></thead>
+    <tbody>
+      <tr><td>P in lead II</td><td>Bifid, >40 ms between peaks</td><td class="num">Two distinct peaks</td></tr>
+      <tr><td>P duration</td><td>Over 110 ms</td><td class="num">193 ms</td></tr>
+      <tr><td>P in V1</td><td>Biphasic, terminal negative >1 mm and >40 ms</td><td class="num">−1.3 mm</td></tr>
+      <tr><td>P height in II</td><td>Not tall: that would be right atrial</td><td class="num">Under 2.5 mm</td></tr>
+      <tr><td>Meaning</td><td>Left atrial pressure or volume load</td><td class="num">Precursor to AF</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>Do not confuse the two enlargements.</strong> Right atrial enlargement makes the P TALL and peaked in II (P pulmonale). Left atrial enlargement makes it WIDE and notched (P mitrale). Biatrial enlargement, which is uncommon, does both.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the ECG above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is the P wave in II broad (>110 ms)?</label><span class="answer">193 ms</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Are there two peaks more than 40 ms apart?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is the P in V1 biphasic with a deep terminal negative?</label><span class="answer">−1.3 mm</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is the P under 2.5 mm tall in II?</label><span class="answer">Yes, otherwise consider right atrial too</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Is the patient in sinus rhythm?</label><span class="answer">If AF, the P waves are gone and this cannot be assessed</span></li>
+    <li><input type="checkbox" id="c6"><label for="c6">Is there an associated cause?</label><span class="answer">Mitral stenosis classically; hypertension and LVH commonly</span></li>
+  </ul>
+
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why it matters</h3>
+      <p>Left atrial enlargement is often the precursor to atrial fibrillation, and atrial fibrillation is a stroke risk. Finding LAE in sinus rhythm is a reason to look harder at the patient's history and risk factors.</p>
+      <h3>Classic associations</h3>
+      <p>In isolation, mitral stenosis. Combined with LVH, it suggests systemic hypertension, aortic stenosis, mitral incompetence or hypertrophic cardiomyopathy.</p>
+      <h3>The limitation</h3>
+      <p>The ECG is a blunt instrument for atrial size. An echo measures it properly: the ECG is a clue to request one, not a substitute.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <p class="small muted">
+    Reference: <a href="https://litfl.com/left-atrial-enlargement-ecg-library/" rel="noopener">LITFL: Left Atrial Enlargement</a>.
+  </p>
+
+  <div class="pager">
+    <a href="../twelve/">← All 12-lead patterns</a>
+    <a href="../learn/axis.html">ECG axis explained →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-12lead.js?v=7bb9bc61"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=41065b1b"></script>
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var SPEC = "lae";
+  var FOCUS = "II";
+  var lead = new Ecg12.Lead(document.getElementById("lead"), Ecg12Specs.get(SPEC),
+    { paused: true });
+  /* Exposed deliberately: lets the page be inspected and driven from the console, and
+     lets the build's regression tests assert the rendered lead layout. */
+  window.ecgLead = lead;
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var focusBtn = document.getElementById("btn-focus");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "\u275A\u275A Pause" : "\u25B6 Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  /* A twelve-lead is dense; animating it by default is distracting and, for
+     reduced-motion users, unhelpful. Start paused unless motion is fine. */
+  if (reduced) { lead.pause(); setPlay(false); }
+  else { lead.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () {
+    if (lead.playing) { lead.pause(); setPlay(false); }
+    else { lead.play(); setPlay(true); }
+  });
+
+  var zoomed = false;
+  focusBtn.addEventListener("click", function () {
+    zoomed = !zoomed;
+    focusBtn.setAttribute("aria-pressed", String(zoomed));
+    if (zoomed) {
+      lead.leads = [FOCUS];
+      lead.cols = 1;
+      lead.rows = 1;
+      focusBtn.textContent = "Show all 12";
+      readout.textContent = "Single lead " + FOCUS + ": the diagnostic lead for this pattern.";
+    } else {
+      lead.leads = Ecg12.PRINT_ORDER.slice();
+      lead.cols = 4;
+      lead.rows = 3;
+      focusBtn.textContent = "Zoom " + FOCUS;
+      readout.textContent = "All twelve leads, scrolling continuously.";
+    }
+    /* _resize() derives cellW and pxPerMm from cols/rows, so it must run after the
+       layout change or the single-lead view stays a quarter-width cell. */
+    lead._resize();
+    lead.draw();
+  });
+
+  var QUESTIONS = [
+  {
+    "stem": "A broad, notched P wave in lead II measuring 140 ms, with a biphasic P in V1 whose terminal portion is 1.5 mm deep. What is this?",
+    "options": [
+      "Right atrial enlargement",
+      "Left atrial enlargement",
+      "Hyperkalaemia",
+      "Normal variant"
+    ],
+    "answer": 1,
+    "why": "A broad bifid P in II with a deep terminal negative deflection in V1 is left atrial enlargement. Right atrial enlargement makes the P tall and peaked rather than broad and notched."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

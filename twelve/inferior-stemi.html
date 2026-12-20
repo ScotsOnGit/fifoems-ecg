@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inferior STEMI: ECG</title>
+<meta name="description" content="ST elevation II, III, aVF · reciprocal in I and aVL">
+<link rel="stylesheet" href="../assets/css/site.css?v=320ba657">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/" aria-current="page">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../twelve/">12-lead</a> / Inferior STEMI</p>
+
+  <h1>Inferior STEMI</h1>
+  <p class="muted" style="margin-top:-0.5rem">ST elevation II, III, aVF · reciprocal in I and aVL</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder twelve">
+      <canvas id="lead" role="img" aria-label="Twelve-lead ECG showing Inferior STEMI"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-focus" aria-pressed="false">Zoom II</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV · 3×4 layout</span>
+    </div>
+    <div class="readout" id="readout">All twelve leads, scrolling continuously.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p>ST elevation in the <strong>inferior leads</strong>, II, III and aVF, with <strong>reciprocal depression in I and aVL</strong>.</p>
+  <p>The reciprocal change is not a separate lesion. It is the same injury seen from the opposite side of the heart, which is why you only have to recognise it once to trust the elevation.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this ECG</th></tr></thead>
+    <tbody>
+      <tr><td>ST elevation</td><td>II, III, aVF</td><td class="num">all +0.24 mV</td></tr>
+      <tr><td>Reciprocal depression</td><td>I and aVL</td><td class="num">aVL −0.12 mV</td></tr>
+      <tr><td>Precordial leads</td><td>Usually not elevated (may be depressed)</td><td class="num">Flat</td></tr>
+      <tr><td>Territory</td><td>Inferior wall</td><td class="num">RCA or circumflex</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>Why aVL matters:</strong> aVL depression is often the earliest and most sensitive sign of an inferior infarct: it can appear before the elevation is obvious in III.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the ECG above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is there ST elevation in II, III and aVF?</label><span class="answer">Yes, 0.24 mV in all</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is there any depression in I or aVL?</label><span class="answer">Yes, aVL −0.12 mV</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Are the precordials spared?</label><span class="answer">Yes, flat</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is the right ventricle involved? (V1, V4R)</label><span class="answer">Search for it if infero-posterior or RVI suspected</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Does the rhythm show a block?</label><span class="answer">Check PR: AV block is common in inferior MI</span></li>
+  </ul>
+
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why inferior MI causes AV block</h3>
+      <p>The right coronary artery usually supplies both the inferior wall and the AV node. Occlusion can produce first-degree, Wenckebach or complete heart block: which is why inferior MI is the commonest cause of heart block you will meet in the field.</p>
+      <h3>Right ventricular involvement</h3>
+      <p>Around a third of inferior infarcts involve the right ventricle. It matters because RV infarcts are preload-dependent: nitrates can drop the pressure catastrophically. Suspect it with V1 elevation, or confirm with V4R.</p>
+      <h3>Reciprocal change is your evidence</h3>
+      <p>An ST elevation in II can be pericarditis, early repolarisation or an aneurysm. Focal reciprocal depression in aVL makes it ischaemia. It is the cheapest specificity you will ever get.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <p class="small muted">
+    Reference: <a href="https://litfl.com/inferior-stemi-ecg-library/" rel="noopener">LITFL: Inferior STEMI</a>.
+  </p>
+
+  <div class="pager">
+    <a href="../twelve/">← All 12-lead patterns</a>
+    <a href="../learn/axis.html">ECG axis explained →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-12lead.js?v=7bb9bc61"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=41065b1b"></script>
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var SPEC = "inferiorStemi";
+  var FOCUS = "II";
+  var lead = new Ecg12.Lead(document.getElementById("lead"), Ecg12Specs.get(SPEC),
+    { paused: true });
+  /* Exposed deliberately: lets the page be inspected and driven from the console, and
+     lets the build's regression tests assert the rendered lead layout. */
+  window.ecgLead = lead;
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var focusBtn = document.getElementById("btn-focus");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "\u275A\u275A Pause" : "\u25B6 Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  /* A twelve-lead is dense; animating it by default is distracting and, for
+     reduced-motion users, unhelpful. Start paused unless motion is fine. */
+  if (reduced) { lead.pause(); setPlay(false); }
+  else { lead.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () {
+    if (lead.playing) { lead.pause(); setPlay(false); }
+    else { lead.play(); setPlay(true); }
+  });
+
+  var zoomed = false;
+  focusBtn.addEventListener("click", function () {
+    zoomed = !zoomed;
+    focusBtn.setAttribute("aria-pressed", String(zoomed));
+    if (zoomed) {
+      lead.leads = [FOCUS];
+      lead.cols = 1;
+      lead.rows = 1;
+      focusBtn.textContent = "Show all 12";
+      readout.textContent = "Single lead " + FOCUS + ": the diagnostic lead for this pattern.";
+    } else {
+      lead.leads = Ecg12.PRINT_ORDER.slice();
+      lead.cols = 4;
+      lead.rows = 3;
+      focusBtn.textContent = "Zoom " + FOCUS;
+      readout.textContent = "All twelve leads, scrolling continuously.";
+    }
+    /* _resize() derives cellW and pxPerMm from cols/rows, so it must run after the
+       layout change or the single-lead view stays a quarter-width cell. */
+    lead._resize();
+    lead.draw();
+  });
+
+  var QUESTIONS = [
+  {
+    "stem": "ST elevation in II, III and aVF with depression in aVL. What is the territory?",
+    "options": [
+      "Anterior",
+      "Inferior",
+      "Lateral",
+      "Posterior"
+    ],
+    "answer": 1,
+    "why": "II, III and aVF look at the inferior wall. aVL depression is the reciprocal change you expect from the opposite side."
+  },
+  {
+    "stem": "A patient with an inferior STEMI becomes bradycardic at 38 bpm with a wide rhythm. What should you suspect?",
+    "options": [
+      "Sinus arrest from vagal tone only",
+      "Complete heart block from AV nodal ischaemia",
+      "Ventricular escape from hyperkalaemia",
+      "Drug effect"
+    ],
+    "answer": 1,
+    "why": "The RCA supplies the AV node. Inferior infarction commonly produces AV block, which may be complete."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

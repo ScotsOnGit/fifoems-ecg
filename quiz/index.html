@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice: ecg.fifoems.app</title>
+<meta name="description" content="Practise ECG measurement: measure the rate and intervals on generated strips and check your answer against the true values.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../practice/" aria-current="page">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / Practice / Measurement drill</p>
+  <h1>Measure, then check</h1>
+  <p>
+    This strip is drawn from a known set of numbers. Measure it yourself, then
+    reveal the true values and see how close you were. Your answer is compared
+    against what the strip was actually built from: not a textbook range.
+  </p>
+
+  <div class="callout">
+    <p class="small" style="margin:0">
+      <strong>Looking for the diagnosis drill?</strong> This page teaches you to
+      <em>measure</em>. To practise <em>reading</em> unlabelled strips, go to
+      <a href="../practice/unknowns.html">Unknowns</a>: forty strips with the answer
+      hidden until you commit.
+    </p>
+  </div>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img"
+        aria-label="ECG strip for measurement practice at 25 mm/s and 10 mm/mV. Use the measure controls to inspect intervals and the text readout for measured values." aria-describedby="quiz-ecg-description"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="true">Measure</button>
+      <button class="ctl" id="btn-clear">Clear</button>
+      <button class="ctl" id="btn-reveal">Reveal true values</button>
+      <span class="ctl-note" id="task">Task: measure one RR interval</span>
+    </div>
+    <div class="readout" id="readout">Click two R peaks.</div>
+  </div>
+
+  <details class="deepen" id="quiz-ecg-description">
+    <summary>Text description of the measurement strip</summary>
+    <p>This is a calibrated ECG strip drawn from known measurements. Use the measure control, click two points, and read the interval and derived value in the text readout. Reveal the true values to compare your measurement.</p>
+  </details>
+
+  <div class="panel" id="verdict" style="display:none">
+    <h2 style="margin-top:0">Result</h2>
+    <p id="verdict-text"></p>
+    <table class="ref" id="verdict-table"></table>
+  </div>
+
+  <h2>What to practise</h2>
+  <table class="ref">
+    <thead><tr><th>Task</th><th>Click</th><th>Checks</th></tr></thead>
+    <tbody>
+      <tr><td>Rate</td><td>Two adjacent R peaks</td><td>RR interval and derived bpm</td></tr>
+      <tr><td>PR interval</td><td>Start of P → start of QRS</td><td>0.12–0.20 s</td></tr>
+      <tr><td>QRS duration</td><td>Start of Q → end of S</td><td>under 0.12 s</td></tr>
+    </tbody>
+  </table>
+
+  <p class="small muted">
+    Onset to onset, not peak to peak. If your PR reads short or your QRS reads wide,
+    you are probably measuring the peaks.
+  </p>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../practice/">Practice</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js?v=5a55a8d1"></script>
+<script>
+(function () {
+  var rh = Ecg.RHYTHMS.nsr;
+  var strip = new Ecg.Strip(document.getElementById("strip"), "nsr", { seconds: 6 });
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var calBtn = document.getElementById("btn-calipers");
+  var clearBtn = document.getElementById("btn-clear");
+  var revealBtn = document.getElementById("btn-reveal");
+  var readout = document.getElementById("readout");
+  var verdict = document.getElementById("verdict");
+  var verdictText = document.getElementById("verdict-text");
+  var verdictTable = document.getElementById("verdict-table");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  if (reduced) {
+    strip.freezeAt(4200);
+    setPlay(false);
+  } else {
+    strip.play();
+    setPlay(true);
+  }
+
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+
+  strip.enableCalipers(true);
+  strip.onCaliperChange = function (m) {
+    if (!m) {
+      readout.textContent = "Click a second point.";
+      return;
+    }
+    readout.textContent = m.ms + " ms  ·  " + m.smallSquares + " small squares";
+  };
+
+  clearBtn.addEventListener("click", function () {
+    strip._calipers.a = null;
+    strip._calipers.b = null;
+    strip.draw();
+    verdict.style.display = "none";
+    readout.textContent = "Cleared. Click two points.";
+  });
+
+  revealBtn.addEventListener("click", function () {
+    var truthRr = 60000 / rh.rate;
+    var truthPr = rh.pr;
+    var truthQrs = rh.qrs;
+    var m = strip.measure();
+
+    var rows = [
+      ["RR interval", truthRr + " ms", truthRr / 40 + " small squares"],
+      ["Rate", rh.rate + " bpm", "300 ÷ " + (truthRr / 200)],
+      ["PR interval", truthPr + " ms", truthPr / 40 + " small squares"],
+      ["QRS duration", truthQrs + " ms", truthQrs / 40 + " small squares"],
+      ["R amplitude", "1.15 mV", "11.5 mm"]
+    ];
+
+    verdictTable.textContent = "";
+    var head = document.createElement("tr");
+    ["Measure", "True value", "In squares"].forEach(function (h) {
+      var th = document.createElement("th");
+      th.textContent = h;
+      head.appendChild(th);
+    });
+    verdictTable.appendChild(head);
+
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      r.forEach(function (c, i) {
+        var td = document.createElement("td");
+        td.textContent = c;
+        if (i === 1) td.className = "num";
+        tr.appendChild(td);
+      });
+      verdictTable.appendChild(tr);
+    });
+
+    if (m) {
+      var diff = Math.abs(m.ms - truthRr);
+      var verdictTxt;
+      if (diff <= 20) {
+        verdictTxt = "You measured " + m.ms + " ms against a true " + truthRr +
+          " ms: within 20 ms. That is as close as pixel clicking allows. Correct.";
+      } else if (m.ms < truthPr + 10 && m.ms > truthPr - 10) {
+        verdictTxt = "You measured " + m.ms + " ms. That looks like the PR interval, not the RR. " +
+          "For rate, click two adjacent R peaks.";
+      } else {
+        verdictTxt = "You measured " + m.ms + " ms against a true RR of " + truthRr +
+          " ms: off by " + Math.round(diff) + " ms. Check you clicked onset-to-onset, or two adjacent R peaks.";
+      }
+      verdictText.textContent = verdictTxt;
+    } else {
+      verdictText.textContent = "True values below. Measure the strip yourself and compare.";
+    }
+    verdict.style.display = "block";
+  });
+})();
+</script>
+</body>
+</html>

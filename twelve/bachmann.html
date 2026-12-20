@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bachmann bundle block (interatrial block): ECG</title>
+<meta name="description" content="P ≥120 ms with a biphasic P in the inferior leads · Bayes syndrome substrate">
+<link rel="stylesheet" href="../assets/css/site.css?v=320ba657">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/">Rhythms</a>
+      <a href="../twelve/" aria-current="page">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../twelve/">12-lead</a> / Bachmann bundle block (interatrial block)</p>
+
+  <h1>Bachmann bundle block (interatrial block)</h1>
+  <p class="muted" style="margin-top:-0.5rem">P ≥120 ms with a biphasic P in the inferior leads · Bayes syndrome substrate</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder twelve">
+      <canvas id="lead" role="img" aria-label="Twelve-lead ECG showing Bachmann bundle block (interatrial block)"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-focus" aria-pressed="false">Zoom II</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV · 3×4 layout</span>
+    </div>
+    <div class="readout" id="readout">All twelve leads, scrolling continuously.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p><strong>Bachmann's bundle</strong> is the muscular bridge carrying activation from the right atrium to the left. When it blocks, the left atrium is depolarised late and from below, so in the inferior leads the P wave splits into an <strong>initial positive and a terminal negative deflection</strong>, with a total duration of 120 ms or more.</p>
+  <p>This is <strong>advanced interatrial block</strong>. The clinical concern is not the P wave itself: it is that a delayed, disorganised left atrium predicts atrial fibrillation and cardioembolic stroke.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this ECG</th></tr></thead>
+    <tbody>
+      <tr><td>P duration</td><td>≥ 120 ms</td><td class="num">184 ms</td></tr>
+      <tr><td>P in II</td><td>Biphasic, positive then negative</td><td class="num">+1.2 / −1.6 mm</td></tr>
+      <tr><td>P in III and aVF</td><td>Also biphasic</td><td class="num">+1.0/−1.4, +1.1/−1.5 mm</td></tr>
+      <tr><td>Terminal negative</td><td>Often the larger deflection</td><td class="num">1.6 vs 1.2 mm</td></tr>
+      <tr><td>QRS</td><td>Narrow: this is an atrial finding</td><td class="num">92 ms</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>Look at the P before you look at anything else.</strong> A wide, biphasic P in the inferior leads is easy to skim past because the QRS and T are unremarkable. It is a marker of atrial cardiopathy, and it matters when the patient has had a stroke or paroxysmal palpitations.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the ECG above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Is the P wider than 120 ms (3 small squares)?</label><span class="answer">Yes, measure it</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is the terminal portion negative in II, III and aVF?</label><span class="answer">Yes, the (+/−) pattern</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is the negative part larger than the positive?</label><span class="answer">Usually: that is 'advanced'</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is the QRS narrow?</label><span class="answer">Yes, otherwise this is a bundle branch block instead</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Is lead I biphasic too?</label><span class="answer">No, it is an inferior-lead finding</span></li>
+  </ul>
+
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why it is called a bundle 'block'</h3>
+      <p>Bachmann's bundle is not a nerve bundle. It is a band of atrial muscle. When conduction across it fails, the two atria activate one after the other instead of together, and the P wave shows the two events separately.</p>
+      <h3>Bayes syndrome</h3>
+      <p>The combination of advanced interatrial block, atrial arrhythmia and cardioembolic risk is called Bayes syndrome. The P wave is the visible marker; the risk is the point.</p>
+      <h3>Sourcing</h3>
+      <p>LITFL's P-wave page gives the biphasic P concept and the 120 ms duration rule. LITFL has no interatrial-block page, so the biphasic (+/−) inferior-lead criterion comes from the primary interatrial-block literature (Bayes de Luna et al).</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <p class="small muted">
+    Reference: <a href="https://litfl.com/p-wave-ecg-library/" rel="noopener">LITFL: P wave (biphasic P, duration, atrial activation)</a> and <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5460060/" rel="noopener">Bayes de Luna et al: interatrial block criteria (primary literature)</a>.
+  </p>
+
+  <div class="pager">
+    <a href="../twelve/">← All 12-lead patterns</a>
+    <a href="../learn/axis.html">ECG axis explained →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-12lead.js?v=7bb9bc61"></script>
+<script src="../assets/js/ecg-12lead-specs.js?v=41065b1b"></script>
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var SPEC = "bachmann";
+  var FOCUS = "II";
+  var lead = new Ecg12.Lead(document.getElementById("lead"), Ecg12Specs.get(SPEC),
+    { paused: true });
+  /* Exposed deliberately: lets the page be inspected and driven from the console, and
+     lets the build's regression tests assert the rendered lead layout. */
+  window.ecgLead = lead;
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var focusBtn = document.getElementById("btn-focus");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "\u275A\u275A Pause" : "\u25B6 Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  /* A twelve-lead is dense; animating it by default is distracting and, for
+     reduced-motion users, unhelpful. Start paused unless motion is fine. */
+  if (reduced) { lead.pause(); setPlay(false); }
+  else { lead.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () {
+    if (lead.playing) { lead.pause(); setPlay(false); }
+    else { lead.play(); setPlay(true); }
+  });
+
+  var zoomed = false;
+  focusBtn.addEventListener("click", function () {
+    zoomed = !zoomed;
+    focusBtn.setAttribute("aria-pressed", String(zoomed));
+    if (zoomed) {
+      lead.leads = [FOCUS];
+      lead.cols = 1;
+      lead.rows = 1;
+      focusBtn.textContent = "Show all 12";
+      readout.textContent = "Single lead " + FOCUS + ": the diagnostic lead for this pattern.";
+    } else {
+      lead.leads = Ecg12.PRINT_ORDER.slice();
+      lead.cols = 4;
+      lead.rows = 3;
+      focusBtn.textContent = "Zoom " + FOCUS;
+      readout.textContent = "All twelve leads, scrolling continuously.";
+    }
+    /* _resize() derives cellW and pxPerMm from cols/rows, so it must run after the
+       layout change or the single-lead view stays a quarter-width cell. */
+    lead._resize();
+    lead.draw();
+  });
+
+  var QUESTIONS = [
+  {
+    "stem": "An older patient with a previous stroke has a narrow-complex ECG. The P wave in II, III and aVF is biphasic and 170 ms wide. What does this mean?",
+    "options": [
+      "Advanced interatrial block: a marker of atrial cardiopathy and stroke risk",
+      "Left atrial enlargement, nothing more",
+      "A normal variant in the elderly",
+      "First-degree AV block"
+    ],
+    "answer": 0,
+    "why": "A P over 120 ms with a biphasic (+/−) morphology in the inferior leads is advanced interatrial block. In a patient with prior stroke this is the Bayes syndrome pattern, and it points to atrial arrhythmia as a plausible mechanism."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternative ECG lead placements: ECG</title>
+<meta name="description" content="Explore modified chest leads MCL1 to MCL6, posterior V7 to V9 and right-sided V4R to V6R electrode positions.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<style>
+.placement-intro { max-width:52rem; }
+.placement-choices { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.2rem 0; }
+.placement-choice { min-height:2.75rem; padding:.55rem .8rem; border:1px solid #43546a; border-radius:8px; background:#101720; color:var(--ink-2); font:650 .9rem/1.2 var(--mono); cursor:pointer; }
+.placement-choice:hover,.placement-choice:focus-visible { border-color:var(--accent); color:var(--ink); outline:2px solid transparent; }
+.placement-choice[aria-pressed="true"] { border-color:var(--warm); background:#302817; color:#ffe49b; }
+.placement-stage { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; align-items:start; }
+.placement-stage.has-back { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.placement-panel { min-width:0; margin:0; padding:1rem; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
+.placement-panel[hidden] { display:none; }
+.placement-panel h2 { margin:.1rem 0 .6rem; font-size:1rem; }
+.placement-panel svg { display:block; width:100%; height:auto; }
+.placement-panel figcaption { margin:.6rem 0 0; color:var(--ink-3); font-size:.82rem; line-height:1.45; }
+.placement-body { fill:#101720; stroke:#61748c; stroke-width:2.2; }
+.placement-bone { fill:#242c38; stroke:#75869a; stroke-width:2; stroke-linejoin:round; }
+.placement-ribs { fill:none; stroke:#435267; stroke-width:1.5; }
+.placement-label { fill:#91a2b8; font:600 11px ui-monospace,monospace; letter-spacing:.09em; }
+.placement-lead-label { fill:#c5d2e1; font:700 11px ui-monospace,monospace; }
+.placement-dot circle { fill:#0b1017; stroke:#71839b; stroke-width:2.5; }
+.placement-dot text { fill:#c5d2e1; font:700 11px ui-monospace,monospace; }
+.placement-dot.is-target circle { stroke:#ffd666; stroke-width:3; fill:#302817; filter:drop-shadow(0 0 4px #ffd66699); }
+.placement-dot.is-target text { fill:#ffe49b; }
+.placement-dot.is-muted { opacity:.28; }
+.move-guide { fill:none; stroke:#ffd666; stroke-width:1.5; stroke-dasharray:2 10; opacity:.35; }
+.move-guide[hidden] { display:none; }
+.placement-detail { display:grid; gap:.8rem; margin-top:1rem; padding:1rem; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+.placement-detail h2 { margin:0; }
+.placement-detail p { margin:0; }
+.placement-detail h3 { margin:.3rem 0 0; font-size:.95rem; }
+.placement-motion { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; }
+.placement-motion .ctl { min-height:2.6rem; }
+.placement-status { min-height:1.4em; color:var(--ink-3); font-size:.85rem; }
+.placement-source { margin:1.2rem 0; }
+.motion-off .move-guide { display:none; }
+@media(max-width:720px) { .placement-stage.has-back { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; } }
+</style>
+</head>
+<body id="lead-placement-page">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+  <nav class="main" aria-label="Main navigation">
+    <a href="../search/" class="site-search-link">Search</a><a href="./" aria-current="page">Learn</a><a href="../rhythms/">Rhythms</a><a href="../twelve/">12-lead</a><a href="../practice/">Practice</a>
+  </nav>
+</div></header>
+<main class="wrap" id="main" tabindex="-1">
+  <p class="crumbs"><a href="../">Home</a> / <a href="./">Learn</a> / Alternative lead placements</p>
+  <h1>Alternative lead placements</h1>
+  <p class="muted placement-intro">Start with the standard chest positions, then choose a configuration to watch the relevant electrodes move. The diagram shows electrode locations, not the direction of electrical current.</p>
+
+  <div class="placement-choices" role="group" aria-label="Choose an electrode placement">
+    <button class="placement-choice" type="button" data-mode="standard" aria-pressed="true">Standard V1–V6</button>
+    <button class="placement-choice" type="button" data-mode="mcl1" aria-pressed="false">MCL1</button>
+    <button class="placement-choice" type="button" data-mode="mcl2" aria-pressed="false">MCL2</button>
+    <button class="placement-choice" type="button" data-mode="mcl3" aria-pressed="false">MCL3</button>
+    <button class="placement-choice" type="button" data-mode="mcl4" aria-pressed="false">MCL4</button>
+    <button class="placement-choice" type="button" data-mode="mcl5" aria-pressed="false">MCL5</button>
+    <button class="placement-choice" type="button" data-mode="mcl6" aria-pressed="false">MCL6</button>
+    <button class="placement-choice" type="button" data-mode="posterior" aria-pressed="false">Posterior V7–V9</button>
+    <button class="placement-choice" type="button" data-mode="right" aria-pressed="false">Right-sided V4R–V6R</button>
+  </div>
+
+  <div class="placement-stage" id="placement-stage">
+    <figure class="placement-panel" id="front-panel">
+      <h2 id="front-title">Anterior view</h2>
+      <svg id="front-map" viewBox="0 0 500 560" role="img" aria-labelledby="front-svg-title front-svg-desc">
+        <title id="front-svg-title">Standard anterior ECG electrode positions</title>
+        <desc id="front-svg-desc">Front view of the torso with standard limb electrodes on the torso and chest electrodes V1 to V6 in their usual anterior positions.</desc>
+        <path class="placement-body" d="M177 106 Q205 78 230 74 L270 74 Q295 78 323 106 L365 130 Q390 149 382 190 L362 300 Q355 336 348 376 L365 408 L347 454 Q310 472 250 472 Q190 472 153 454 L135 408 L152 376 Q145 336 138 300 L118 190 Q110 149 135 130Z"/>
+        <path class="placement-bone" d="M250 112 Q229 109 210 99 L174 92 Q158 91 145 101 Q175 109 205 114 Q230 120 250 130 Q270 120 295 114 Q325 109 355 101 Q342 91 326 92 L290 99 Q271 109 250 112Z"/>
+        <path class="placement-bone" d="M239 119 Q250 112 261 119 L267 242 Q250 251 233 242Z"/>
+        <path class="placement-ribs" d="M250 131 L250 310 M177 139 Q207 132 235 143 M265 143 Q293 132 323 139 M158 171 Q200 166 234 177 M266 177 Q300 166 342 171 M151 205 Q197 199 233 211 M267 211 Q303 199 349 205 M153 239 Q199 230 233 245 M267 245 Q301 230 347 239 M160 271 Q200 259 234 275 M266 275 Q300 259 340 271 M174 300 Q207 286 237 302 M263 302 Q293 286 326 300 M188 328 Q216 313 242 328 M258 328 Q284 313 312 328"/>
+        <path class="placement-bone" d="M250 350 Q225 338 203 350 L161 377 Q150 390 153 407 Q159 419 175 410 L212 389 Q231 379 250 390 Q269 379 288 389 L325 410 Q341 419 347 407 Q350 390 339 377 L297 350 Q275 338 250 350Z"/>
+        <text class="placement-label" x="250" y="65" text-anchor="middle">CLAVICLES</text>
+        <text class="placement-label" x="250" y="489" text-anchor="middle">PATIENT'S RIGHT IS ON YOUR LEFT</text>
+        <path id="right-guide-4" class="move-guide" d="M310 230 Q250 250 190 230" hidden/>
+        <path id="right-guide-5" class="move-guide" d="M338 230 Q250 260 162 230" hidden/>
+        <path id="right-guide-6" class="move-guide" d="M359 230 Q250 270 141 230" hidden/>
+        <g class="placement-dot" id="p-ra" transform="translate(167 108)"><circle r="8"/><text x="-31" y="-12">RA</text></g>
+        <g class="placement-dot" id="p-la" transform="translate(333 108)"><circle r="8"/><text x="12" y="-12">LA</text></g>
+        <g class="placement-dot is-muted" id="p-rl" transform="translate(171 392)"><circle r="8"/><text x="-29" y="22">RL</text></g>
+        <g class="placement-dot is-muted" id="p-ll" transform="translate(329 392)"><circle r="8"/><text x="12" y="22">LL</text></g>
+        <g class="placement-dot is-target" id="p-v1" transform="translate(230 198)"><circle r="7"/><text x="-27" y="-10">V1</text></g>
+        <g class="placement-dot is-target" id="p-v2" transform="translate(270 198)"><circle r="7"/><text x="10" y="-10">V2</text></g>
+        <g class="placement-dot is-target" id="p-v3" transform="translate(285 230)"><circle r="7"/><text x="10" y="-8">V3</text></g>
+        <g class="placement-dot is-target" id="p-v4" transform="translate(310 230)"><circle r="7"/><text x="10" y="-8">V4</text></g>
+        <g class="placement-dot is-target" id="p-v5" transform="translate(338 230)"><circle r="7"/><text x="10" y="-8">V5</text></g>
+        <g class="placement-dot is-target" id="p-v6" transform="translate(359 230)"><circle r="7"/><text x="10" y="-8">V6</text></g>
+      </svg>
+      <figcaption id="front-caption">Standard chest electrodes V1 to V6 are shown over the anterior chest. The limb electrodes are shown on the torso to match the companion lead-view illustration.</figcaption>
+    </figure>
+
+    <figure class="placement-panel" id="back-panel" hidden>
+      <h2>Posterior view</h2>
+      <svg id="back-map" viewBox="0 0 500 560" role="img" aria-labelledby="back-svg-title back-svg-desc">
+        <title id="back-svg-title">Posterior ECG electrode positions V7 to V9</title>
+        <desc id="back-svg-desc">Back view of the torso. V7 is at the left posterior axillary line, V8 at the tip of the left scapula, and V9 in the left paraspinal region, all level with V6.</desc>
+        <path class="placement-body" d="M177 106 Q205 78 230 74 L270 74 Q295 78 323 106 L365 130 Q390 149 382 190 L362 300 Q355 336 348 376 L365 408 L347 454 Q310 472 250 472 Q190 472 153 454 L135 408 L152 376 Q145 336 138 300 L118 190 Q110 149 135 130Z"/>
+        <path class="placement-bone" d="M188 150 Q220 135 245 165 L250 231 Q220 215 190 196Z M312 150 Q280 135 255 165 L250 231 Q280 215 310 196Z"/>
+        <path class="placement-ribs" d="M250 133 L250 330 M192 180 Q220 165 245 184 M255 184 Q280 165 308 180 M177 220 Q214 203 245 221 M255 221 Q286 203 323 220 M172 260 Q210 242 245 260 M255 260 Q290 242 328 260 M180 300 Q216 282 245 300 M255 300 Q284 282 320 300"/>
+        <path class="placement-bone" d="M250 350 Q225 338 203 350 L161 377 Q150 390 153 407 Q159 419 175 410 L212 389 Q231 379 250 390 Q269 379 288 389 L325 410 Q341 419 347 407 Q350 390 339 377 L297 350 Q275 338 250 350Z"/>
+        <text class="placement-label" x="250" y="65" text-anchor="middle">SCAPULAE</text>
+        <text class="placement-label" x="250" y="489" text-anchor="middle">PATIENT'S LEFT IS ON YOUR LEFT</text>
+        <path id="posterior-guide" class="move-guide" d="M359 230 Q300 230 218 230" hidden/>
+        <g class="placement-dot is-target" id="p-v7" transform="translate(250 230)" data-x="180" data-y="230"><circle r="7"/><text x="-32" y="-9">V7</text></g>
+        <g class="placement-dot is-target" id="p-v8" transform="translate(250 230)" data-x="220" data-y="230"><circle r="7"/><text x="-8" y="-10">V8</text></g>
+        <g class="placement-dot is-target" id="p-v9" transform="translate(250 230)" data-x="245" data-y="230"><circle r="7"/><text x="10" y="-10">V9</text></g>
+      </svg>
+      <figcaption>Posterior sites shown level with V6. V7 sits on the left posterior axillary line, V8 at the tip of the left scapula, and V9 in the left paraspinal region.</figcaption>
+    </figure>
+  </div>
+
+  <section class="placement-detail" aria-live="polite" aria-atomic="true">
+    <h2 id="mode-title">Standard V1 to V6</h2>
+    <p id="mode-description">Choose an alternative to watch the relevant markers move from their standard positions.</p>
+    <h3>When to consider this view</h3>
+    <p id="mode-indication">Use the standard 12-lead ECG as the baseline diagnostic recording.</p>
+    <p class="small" id="mode-reference">Placement source: <a href="https://litfl.com/ecg-lead-positioning/" rel="noopener">LITFL, ECG Lead Positioning</a>.</p>
+    <div class="placement-motion"><button type="button" class="ctl" id="toggle-placement-motion" aria-pressed="false" disabled>Select an alternative placement</button><span class="ctl-note">The selected change repeats: it holds for 4 seconds, returns to the standard view, holds for 4 seconds, then moves again. It never switches to another configuration.</span></div>
+    <p class="placement-status" id="mode-status" aria-live="polite">Standard positions shown.</p>
+  </section>
+
+  <section class="placement-practice" aria-labelledby="placement-practice-title">
+    <h2 id="placement-practice-title">Choose the additional leads</h2>
+    <p class="muted">Use the presentation to choose a useful additional ECG view. These questions practise lead selection, not diagnosis or treatment.</p>
+    <div class="panel" id="placement-quiz"></div>
+  </section>
+
+  <div class="callout" style="margin-top:1.2rem"><p><strong>Use the selected configuration deliberately.</strong> In the described three-electrode setup, two electrodes form the selected bipolar MCL view and the third is ground. MCL views are for monitoring and do not replace a diagnostic 12-lead ECG. Confirm the lead selection and electrode arrangement supported by the monitor, then label any additional or changed leads clearly.</p></div>
+  <p class="small placement-source">Sources: <a href="https://litfl.com/ecg-lead-positioning/" rel="noopener">LITFL, ECG Lead Positioning</a> for placement; <a href="https://litfl.com/posterior-myocardial-infarction-ecg-library/" rel="noopener">LITFL, Posterior Myocardial Infarction</a> and <a href="https://litfl.com/right-ventricular-infarction-ecg-library/" rel="noopener">LITFL, Right Ventricular Infarction</a> for when to consider additional leads. MCL1 to MCL6: <a href="https://johnsonfrancis.org/professional/ecg-monitoring-in-intensive-coronary-care-unit-iccu/" rel="noopener">Johnson Francis, ECG Monitoring in ICU</a>.</p>
+  <p class="small muted">Educational illustration only. Follow local guidance and the monitor manufacturer's instructions for clinical use.</p>
+  <div class="pager"><a href="lead-views.html">← Explore the 12 lead views</a><a href="./">Learn index →</a></div>
+</main>
+<footer class="site"><div class="wrap">
+  <p class="small" style="margin:0 0 .5rem">Educational use only. Not a clinical decision tool.</p>
+  <p class="small" style="margin:0 0 .5rem">Written by Michael Fullarton, AHPRA registered paramedic. Not independently clinically reviewed. See <a href="../reference/#provenance">provenance</a>.</p>
+  <p class="small" style="margin:0"><a href="../">Home</a> · <a href="./">Learn</a> · <a href="../rhythms/">Rhythms</a> · <a href="../twelve/">12-lead</a> · <a href="../reference/">References</a> · <a href="../practice/">Practice</a> · <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a></p>
+</div></footer>
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var QUESTIONS = [
+    {
+      stem: "A patient has ischaemic symptoms and the ECG shows horizontal ST depression in V1 to V3, with tall broad R waves and upright T waves. Which additional leads can help view the posterior wall?",
+      options: ["Right-sided V4R to V6R", "Posterior V7 to V9", "MCL1 to MCL3", "Repeat the standard chest leads only"],
+      answer: 1,
+      why: "Consider posterior leads V7 to V9 when this pattern raises suspicion of posterior MI. They provide a view of the posterior chest; interpret them with the standard ECG and clinical picture."
+    },
+    {
+      stem: "An inferior STEMI is present and you want an additional view to assess possible right ventricular involvement. Which lead is the most useful single right-sided lead?",
+      options: ["V4R", "V9", "MCL1", "aVL"],
+      answer: 0,
+      why: "Right-sided leads are considered when assessing an inferior STEMI for right ventricular involvement. LITFL identifies V4R as the most useful single right-sided lead."
+    },
+    {
+      stem: "A monitor supports a two-active-electrode bipolar MCL view. You want the positive electrode at the V1 position. Which configuration matches?",
+      options: ["MCL1", "MCL3", "MCL6", "Posterior V7"],
+      answer: 0,
+      why: "MCL1 places the positive pole at V1 and the negative pole in the left infraclavicular fossa in the Lead I configuration. It is a modified bipolar monitoring view, not a diagnostic 12-lead substitute. Follow the monitor's supported configuration."
+    }
+  ];
+  EcgQuiz.render(document.getElementById("placement-quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/lead-placements.js?v=mcl1-6-direct-20261218"></script>
+<script src="../assets/js/learning-progress.js?v=2"></script>
+</body>
+</html>

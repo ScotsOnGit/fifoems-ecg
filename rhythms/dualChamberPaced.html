@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dual chamber (DDD) paced: ECG</title>
+<meta name="description" content="Two spikes a cycle: one before the P, one before a wide QRS.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../rhythms/">Rhythms</a> / Dual chamber (DDD) paced</p>
+
+  <h1>Dual chamber (DDD) paced</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lead II · 60 bpm · two spikes per cycle</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img" aria-label="Dual chamber (DDD) paced ECG strip at 25 mm/s"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="false">Show labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <button class="ctl" id="btn-reset-cal">Clear</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points on the strip to measure between them.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p><strong>Two spikes a cycle: one before the P, one before a wide QRS.</strong></p>
+  <p>A dual chamber pacemaker paces and senses both the atrium and the ventricle. On the ECG you see <strong>two spikes per cardiac cycle</strong>: an atrial spike before the P wave, and a ventricular spike before the QRS.</p>
+  <p>Because the ventricular lead is in the right ventricle, the paced QRS is <strong>wide and LBBB-shaped</strong>: the same morphology as ventricular pacing. The interval between the two spikes is the paced AV delay.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this strip</th></tr></thead>
+    <tbody>
+      <tr><td>Spikes per cycle</td><td>Two: atrial then ventricular</td><td class="num">Present</td></tr>
+      <tr><td>Atrial spike</td><td>Before the P wave</td><td class="num">Present</td></tr>
+      <tr><td>Ventricular spike</td><td>Before a WIDE QRS</td><td class="num">Present</td></tr>
+      <tr><td>QRS</td><td>Wide, LBBB-like</td><td class="num">150 ms</td></tr>
+      <tr><td>Rate</td><td>At the programmed rate</td><td class="num">60 bpm</td></tr>
+      <tr><td>AV delay</td><td>Interval between the two spikes</td><td class="num">180 ms</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The rule that names this rhythm:</strong> Two spikes per cycle. Atrial spike → P, then ventricular spike → wide QRS. The atrial spike alone would leave a narrow QRS.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the strip above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Are there two spikes per cycle?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Does the first precede a P wave?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Does the second precede a wide QRS?</label><span class="answer">Yes, 150 ms</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is the QRS LBBB-shaped?</label><span class="answer">Yes, RV lead</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Is the rate at the programmed level?</label><span class="answer">60 bpm</span></li>
+    <li><input type="checkbox" id="c6"><label for="c6">Do both spikes capture?</label><span class="answer">A spike with no deflection is failure to capture</span></li>
+  </ul>
+
+  <h2>Try it yourself</h2>
+  <p>
+    Press <strong>Measure</strong> and click two points on the strip. On a regular
+    rhythm, click two adjacent R peaks to get the rate. On an irregular rhythm, do
+    several: they will not match, and that is the finding.
+  </p>
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why the QRS is wide</h3>
+      <p>The ventricular lead sits in the right ventricular apex, so the right ventricle depolarises before the left and the complex takes on LBBB morphology. It is not a bundle branch block, even though it looks like one.</p>
+      <h3>DDD versus VVI</h3>
+      <p>DDD paces and senses both chambers and can track the atrium at physiological rates. VVI paces and senses only the ventricle and is used when the atrium is in chronic fibrillation. DDD is the commonest mode.</p>
+      <h3>The AV delay</h3>
+      <p>The programmed AV delay mimics normal PR timing. If it is too long the atrium may contract against a closed mitral valve; too short and atrial contribution is lost. On the ECG you can measure it as the spike-to-spike interval.</p>
+      <h3>Magnet mode</h3>
+      <p>A magnet usually forces asynchronous pacing (DOO), so you see two spikes per cycle at a fixed rate regardless of the patient's own activity.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <div class="pager">
+    <a href="../rhythms/">← All rhythms</a>
+    <a href="../reference/">Reference values →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js"></script>
+<script src="../assets/js/ecg-rhythm-generators.js"></script>
+<script src="../assets/js/ecg-reference.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script>
+(function () {
+  var RHYTHM_ID = "dualChamberPaced";
+  var strip = new Ecg.Strip(document.getElementById("strip"), RHYTHM_ID,
+    { seconds: 6, labels: false });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var resetBtn = document.getElementById("btn-reset-cal");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  // Rhythm strips can be chaotic; respect reduced-motion by freezing instead.
+  if (reduced) { strip.freezeAt(4200); setPlay(false); } else { strip.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on
+      ? "Click one point, then another. Drag either marker to fine-tune."
+      : "Measurement off.";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (strip._calipers) {
+      strip._calipers.a = null;
+      strip._calipers.b = null;
+      strip.draw();
+      readout.textContent = "Cleared. Click two points to measure again.";
+    }
+  });
+
+  strip.onCaliperChange = function (m) {
+    if (!m) { readout.textContent = "Click a second point to measure."; return; }
+    readout.textContent =
+      m.ms + " ms  ·  " + m.smallSquares + " small squares (" + m.bigSquares +
+      " big)  ·  rate " + m.rateFrom1500 + " bpm";
+  };
+
+  var QUESTIONS = [
+  {
+    "stem": "Two pacing spikes per cycle: one before a P wave and one before a wide QRS. What is the mode and why is the QRS wide?",
+    "options": [
+      "AAI with bundle branch block",
+      "DDD pacing :  the ventricular lead depolarises the RV first",
+      "VVI with aberrancy",
+      "Atrial pacing with a long PR"
+    ],
+    "answer": 1,
+    "why": "Two spikes per cycle identifies dual chamber pacing. The QRS is wide because the ventricular lead is in the right ventricle, so the RV depolarises before the LV :  the same LBBB-like morphology as any ventricular paced beat."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

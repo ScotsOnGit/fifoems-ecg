@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normal Sinus Rhythm: ECG</title>
+<meta name="description" content="Learn to read normal sinus rhythm on a real 25 mm/s ECG strip: recognise P, QRS and T, measure the rate and intervals, and know what makes it normal.">
+<link rel="stylesheet" href="../assets/css/site.css?v=a11y-20261217">
+
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../practice/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../rhythms/">Rhythms</a>
+ <a href="../twelve/">12-lead</a> / Normal Sinus Rhythm</p>
+
+  <h1>Normal Sinus Rhythm</h1>
+  <p class="muted" style="margin-top:-0.5rem">
+    Lead II · 25 mm/s · 10 mm/mV · 80 bpm
+  </p>
+
+  <!-- ============================================================ STRIP -->
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img"
+        aria-label="Animated six-second lead II ECG strip showing normal sinus rhythm at 80 beats per minute. Each beat has a P wave, a narrow QRS complex and a T wave, evenly spaced."></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="false">Show labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <button class="ctl" id="btn-reset-cal">Clear</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points on the strip to measure between them.</div>
+  </div>
+
+  <!-- ========================================================== EXPLAIN -->
+  <h2>What you are looking at</h2>
+
+  <p>
+    One heartbeat makes three written shapes, and this rhythm does all three the
+    same way every time. A small rounded bump, a tall thin spike, then a wider
+    rounded bump. Next to nothing in between.
+  </p>
+
+  <table class="ref">
+    <thead>
+      <tr><th>Wave</th><th>What it is</th><th>How it looks here</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>P</strong></td>
+        <td>The atria depolarising: the upper chambers squeezing</td>
+        <td class="num">0.12 mV · 97 ms wide · upright, rounded</td>
+      </tr>
+      <tr>
+        <td><strong>QRS</strong></td>
+        <td>The ventricles depolarising: the main squeeze</td>
+        <td class="num">1.15 mV tall · 80 ms wide</td>
+      </tr>
+      <tr>
+        <td><strong>T</strong></td>
+        <td>The ventricles resetting for the next beat</td>
+        <td class="num">0.31 mV · 191 ms base · slow rise, faster fall</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>
+    The flat line between the T and the next P is the isoelectric line. Blood is
+    still moving; the muscle is electrically quiet. Seeing that quiet gap is what
+    tells you the rhythm is organised rather than an emergency.
+  </p>
+
+  <h3>Shape matters as much as timing</h3>
+  <p>
+    A normal T wave is not a spike and not a symmetrical hill. It is a broad,
+    <strong>asymmetric</strong> dome, it climbs slowly and comes down faster, and
+    its base is roughly 180–200 ms wide, about three times the width of the QRS.
+    It stands about a quarter to a third the height of the R wave.
+  </p>
+  <p>
+    A T wave that is tall, narrow and pointed is not normal. That shape: "peaked
+    T waves": is the classic early sign of hyperkalaemia, and it is worth
+    recognising because it is one of the few ECG findings you can act on before
+    the patient arrests. LITFL draws the contrast explicitly: hyperkalaemic T waves
+    are tall, narrow and <em>symmetrically</em> peaked, while the "hyperacute" T
+    waves of early STEMI are <em>broad and asymmetric</em>. Shape tells you which.
+  </p>
+  <p>
+    The P wave is smaller and gentler still: a soft rounded hump, smooth in contour,
+    monophasic in lead II and biphasic in V1. It should be under 120 ms wide and
+    under 2.5 mm tall in the limb leads. Beyond those limits the shape names the
+    problem: broad and notched is left atrial enlargement ("P mitrale"), tall and
+    peaked is right atrial enlargement ("P pulmonale").
+  </p>
+  <p>
+    T waves should be upright in every lead except aVR and V1, and stay under 5 mm
+    in the limb leads or 10 mm in the precordial leads (8 mm in women). An upright
+    T in V1 is abnormal, especially if it is tall or new.
+  </p>
+
+  <div class="callout">
+    <p>
+      <strong>The rule that names this rhythm:</strong> the beat starts in the sinus
+      node, so every QRS is preceded by a P wave that is upright in lead II and
+      whose PR interval never drifts. Same shape, same distance, every beat.
+    </p>
+  </div>
+
+  <!-- ========================================================= CHECKLIST -->
+  <h2>How to confirm it</h2>
+  <p class="small muted">
+    Tick each one against the strip above. The answers are what the strip actually
+    measures: not a textbook range.
+  </p>
+
+  <ul class="checklist" id="checklist">
+    <li>
+      <input type="checkbox" id="c1">
+      <label for="c1"><strong>Is it regular?</strong> Measure from one R peak to the next, twice. They must match.</label>
+      <span class="answer">RR 750 ms, every beat</span>
+    </li>
+    <li>
+      <input type="checkbox" id="c2">
+      <label for="c2"><strong>Is the rate 60–100?</strong> Count big squares between R peaks, or use the 1500 method.</label>
+      <span class="answer">80 bpm · 3.75 big squares</span>
+    </li>
+    <li>
+      <input type="checkbox" id="c3">
+      <label for="c3"><strong>Does every P wave produce a QRS?</strong> Look for a P that is not followed by a spike.</label>
+      <span class="answer">1:1 throughout</span>
+    </li>
+    <li>
+      <input type="checkbox" id="c4">
+      <label for="c4"><strong>Is the P wave upright in lead II?</strong> A negative P in II means the impulse is coming from somewhere else.</label>
+      <span class="answer">Upright, 0.13 mV</span>
+    </li>
+    <li>
+      <input type="checkbox" id="c4b">
+      <label for="c4b"><strong>Is the P axis normal :  upright in I and II, inverted in aVR?</strong> Sinus impulses travel down and to the left, so they point at I and II and away from aVR. An upright P in aVR means the focus is low in the atria or junctional.</label>
+      <span class="answer">Upright in I and II, inverted in aVR</span>
+    </li>
+    <li>
+      <input type="checkbox" id="c5">
+      <label for="c5"><strong>Is the PR interval 0.12–0.20 s?</strong> From the start of the P to the start of the QRS.</label>
+      <span class="answer">160 ms</span>
+    </li>
+    <li>
+      <input type="checkbox" id="c6">
+      <label for="c6"><strong>Is the QRS under 0.10 s?</strong> Two and a half small squares. LITFL give the normal QRS as under 100 ms; wider means the impulse is not using the fast pathway or there is a conduction delay.</label>
+      <span class="answer">80 ms</span>
+    </li>
+    <li>
+      <input type="checkbox" id="c7">
+      <label for="c7"><strong>Is the QT appropriate for the rate?</strong> Correct it for heart rate and compare against the sex-specific limit.</label>
+      <span class="answer" id="qtcAnswer">QT 360 ms · QTc 416 ms</span>
+    </li>
+  </ul>
+
+  <div class="callout">
+    <p><strong>60–100 applies to adults.</strong> Children run faster at rest, and a rate that looks like
+    sinus tachycardia in an adult is normal in a six-year-old. LITFL give:</p>
+    <ul class="small" style="margin:0.5rem 0 0">
+      <li>Newborn: 110–150 bpm</li>
+      <li>2 years: 85–125 bpm</li>
+      <li>4 years: 75–115 bpm</li>
+      <li>6 years and over: 60–100 bpm</li>
+    </ul>
+    <p class="small" style="margin:0.6rem 0 0">So before you call a child tachycardic, check the rate against their age
+    rather than against 100. The same applies in reverse to bradycardia, which is a lower rate in a small child
+    than the adult 60.</p>
+  </div>
+
+  <!-- ============================================================ MEASURE -->
+  <h2>Try it yourself</h2>
+  <p>
+    Press <strong>Measure</strong> on the strip and click two R peaks. The readout
+    gives you the interval in small squares, and the rate worked two ways: the
+    1500 method and the 300 method. Both should land on 80.
+  </p>
+  <p class="small muted">
+    Pause the strip first if you find the movement distracting. The measurement is
+    in paper time, so pausing does not change your answer.
+  </p>
+
+  <table class="ref">
+    <thead><tr><th>Method</th><th>Do this</th><th>Give</th></tr></thead>
+    <tbody>
+      <tr><td>300 method</td><td>Count <em>big</em> squares between R peaks, divide 300 by that</td><td class="num">300 ÷ 3.75 = 80</td></tr>
+      <tr><td>1500 method</td><td>Count <em>small</em> squares, divide 1500 by that</td><td class="num">1500 ÷ 18.75 = 80</td></tr>
+      <tr><td>Six-second</td><td>Count QRS complexes in 30 big squares, multiply by 10</td><td class="num">8 × 10 = 80</td></tr>
+    </tbody>
+  </table>
+
+  <p class="small muted">
+    All three agree here because the rhythm is regular. In an irregular rhythm the
+    300 and 1500 methods only give you one beat's rate, which is exactly why the
+    six-second count exists.
+  </p>
+
+  <!-- ====================================================== CLINICAL DEPTH -->
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Where it comes from</h3>
+      <p>
+        The sinoatrial node, high in the right atrium, fires at 60–100 times a
+        minute. The impulse spreads across the atria (P), pauses at the AV node
+        (the PR segment: this delay lets the atria finish emptying), then travels
+        down the bundle of His and both bundles branches to depolarise the
+        ventricles almost simultaneously (QRS), which is why a normal QRS is
+        narrow.
+      </p>
+
+      <h3>What makes it <em>sinus</em></h3>
+      <p>
+        Not the rate. The origin. A regular narrow-complex rhythm at 85 is not
+        sinus rhythm if the P waves are absent or inverted in II: that is a
+        junctional or ectopic atrial rhythm. Rate alone never names a rhythm.
+      </p>
+
+      <h3>Variants you will meet</h3>
+      <p>
+        Respiratory sinus arrhythmia is normal sinus rhythm whose rate rises with
+        inspiration and falls with expiration, so the RR interval varies gently and
+        cyclically. It is common in young and fit people and is not a block.
+        Sinus bradycardia and sinus tachycardia are the same mechanism at rates
+        outside 60–100.
+      </p>
+
+      <h3>When it is not normal</h3>
+      <p>
+        Normal sinus rhythm on the monitor does not mean a well patient. A patient
+        in sinus rhythm can be in cardiogenic shock, bleeding out, or peri-arrest.
+        The rhythm tells you the wiring is intact, nothing about output. Treat the
+        patient, not the trace.
+      </p>
+    </div>
+  </details>
+
+  <!-- ============================================================== QUIZ -->
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <!-- ============================================================ PAGER -->
+  <div class="pager">
+    <a href="../learn/03-intervals.html">← Intervals: PR, QRS, QT</a>
+    <a href="../rhythms/">All rhythms →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../practice/">Practice</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js?v=5a55a8d1"></script>
+<script src="../assets/js/ecg-reference.js?v=33865d3b"></script>
+<script src="../assets/js/quiz.js?v=98432b24"></script>
+<script>
+(function () {
+  var canvas = document.getElementById("strip");
+  var strip = new Ecg.Strip(canvas, "nsr", { seconds: 6, labels: false });
+
+  // Derive the QTc from the same rhythm definition that draws the strip, so the
+  // stated value can never drift from the picture. A QT of 360 ms at 80 bpm
+  // corrects to ~416 ms: normal for both sexes, and under half the RR.
+  (function showQtc() {
+    var rh = Ecg.RHYTHMS.nsr;
+    var rr = 60000 / rh.rate;
+    var baz = window.EcgReference.qtcBazett(rh.qt, rr);
+    var el = document.getElementById("qtcAnswer");
+    if (el) el.textContent = "QT " + rh.qt + " ms · QTc " + Math.round(baz) + " ms";
+  })();
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var resetBtn = document.getElementById("btn-reset-cal");
+  var readout = document.getElementById("readout");
+
+  function setPlayLabel(playing) {
+    playBtn.textContent = playing ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(playing));
+  }
+
+  if (reduced) {
+    strip.freezeAt(4200);
+    setPlayLabel(false);
+  } else {
+    strip.play();
+    setPlayLabel(true);
+  }
+
+  playBtn.addEventListener("click", function () {
+    setPlayLabel(strip.toggle());
+  });
+
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on
+      ? "Click one R peak, then the next. Drag either marker to fine-tune."
+      : "Measurement off.";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (strip._calipers) {
+      strip._calipers.a = null;
+      strip._calipers.b = null;
+      strip.draw();
+      readout.textContent = "Cleared. Click two points to measure again.";
+    }
+  });
+
+  strip.onCaliperChange = function (m) {
+    if (!m) {
+      readout.textContent = "Click a second point to measure.";
+      return;
+    }
+    readout.textContent =
+      m.ms + " ms  ·  " + m.smallSquares + " small squares (" + m.bigSquares +
+      " big)  ·  1500 method: " + m.rateFrom1500 + " bpm  ·  300 method: " +
+      m.rateFrom300 + " bpm";
+  };
+
+  // ---------------------------------------------------------------- quiz
+  EcgQuiz.render(document.getElementById("quiz"), [
+    {
+      stem: "The strip is regular. What single feature confirms the rhythm is sinus rather than junctional?",
+      options: [
+        "The rate is between 60 and 100",
+        "Each QRS is preceded by an upright P wave in lead II",
+        "The QRS is narrow",
+        "The T wave is upright"
+      ],
+      answer: 1,
+      why: "Rate and QRS width describe the rhythm but do not locate its origin. An upright P in II before every QRS is what identifies the sinus node as the pacemaker."
+    },
+    {
+      stem: "RR is 3.75 big squares. What is the rate by the 300 method?",
+      options: ["75 bpm", "80 bpm", "88 bpm", "60 bpm"],
+      answer: 1,
+      why: "300 ÷ 3.75 = 80. The 300 method divides 300 by the number of big squares between R peaks."
+    },
+    {
+      stem: "The PR interval here is 160 ms. How many small squares is that?",
+      options: ["2", "4", "6", "8"],
+      answer: 1,
+      why: "One small square is 40 ms at 25 mm/s, so 160 ÷ 40 = 4 small squares. The normal range, 0.12–0.20 s, is three to five small squares."
+    }
+  ]);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>

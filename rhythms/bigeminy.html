@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ventricular Bigeminy: ECG</title>
+<meta name="description" content="Every second beat is an early, wide, bizarre complex.">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="../assets/img/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#07090d">
+<meta name="apple-mobile-web-app-title" content="ECG">
+<meta name="application-name" content="ECG">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="pip"></span>ecg.fifoems.app</a>
+    <nav class="main">
+      <a href="../search/" class="site-search-link">Search</a>
+      <a href="../learn/">Learn</a>
+      <a href="../rhythms/" aria-current="page">Rhythms</a>
+      <a href="../twelve/">12-lead</a>
+      <a href="../quiz/">Practice</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+
+  <p class="crumbs"><a href="../">Home</a> / <a href="../rhythms/">Rhythms</a> / Ventricular Bigeminy</p>
+
+  <h1>Ventricular Bigeminy</h1>
+  <p class="muted" style="margin-top:-0.5rem">Lead II · alternating normal and PVC</p>
+
+  <div class="strip-card">
+    <div class="strip-canvas-holder">
+      <canvas id="strip" role="img" aria-label="Ventricular Bigeminy ECG strip at 25 mm/s"></canvas>
+    </div>
+    <div class="strip-controls">
+      <button class="ctl" id="btn-play" aria-pressed="true">❚❚ Pause</button>
+      <button class="ctl" id="btn-labels" aria-pressed="false">Show labels</button>
+      <button class="ctl" id="btn-calipers" aria-pressed="false">Measure</button>
+      <button class="ctl" id="btn-reset-cal">Clear</button>
+      <span class="ctl-note">25 mm/s · 10 mm/mV</span>
+    </div>
+    <div class="readout" id="readout">Click two points on the strip to measure between them.</div>
+  </div>
+
+  <h2>What you are looking at</h2>
+  <p><strong>Every second beat is an early, wide, bizarre complex.</strong></p>
+  <p>There is a repeating pattern: one normal sinus beat, then one <strong>premature ventricular complex</strong>, then a pause, then the pattern repeats.</p>
+  <p>The PVC comes early, has no P wave in front of it, is wide and oddly shaped, and its T wave points the opposite way to the main deflection.</p>
+
+  <table class="ref">
+    <thead><tr><th>Feature</th><th>Expected</th><th>On this strip</th></tr></thead>
+    <tbody>
+      <tr><td>Pattern</td><td>1 normal : 1 PVC</td><td class="num">Repeating throughout</td></tr>
+      <tr><td>PVC coupling</td><td>Fixed interval after the normal beat</td><td class="num">~420 ms</td></tr>
+      <tr><td>PVC QRS</td><td>Wide and bizarre</td><td class="num">150 ms</td></tr>
+      <tr><td>Pause</td><td>Compensatory</td><td class="num">After each PVC</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>The rule that names this rhythm:</strong> Alternating normal and ventricular ectopic beats, in a 1:1 pattern. The PVC is early, wide, has no preceding P, and is followed by a compensatory pause.</p>
+  </div>
+
+  <h2>How to confirm it</h2>
+  <p class="small muted">Work through these against the strip above.</p>
+  <ul class="checklist">
+    <li><input type="checkbox" id="c1"><label for="c1">Does every second beat look different?</label><span class="answer">Yes</span></li>
+    <li><input type="checkbox" id="c2"><label for="c2">Is the odd beat early?</label><span class="answer">Yes, fixed coupling interval</span></li>
+    <li><input type="checkbox" id="c3"><label for="c3">Is it wide?</label><span class="answer">Yes, 150 ms</span></li>
+    <li><input type="checkbox" id="c4"><label for="c4">Is there a P wave before the wide beat?</label><span class="answer">No</span></li>
+    <li><input type="checkbox" id="c5"><label for="c5">Is the T wave discordant?</label><span class="answer">Yes, opposite direction to the QRS</span></li>
+  </ul>
+
+  <h2>Try it yourself</h2>
+  <p>
+    Press <strong>Measure</strong> and click two points on the strip. On a regular
+    rhythm, click two adjacent R peaks to get the rate. On an irregular rhythm, do
+    several: they will not match, and that is the finding.
+  </p>
+
+  <details class="deepen">
+    <summary>Clinical depth</summary>
+    <div class="body">
+      <h3>Why the T wave is discordant</h3>
+      <p>Abnormal depolarisation produces abnormal repolarisation. The T wave points opposite to the main QRS deflection: this is expected in a PVC and is not ischaemia.</p>
+      <h3>The compensatory pause</h3>
+      <p>The PVC does not reset the sinus node, so the next sinus P arrives on schedule but finds the ventricles refractory. The result is a pause, and the total interval around the PVC equals two normal R-R intervals.</p>
+      <h3>How much it matters</h3>
+      <p>Occasional PVCs are common and usually benign. Frequent or complex forms (multiform, couplets, R-on-T) in the setting of ischaemia or structural heart disease warrant attention. Bigeminy itself is a pattern, not a diagnosis.</p>
+      <h3>Look for a cause</h3>
+      <p>Electrolyte disturbance (especially low potassium and magnesium), ischaemia, hypoxia, stimulants, and digoxin toxicity all increase ventricular ectopy. Treat the cause, not the ectopic count.</p>
+    </div>
+  </details>
+
+  <h2>Test yourself</h2>
+  <div class="panel" id="quiz"></div>
+
+  <div class="pager">
+    <a href="../rhythms/">← All rhythms</a>
+    <a href="../reference/">Reference values →</a>
+  </div>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p class="small" style="margin:0 0 0.5rem">
+      Educational use only. Not a clinical decision tool.
+    </p>
+    <p class="small" style="margin:0 0 0.5rem">
+      Written by Michael Fullarton, paramedic. Not independently clinically reviewed.
+      see <a href="../reference/#provenance">provenance</a>.
+    </p>
+    <p class="small" style="margin:0">
+      <a href="../">Home</a> ·
+      <a href="../learn/">Learn</a> ·
+      <a href="../rhythms/">Rhythms</a> ·
+      <a href="../twelve/">12-lead</a> ·
+      <a href="../reference/">References</a> ·
+      <a href="../sources/">Sources</a> · <a href="../feedback/">Feedback</a> ·
+      <a href="../quiz/">Practice</a>
+    </p>
+  </div>
+</footer>
+
+<script src="../assets/js/ecg-renderer.js"></script>
+<script src="../assets/js/ecg-rhythm-generators.js"></script>
+<script src="../assets/js/ecg-reference.js"></script>
+<script src="../assets/js/quiz.js"></script>
+<script>
+(function () {
+  var RHYTHM_ID = "bigeminy";
+  var strip = new Ecg.Strip(document.getElementById("strip"), RHYTHM_ID,
+    { seconds: 6, labels: false });
+
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var playBtn = document.getElementById("btn-play");
+  var labelsBtn = document.getElementById("btn-labels");
+  var calBtn = document.getElementById("btn-calipers");
+  var resetBtn = document.getElementById("btn-reset-cal");
+  var readout = document.getElementById("readout");
+
+  function setPlay(p) {
+    playBtn.textContent = p ? "❚❚ Pause" : "▶ Play";
+    playBtn.setAttribute("aria-pressed", String(p));
+  }
+
+  // Rhythm strips can be chaotic; respect reduced-motion by freezing instead.
+  if (reduced) { strip.freezeAt(4200); setPlay(false); } else { strip.play(); setPlay(true); }
+
+  playBtn.addEventListener("click", function () { setPlay(strip.toggle()); });
+
+  labelsBtn.addEventListener("click", function () {
+    strip.opts.labels = !strip.opts.labels;
+    labelsBtn.setAttribute("aria-pressed", String(strip.opts.labels));
+    strip.draw();
+  });
+
+  calBtn.addEventListener("click", function () {
+    var on = calBtn.getAttribute("aria-pressed") !== "true";
+    calBtn.setAttribute("aria-pressed", String(on));
+    strip.enableCalipers(on);
+    readout.textContent = on
+      ? "Click one point, then another. Drag either marker to fine-tune."
+      : "Measurement off.";
+  });
+
+  resetBtn.addEventListener("click", function () {
+    if (strip._calipers) {
+      strip._calipers.a = null;
+      strip._calipers.b = null;
+      strip.draw();
+      readout.textContent = "Cleared. Click two points to measure again.";
+    }
+  });
+
+  strip.onCaliperChange = function (m) {
+    if (!m) { readout.textContent = "Click a second point to measure."; return; }
+    readout.textContent =
+      m.ms + " ms  ·  " + m.smallSquares + " small squares (" + m.bigSquares +
+      " big)  ·  rate " + m.rateFrom1500 + " bpm";
+  };
+
+  var QUESTIONS = [
+  {
+    "stem": "A strip alternates a narrow sinus beat with a wide early beat that has no preceding P wave and a discordant T wave. What is the pattern?",
+    "options": [
+      "Mobitz I",
+      "Ventricular bigeminy",
+      "Atrial flutter",
+      "Sinus arrhythmia"
+    ],
+    "answer": 1,
+    "why": "Alternating normal and premature wide complexes in a 1:1 pattern is bigeminy. The wide early beat with no P is a PVC."
+  },
+  {
+    "stem": "Why is a compensatory pause seen after a PVC?",
+    "options": [
+      "The sinus node is destroyed",
+      "The sinus node is not reset, so the next P is blocked by refractory ventricles",
+      "The PVC blocks the AV node permanently",
+      "The heart stops briefly"
+    ],
+    "answer": 1,
+    "why": "A PVC usually does not conduct retrogradely to reset the sinus node. The next sinus impulse arrives on time but the ventricles are still refractory, producing a pause."
+  }
+];
+  EcgQuiz.render(document.getElementById("quiz"), QUESTIONS);
+})();
+</script>
+<script src="../assets/js/ecg-text-alternative.js?v=1"></script>
+</body>
+</html>
